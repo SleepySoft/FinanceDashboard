@@ -132,9 +132,9 @@
 
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
-import api from '../api.js'
-import { usePersistentRef, readState, writeState, useScrollRestore } from '../composables/useSession.js'
-import auth from '../composables/useAuth.js'
+import api from '../../../api.js'
+import { usePersistentRef, readState, writeState, useScrollRestore } from '../../../composables/useSession.js'
+import auth from '../../../composables/useAuth.js'
 
 const requests = ref([])
 const stocks = ref([])

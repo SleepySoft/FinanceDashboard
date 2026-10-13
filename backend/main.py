@@ -19,6 +19,7 @@ from contextlib import asynccontextmanager, suppress
 from datetime import datetime, timezone, timedelta
 import auth
 from providers import router as providers_router
+from modules.analysis import routes as analysis_routes, service as analysis_service
 from modules.backtest.routes import router as backtest_router
 from subsystems.anomaly.routes import router as anomaly_router
 from subsystems.index_signals.routes import router as index_signals_router
@@ -66,6 +67,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(analysis_routes.router)
 app.include_router(backtest_router)
 app.include_router(anomaly_router)
 app.include_router(index_signals_router)
@@ -210,7 +212,6 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 REPORTS_DIR = os.path.join(os.path.dirname(BASE_DIR), "data")
-TASKS_FILE = os.path.join(REPORTS_DIR, "_tasks.json")
 DASHBOARD_FILE = os.path.join(REPORTS_DIR, "_dashboard.json")
 REPORTS_CACHE_FILE = os.path.join(REPORTS_DIR, "_reports_cache.json")
 
@@ -743,23 +744,6 @@ def _normalize_dimensions(meta: dict) -> dict:
     return dims
 
 
-def _load_tasks() -> list:
-    if not os.path.exists(TASKS_FILE):
-        return []
-    tasks = _safe_json_load(TASKS_FILE, [])
-    valid = [
-        task for task in tasks
-        if isinstance(task, dict)
-        and isinstance(task.get("id"), str)
-        and isinstance(task.get("status"), str)
-    ]
-    if len(valid) != len(tasks):
-        print(f"[data-guard] _tasks.json 跳过 {len(tasks) - len(valid)} 条非法记录")
-    return valid
-
-def _save_tasks(tasks: list):
-    _atomic_json_dump(TASKS_FILE, tasks)
-
 def _load_dashboard() -> dict:
     if not os.path.exists(DASHBOARD_FILE):
         return {"prices": {}, "last_update": None}
@@ -859,13 +843,6 @@ def _init_stock(code: str, name: str = "", sector: str = "") -> dict:
 
 # ─── Models ───────────────────────────────────────────
 
-class SubmitRequestReq(BaseModel):
-    code: str
-    name: str = ""
-    sector: str = ""
-    note: str = ""
-    type: Literal["fundamental", "technical", "full"] = "full"
-
 class TagUpdateReq(BaseModel):
     overall: Optional[Literal["green", "yellow", "red", "none"]] = None
     watchlist: Optional[bool] = None
@@ -885,57 +862,6 @@ class HoldingsReq(BaseModel):
 
 class NoteReq(BaseModel):
     content: str
-
-class AgentTaskCompleteReq(BaseModel):
-    report_path: Optional[str] = None
-    summary: Optional[str] = None
-    report_type: Literal["fundamental", "technical", "full"] = "full"
-    reports: Optional[List[dict]] = None  # [{"path": str, "type": str}] for multiple reports
-    reminders: Optional[List[reminder_service.AgentReminderInput]] = None
-
-class AgentTaskFailReq(BaseModel):
-    reason: str
-
-# ─── Request Pool (Pending Requests) ───────────────────
-
-@app.get("/api/requests")
-def list_requests():
-    """List pending requests (submitted by user, not yet analyzed)"""
-    tasks = _load_tasks()
-    pending = [t for t in tasks if t["status"] in ("pending", "failed")]
-    return pending
-
-@app.post("/api/requests")
-def submit_request(req: SubmitRequestReq):
-    """Submit a stock analysis request to the pool"""
-    code = req.code.upper().strip()
-    task_id = str(uuid.uuid4())[:12]
-    task = {
-        "id": task_id,
-        "code": code,
-        "name": req.name or code,
-        "sector": req.sector,
-        "note": req.note,
-        "type": req.type,
-        "status": "pending",
-        "created_at": _now(),
-        "claimed_at": None,
-        "completed_at": None,
-        "result": None,
-        "error": None
-    }
-    tasks = _load_tasks()
-    tasks.append(task)
-    _save_tasks(tasks)
-    return task
-
-@app.delete("/api/requests/{task_id}")
-def delete_request(task_id: str):
-    """Delete a request from the pool"""
-    tasks = _load_tasks()
-    tasks = [t for t in tasks if t["id"] != task_id]
-    _save_tasks(tasks)
-    return {"ok": True}
 
 # ─── Stock Endpoints (Analyzed stocks only) ───────────
 
@@ -1311,49 +1237,8 @@ def delete_note(code: str, note_time: str):
         pass
     return {"deleted": note_time}
 
-# ─── Agent Endpoints (for AI polling) ──────────────────
-
-@app.get("/api/agent/tasks")
-def get_agent_tasks():
-    """AI Agent polls this to see pending tasks"""
-    tasks = _load_tasks()
-    pending = [t for t in tasks if t["status"] == "pending"]
-    return pending
-
-@app.get("/api/agent/tasks/{task_id}")
-def get_agent_task(task_id: str):
-    """Get specific task details"""
-    tasks = _load_tasks()
-    task = next((t for t in tasks if t["id"] == task_id), None)
-    if not task:
-        raise HTTPException(404, "Task not found")
-    return task
-
-@app.post("/api/agent/tasks/{task_id}/claim")
-def claim_task(task_id: str):
-    tasks = _load_tasks()
-    task = next((t for t in tasks if t["id"] == task_id), None)
-    if not task:
-        raise HTTPException(404, "Task not found")
-    if task["status"] != "pending":
-        raise HTTPException(409, "Task already claimed or done")
-    task["status"] = "in_progress"
-    task["claimed_at"] = _now()
-    _save_tasks(tasks)
-    return task
-
-@app.post("/api/agent/tasks/{task_id}/complete")
-def complete_task(task_id: str, req: AgentTaskCompleteReq):
-    tasks = _load_tasks()
-    task = next((t for t in tasks if t["id"] == task_id), None)
-    if not task:
-        raise HTTPException(404, "Task not found")
-    task["status"] = "completed"
-    task["completed_at"] = _now()
-    task["result"] = {"report_path": req.report_path, "summary": req.summary, "reports": req.reports,
-                      "reminders": len(req.reminders or [])}
-    _save_tasks(tasks)
-    
+def _complete_analysis_task(task: dict, req):
+    """Temporary adapter until stock/report services are extracted from this module."""
     # Create stock entry if not exists
     code = task["code"]
     name = task.get("name", code)
@@ -1390,19 +1275,9 @@ def complete_task(task_id: str, req: AgentTaskCompleteReq):
 
     # Update reports cache (program-managed, no hand-editing)
     _update_reports_cache(code, name)
-    return task
 
-@app.post("/api/agent/tasks/{task_id}/fail")
-def fail_task(task_id: str, req: AgentTaskFailReq):
-    tasks = _load_tasks()
-    task = next((t for t in tasks if t["id"] == task_id), None)
-    if not task:
-        raise HTTPException(404, "Task not found")
-    task["status"] = "failed"
-    task["completed_at"] = _now()
-    task["error"] = req.reason
-    _save_tasks(tasks)
-    return task
+
+analysis_service.configure(on_complete=_complete_analysis_task)
 
 # ─── Dashboard ────────────────────────────────────────
 

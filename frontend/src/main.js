@@ -3,7 +3,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import Dashboard from './views/Dashboard.vue'
 import StockDetail from './views/StockDetail.vue'
-import Home from './views/Home.vue'
+import AnalysisRequests from './features/analysis/views/AnalysisRequests.vue'
 import Holdings from './views/Holdings.vue'
 import AnomalyBoard from './subsystems/anomaly/views/AnomalyBoard.vue'
 import Login from './views/Login.vue'
@@ -18,7 +18,7 @@ import auth from './composables/useAuth.js'
 const routes = [
   { path: '/', component: Dashboard },
   { path: '/stock/:code', component: StockDetail },
-  { path: '/requests', component: Home },
+  { path: '/requests', component: AnalysisRequests },
   { path: '/holdings', component: Holdings },
   { path: '/anomalies', component: AnomalyBoard },
   { path: '/signals', component: IndexSignals },
