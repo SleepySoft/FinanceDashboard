@@ -29,7 +29,7 @@ from integrations.arachne import router as arachne_integration_router
 import ladder
 import price_levels
 import views
-import reminders as reminder_service
+from modules.reminders import module as reminder_service
 from powbox import pow as powbox_pow
 from powbox import routes as powbox_routes
 

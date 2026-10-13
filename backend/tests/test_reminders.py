@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
-import reminders
+from modules.reminders import module as reminders
 
 
 class ReminderTests(unittest.TestCase):

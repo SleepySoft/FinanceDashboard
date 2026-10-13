@@ -34,8 +34,8 @@
 <script setup>
 import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import api from '../api.js'
-import auth from '../composables/useAuth.js'
+import api from '../../../api.js'
+import auth from '../../../composables/useAuth.js'
 
 const scope = ref('all')
 const view = ref('timeline')

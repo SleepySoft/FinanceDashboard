@@ -2,7 +2,7 @@ from typing import List, Literal, Optional
 
 from pydantic import BaseModel
 
-import reminders as reminder_service
+from modules.reminders import module as reminder_service
 
 
 class SubmitRequestReq(BaseModel):
