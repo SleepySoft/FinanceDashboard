@@ -33,6 +33,8 @@ docs/
 - **`schemas/`**：所有数据 JSON 文件的机器可读 schema，改数据后跑 `validate.bat` 校验。
 - **`skill/SKILL.md`**：AI Agent 的角色、硬性约束与操作手册。
 
+非运行时的市场研究、实验脚本和历史分析统一存放在项目根目录 [`research/`](../research/README.md)，不混入正式 `data/`。
+
 ## 文档维护约定
 
 1. 新文档先想清楚它是 WHY（动机/权衡/复盘）、WHAT（规范/设计）还是 HOW（操作手册），放进对应目录，并在该目录的 README 和 SUMMARY 中登记。

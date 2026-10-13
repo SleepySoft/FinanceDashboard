@@ -2,7 +2,7 @@
 """QMT xtdata 行情接口验证脚本。
 
 用法：
-    python scripts/qmt_test_xtdata.py [host] [port]
+    python scripts/diagnostics/qmt_test_xtdata.py [host] [port]
 
 默认连接 127.0.0.1:58600（国金完整版 QMT 实际监听端口）。
 miniQMT 正常运行时通常可不带参数直接让 xtdata 自动发现服务（去掉 connect 行即可）。

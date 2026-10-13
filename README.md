@@ -61,6 +61,7 @@ FinanceDashboard/
 │   └── _config.json         # 普通配置（权限/分类标签等，入库）
 │   └── _secrets.json        # 敏感配置（api_key/tushare_token，git 忽略）
 ├── skill/            # AI Agent Skill 定义
+├── research/         # 不参与运行的研究脚本、分析文章与可复现产物
 ├── schemas/          # 数据文件 JSON Schema（validate.bat 校验）
 └── docs/             # 文档（按 WHY/WHAT/HOW 组织，见 docs/README.md）
     ├── why/          # 为什么：动机、选型、复盘

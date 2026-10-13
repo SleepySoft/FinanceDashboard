@@ -3,7 +3,7 @@
 
 用法：
     set QMT_ACCOUNT=你的资金账号
-    python scripts/qmt_test_xttrader.py
+    python scripts/diagnostics/qmt_test_xttrader.py
 
 要点：
 - XtQuantTrader(path, session) 第一个参数是 userdata 目录，第二个是会话号（int），顺序别搞反

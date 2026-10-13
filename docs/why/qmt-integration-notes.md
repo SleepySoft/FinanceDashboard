@@ -106,11 +106,11 @@ xtquant 自带，不依赖 QMT 客户端，直连迅投数据服务器；需投�
 
 ```bash
 # 行情（默认连 127.0.0.1:58600；miniQMT 起来后端口可能不同，先 netstat 查）
-python scripts/qmt_test_xtdata.py [host] [port]
+python scripts/diagnostics/qmt_test_xtdata.py [host] [port]
 
 # 交易（不下单，只查资产/持仓）
 set QMT_ACCOUNT=资金账号
-python scripts/qmt_test_xttrader.py
+python scripts/diagnostics/qmt_test_xttrader.py
 ```
 
 ## 参考资料

@@ -104,6 +104,7 @@ data/
 18. **Arachne 服务端视图与权限桥（2026-10-05 新增）** — Arachne 的浏览器本地视图保留，并新增 PostgreSQL 服务端视图：所有用户可读取/载入，FinanceDashboard 登录用户可推送、重命名、删除及按 `industrial`/`company` 设置默认视图。生产 Arachne 使用 `AUTH_MODE=header`；Nginx 对 `/arachne/api/v1/` 发起内部子请求 `GET /api/integrations/arachne/auth-scope`，把响应 `X-Arachne-Scope` 注入上游。该端点未登录返回 `read_only`，已登录返回 `read_write`，不暴露会话内容。Arachne 后端端口不得直接公开。
 19. **个股提醒与全局时间轴（2026-10-07 新增，`backend/modules/reminders/`）** — 提醒按股票存入 `reminders.json`，核心字段为未来时间 `remind_at` 与事项 `action`。用户在个股面板创建的提醒立即为 `active`；Agent 只能随任务完成请求提交 `proposed` 建议，用户接受后才生效。顶部「提醒」入口显示到期和待确认数量，`/reminders` 提供跨股票时间轴、列表和状态筛选。提醒是站内持久记录，不会自动执行分析或发送站外通知。
 20. **页面优先的模块边界（2026-10-13）** — 前端顶层页面统一放在 `frontend/src/features/<feature>/views/`；分析、回测、异动、指数征兆、持仓、提醒、消息的后端服务统一放在 `backend/modules/<module>/`。看板和股票详情是成熟核心页面，内部重构必须最后进行，子功能留在各自模块目录，不按技术层横向拆散。完整映射见 `docs/what/page-module-boundaries.md`。
+21. **文件使用台账（2026-10-13）** — 运行时文件、动态加载文件、运维工具、研究材料和兼容保留文件统一记录在 `docs/what/file-usage-inventory.md`。不参与产品运行的研究脚本与产物放 `research/`，诊断脚本放 `scripts/diagnostics/`；后续清理必须先更新台账并核对动态加载和外部入口。
 
 ## 登录与权限（2026-08-11 新增）
 

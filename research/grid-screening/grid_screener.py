@@ -10,7 +10,7 @@
 3. 安全性高 — ETF优先，个股需基本面过关，排除ST/亏损/高负债
 4. 潜力存在 — 估值合理或偏低，行业有长期逻辑，不会沦为"死股"
 
-输出：适合度评分 + 推荐网格参数
+输出：适合度评分 + 推荐网格参数。结果默认写入本脚本所在目录。
 """
 
 import os
@@ -377,10 +377,10 @@ def main():
         print(etf_results.to_string(index=False))
         print()
 
-        # 保存CSV
-        os.makedirs("/root/data/FinanceDashboard/data", exist_ok=True)
-        etf_results.to_csv("/root/data/FinanceDashboard/data/grid_screener_etfs.csv", index=False, encoding="utf-8-sig")
-        print("结果已保存到: /root/data/FinanceDashboard/data/grid_screener_etfs.csv")
+        # 研究产物与脚本放在一起，不写入应用运行时 data/。
+        output_path = os.path.join(os.path.dirname(__file__), "grid_screener_etfs.csv")
+        etf_results.to_csv(output_path, index=False, encoding="utf-8-sig")
+        print(f"结果已保存到: {output_path}")
     else:
         print("未找到合适的ETF标的")
 
