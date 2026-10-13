@@ -47,9 +47,9 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import api from '../api.js'
-import auth from '../composables/useAuth.js'
-import PowPanel from '../powbox/PowPanel.vue'
+import api from '../../../api.js'
+import auth from '../../../composables/useAuth.js'
+import PowPanel from '../../../powbox/PowPanel.vue'
 
 const isAuthenticated = auth.isAuthenticated
 const isAdmin = auth.isAdmin
