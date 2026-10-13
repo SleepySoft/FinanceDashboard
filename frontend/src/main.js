@@ -12,6 +12,7 @@ import Messages from './views/Messages.vue'
 import Reminders from './views/Reminders.vue'
 import StrategyLibrary from './subsystems/backtest/views/StrategyLibrary.vue'
 import Backtest from './subsystems/backtest/views/Backtest.vue'
+import IndexSignals from './subsystems/index_signals/views/IndexSignals.vue'
 import auth from './composables/useAuth.js'
 
 const routes = [
@@ -20,6 +21,7 @@ const routes = [
   { path: '/requests', component: Home },
   { path: '/holdings', component: Holdings },
   { path: '/anomalies', component: AnomalyBoard },
+  { path: '/signals', component: IndexSignals },
   { path: '/strategies', component: StrategyLibrary },
   { path: '/backtest', component: Backtest },
   { path: '/login', component: Login },

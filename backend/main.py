@@ -21,6 +21,7 @@ import auth
 from providers import router as providers_router
 from subsystems.backtest.routes import router as backtest_router
 from subsystems.anomaly.routes import router as anomaly_router
+from subsystems.index_signals.routes import router as index_signals_router
 from messages import router as messages_router
 from feedback import router as feedback_router
 from integrations.arachne import router as arachne_integration_router
@@ -31,8 +32,8 @@ import reminders as reminder_service
 from powbox import pow as powbox_pow
 from powbox import routes as powbox_routes
 
-# ─── 定时任务（价格刷新 / 异动扫描） ───────────────────────────
-SCHEDULER_TASKS = ("price_refresh", "anomaly_scan")
+# ─── 定时任务（价格刷新 / 异动扫描 / 指数信号） ───────────────────────────
+SCHEDULER_TASKS = ("price_refresh", "anomaly_scan", "index_signals_scan")
 
 _scheduler_state = {
     "price_refresh": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
@@ -66,6 +67,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(backtest_router)
 app.include_router(anomaly_router)
+app.include_router(index_signals_router)
 app.include_router(providers_router)
 app.include_router(messages_router)
 app.include_router(feedback_router)
@@ -383,13 +385,14 @@ def _update_dashboard_prices(prices: dict):
 _INTERVAL_KEYS = {
     "price_refresh": "price_refresh_interval_min",
     "anomaly_scan": "anomaly_scan_interval_min",
+    "index_signals_scan": "index_signals_scan_interval_min",
 }
 
 
 def _summarize_result(result) -> str:
     if isinstance(result, dict):
         parts = []
-        for key in ("updated", "stocks_found", "sectors_found", "message"):
+        for key in ("updated", "stocks_found", "sectors_found", "new_signals", "settled", "message"):
             if key in result:
                 parts.append(f"{key}={result[key]}")
         return ", ".join(parts) if parts else str(result)[:200]
@@ -410,9 +413,15 @@ def _run_anomaly_scan_job() -> dict:
     return run_daily_scan(trade_date=None)
 
 
+def _run_index_signals_scan_job() -> dict:
+    from subsystems.index_signals.core import run_scan
+    return run_scan()
+
+
 _JOBS = {
     "price_refresh": _run_price_refresh_job,
     "anomaly_scan": _run_anomaly_scan_job,
+    "index_signals_scan": _run_index_signals_scan_job,
 }
 
 
