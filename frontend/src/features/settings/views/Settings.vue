@@ -328,9 +328,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import api from '../api.js'
-import auth from '../composables/useAuth.js'
-import statusCats from '../composables/useStatusCategories.js'
+import api from '../../../api.js'
+import auth from '../../../composables/useAuth.js'
+import statusCats from '../../../composables/useStatusCategories.js'
 
 const router = useRouter()
 
