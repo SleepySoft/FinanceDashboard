@@ -7,6 +7,22 @@
     "timing": "red",
     "risk": "red",
     "verdict": "red",
-    "unread": true
-  }
+    "unread": false
+  },
+  "notes": [
+    {
+      "time": "2026-10-07 14:45",
+      "content": "很明显公司是好公司但是溢价太太太高了，等200以下，等不到就算。",
+      "price": 450.4
+    }
+  ],
+  "holdings": {},
+  "price_marks": [],
+  "record_prices": {
+    "notes": {
+      "2026-10-07 14:45": 450.4
+    },
+    "reports": {}
+  },
+  "status": "waiting"
 }

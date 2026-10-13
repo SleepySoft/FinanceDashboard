@@ -1,0 +1,20 @@
+{
+  "tags": {
+    "overall": "yellow",
+    "quality": "green",
+    "valuation": "yellow",
+    "timing": "yellow",
+    "risk": "red",
+    "verdict": "yellow",
+    "watchlist": false,
+    "unread": true
+  },
+  "status": "unassessed",
+  "price_marks": [],
+  "notes": [],
+  "holdings": {},
+  "record_prices": {
+    "notes": {},
+    "reports": {}
+  }
+}

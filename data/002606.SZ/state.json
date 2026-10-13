@@ -6,6 +6,37 @@
     "timing": "yellow",
     "risk": "yellow",
     "verdict": "green",
-    "unread": true
-  }
+    "unread": false,
+    "watchlist": false
+  },
+  "notes": [
+    {
+      "time": "2026-10-08 08:03",
+      "content": "龙头+壁垒，今年看起来不错。有过几年亏损的年份，也有高管减持的阴影。说实话，无论产品还是财报看着真不错，但我有所怀疑。",
+      "price": 12.21
+    }
+  ],
+  "holdings": {},
+  "price_marks": [
+    {
+      "id": "8f323ed7",
+      "label": "关注价",
+      "price": 12.21,
+      "type": "mark",
+      "source": "manual",
+      "state": "active",
+      "note": "",
+      "valid_from": null,
+      "valid_until": "2026-10-08",
+      "created_at": "2026-10-08T08:00:25.170494+00:00",
+      "updated_at": "2026-10-08T08:00:25.170494+00:00"
+    }
+  ],
+  "record_prices": {
+    "notes": {
+      "2026-10-08 08:03": 12.21
+    },
+    "reports": {}
+  },
+  "status": "neutral"
 }

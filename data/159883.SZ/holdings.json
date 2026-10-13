@@ -76,28 +76,39 @@
       "idempotent_key": "2026-09-03_09:44:24_0.443_8500_buy",
       "id": "t_323e635c",
       "fee": 5
+    },
+    {
+      "date": "2026-09-28",
+      "time": "14:18:41",
+      "type": "buy",
+      "price": 0.439,
+      "quantity": 2500,
+      "fee": 5.0,
+      "note": "",
+      "idempotent_key": "2026-09-28_14:18:41_0.439_2500_buy",
+      "id": "t_82ce8453"
     }
   ],
   "adj_events": [],
   "summary": {
-    "total_quantity": 19600,
-    "avg_cost": 0.499,
-    "total_cost": 9788.0,
+    "total_quantity": 22100,
+    "avg_cost": 0.493,
+    "total_cost": 10885.5,
     "realized_pnl": 190.0,
     "open_short": 0,
     "last_trade": {
-      "date": "2026-09-03",
-      "time": "09:44:24",
+      "date": "2026-09-28",
+      "time": "14:18:41",
       "type": "buy",
-      "price": 0.443,
-      "quantity": 8500
+      "price": 0.439,
+      "quantity": 2500
     },
-    "last_buy_price": 0.443,
+    "last_buy_price": 0.439,
     "last_sell_price": 0.446
   },
   "t_trades": [
     {
-      "id": "tt_d6fdc52a",
+      "id": "tt_b422bfe2",
       "type": "正T(跨天)",
       "buy_date": "2026-07-23",
       "buy_time": "10:15:33",
@@ -111,7 +122,7 @@
       "sell_trade_id": "t_71086a20"
     },
     {
-      "id": "tt_c22a5913",
+      "id": "tt_4f84e90c",
       "type": "正T(跨天)",
       "buy_date": "2026-07-23",
       "buy_time": "10:15:33",
@@ -125,7 +136,7 @@
       "sell_trade_id": "t_290cdb42"
     },
     {
-      "id": "tt_d806d910",
+      "id": "tt_42b4c721",
       "type": "正T(跨天)",
       "buy_date": "2026-07-23",
       "buy_time": "10:15:33",

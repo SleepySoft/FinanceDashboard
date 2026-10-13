@@ -7,6 +7,14 @@
     "timing": "yellow",
     "risk": "yellow",
     "verdict": "yellow",
-    "unread": true
-  }
+    "unread": false
+  },
+  "notes": [],
+  "holdings": {},
+  "price_marks": [],
+  "record_prices": {
+    "notes": {},
+    "reports": {}
+  },
+  "status": "unassessed"
 }

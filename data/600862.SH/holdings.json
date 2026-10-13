@@ -1,0 +1,33 @@
+{
+  "trades": [
+    {
+      "date": "2026-09-28",
+      "time": "10:43:38",
+      "type": "buy",
+      "price": 17.71,
+      "quantity": 300,
+      "fee": 5.0,
+      "note": "",
+      "idempotent_key": "2026-09-28_10:43:38_17.710_300_buy",
+      "id": "t_e5d43941"
+    }
+  ],
+  "t_trades": [],
+  "adj_events": [],
+  "summary": {
+    "total_quantity": 300,
+    "avg_cost": 17.71,
+    "total_cost": 5313.0,
+    "realized_pnl": 0.0,
+    "open_short": 0,
+    "last_trade": {
+      "date": "2026-09-28",
+      "time": "10:43:38",
+      "type": "buy",
+      "price": 17.71,
+      "quantity": 300
+    },
+    "last_buy_price": 17.71,
+    "last_sell_price": null
+  }
+}

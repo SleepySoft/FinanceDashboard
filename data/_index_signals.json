@@ -16124,5 +16124,3075 @@
       "price_at_signal": 2806.94
     }
   ],
-  "last_scan": "2026-10-13T03:15:28.706745+00:00"
+  "last_scan": "2026-10-13T05:52:23.032891+00:00",
+  "verdicts": [
+    {
+      "detector": "shrinking_rally",
+      "direction": "bearish",
+      "verdict": "trusted",
+      "verdict_label": "✅ 稳健",
+      "note": "唯一跨牛熊稳健：缩量反弹=逃命窗口，T+20命中82%",
+      "current_regime": "below",
+      "n": 7,
+      "hit20": 71,
+      "avg20": -0.49
+    },
+    {
+      "detector": "top_divergence",
+      "direction": "bearish",
+      "verdict": "regime",
+      "verdict_label": "⚠️ 分状态",
+      "note": "仅下跌趋势有效（熊市段T+20均-10.7%），牛市段反指",
+      "current_regime": "below",
+      "n": 9,
+      "hit20": 33,
+      "avg20": 1.52
+    },
+    {
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "verdict": "regime",
+      "verdict_label": "⚠️ 分状态",
+      "note": "下跌趋势中的反弹不过MA20=下跌中继，熊市段T+20均-3.1%",
+      "current_regime": "below",
+      "n": 37,
+      "hit20": 44,
+      "avg20": 0.63
+    },
+    {
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "verdict": "regime",
+      "verdict_label": "⚠️ 分状态",
+      "note": "空头排列形成后延续性良好，下跌趋势中有效",
+      "current_regime": "below",
+      "n": 92,
+      "hit20": 39,
+      "avg20": 1.98
+    },
+    {
+      "detector": "macd_cross",
+      "direction": "bearish",
+      "verdict": "regime",
+      "verdict_label": "⚠️ 分状态",
+      "note": "金叉牛市有效（T+20均+7.6%）转熊后反指；死叉熊市T+20均-6.3%",
+      "current_regime": "below",
+      "n": 16,
+      "hit20": 33,
+      "avg20": 2.45
+    },
+    {
+      "detector": "macd_cross",
+      "direction": "bullish",
+      "verdict": "regime",
+      "verdict_label": "⚠️ 分状态",
+      "note": "金叉牛市有效（T+20均+7.6%）转熊后反指；死叉熊市T+20均-6.3%",
+      "current_regime": "below",
+      "n": 23,
+      "hit20": 56,
+      "avg20": 2.52
+    },
+    {
+      "detector": "rsi6_extreme",
+      "direction": "bearish",
+      "verdict": "regime",
+      "verdict_label": "⚠️ 分状态",
+      "note": "极端超卖T+5命中88%但只限牛市；熊市接飞刀",
+      "current_regime": "below",
+      "n": 20,
+      "hit20": 16,
+      "avg20": 7.97
+    },
+    {
+      "detector": "rsi6_extreme",
+      "direction": "bullish",
+      "verdict": "regime",
+      "verdict_label": "⚠️ 分状态",
+      "note": "极端超卖T+5命中88%但只限牛市；熊市接飞刀",
+      "current_regime": "below",
+      "n": 16,
+      "hit20": 75,
+      "avg20": 2.32
+    },
+    {
+      "detector": "ma_break_60",
+      "direction": "bearish",
+      "verdict": "retired",
+      "verdict_label": "❌ 证伪",
+      "note": "跌破MA60本身滞后，已被空头排列覆盖，停用",
+      "current_regime": "below",
+      "n": 65,
+      "hit20": 46,
+      "avg20": 0.34
+    },
+    {
+      "detector": "vol_spike_drop",
+      "direction": null,
+      "verdict": "retired",
+      "verdict_label": "❌ 证伪",
+      "note": "放量下跌多是恐慌底而非续跌起点，停用",
+      "current_regime": "below",
+      "n": 0,
+      "hit20": null,
+      "avg20": null
+    },
+    {
+      "detector": "bot_divergence",
+      "direction": "bullish",
+      "verdict": "retired",
+      "verdict_label": "❌ 证伪",
+      "note": "底背离在加速下跌段是接飞刀指令（T+10命中12%），停用",
+      "current_regime": "below",
+      "n": 9,
+      "hit20": 50,
+      "avg20": -0.17
+    },
+    {
+      "detector": "bearish_engulfing",
+      "direction": "bearish",
+      "verdict": "retired",
+      "verdict_label": "❌ 证伪",
+      "note": "高位吞没是趋势终结信号≠下跌预测（T+20命中0%），停用",
+      "current_regime": "below",
+      "n": 2,
+      "hit20": 0,
+      "avg20": 10.39
+    }
+  ],
+  "events": [
+    {
+      "trough_date": "2026-10-13",
+      "worst_ret10": -16.07,
+      "indices": [
+        "深证成指 -11.7%",
+        "创业板指 -15.18%",
+        "沪深300 -6.91%",
+        "科创50 -16.07%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-09-18",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -11.12,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-21",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 22,
+          "move_to_trough": -6.91,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-22",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -7.01,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-22",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -16.45,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-24",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -8.96,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-24",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -12.32,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-28",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -5.72,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-28",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -8.16,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-28",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -10.6,
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-09-16",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 27,
+          "move_to_trough": -12.92,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-16",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 27,
+          "move_to_trough": -13.93,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-17",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 26,
+          "move_to_trough": -12.57,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-18",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 25,
+          "move_to_trough": -11.12,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-21",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 22,
+          "move_to_trough": -6.91,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-28",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 15,
+          "move_to_trough": -5.72,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-28",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 15,
+          "move_to_trough": -8.16,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-09-28",
+      "worst_ret10": -5.49,
+      "indices": [
+        "创业板指 -5.49%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-09-09",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -6.41,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-11",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 17,
+          "move_to_trough": -5.49,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-24",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 4,
+          "move_to_trough": -4.53,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-28",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-09-04",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 24,
+          "move_to_trough": -4.46,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-11",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 17,
+          "move_to_trough": -5.49,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-16",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 12,
+          "move_to_trough": -5.18,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-17",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 11,
+          "move_to_trough": -4.81,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-28",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-09-14",
+      "worst_ret10": -9.27,
+      "indices": [
+        "科创50 -9.27%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-08-20",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -7.54,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-21",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 24,
+          "move_to_trough": -7.58,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-01",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -7.24,
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-08-25",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 20,
+          "move_to_trough": -4.76,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-08-27",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 18,
+          "move_to_trough": -9.76,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-09-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 4,
+          "move_to_trough": -2.61,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-09-01",
+      "worst_ret10": -8.42,
+      "indices": [
+        "深证成指 -5.13%",
+        "创业板指 -8.42%",
+        "科创50 -8.0%",
+        "创业板指 -7.31%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-08-04",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -0.1,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-04",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -2.74,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-04",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": 1.93,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-08-05",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 27,
+          "move_to_trough": -4.01,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-05",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 27,
+          "move_to_trough": -2.72,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-06",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 26,
+          "move_to_trough": -3.47,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-06",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 26,
+          "move_to_trough": -3.16,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-06",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 26,
+          "move_to_trough": -3.16,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-07",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -5.53,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 22,
+          "move_to_trough": -5.19,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 22,
+          "move_to_trough": -5.19,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-19",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -0.13,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-19",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -2.3,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-20",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 12,
+          "move_to_trough": -0.72,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-20",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 12,
+          "move_to_trough": -2.92,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-20",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 12,
+          "move_to_trough": -0.33,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-21",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 11,
+          "move_to_trough": -0.36,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-26",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": 0.22,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-08-26",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": -0.63,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-09-01",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-08-05",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 27,
+          "move_to_trough": -1.92,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-08-05",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 27,
+          "move_to_trough": -4.01,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-08-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 22,
+          "move_to_trough": -5.19,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-08-25",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 7,
+          "move_to_trough": 2.68,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-27",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 5,
+          "move_to_trough": -2.71,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-08-28",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 4,
+          "move_to_trough": -0.58,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-08-24",
+      "worst_ret10": -7.79,
+      "indices": [
+        "科创50 -7.79%",
+        "创业板指 -5.2%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-07-27",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -4.43,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-27",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -4.43,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-27",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -11.37,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-04",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -1.64,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-04",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -0.87,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-05",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -2.92,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-05",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -5.39,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-06",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 18,
+          "move_to_trough": -2.38,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-06",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 18,
+          "move_to_trough": -5.82,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-06",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 18,
+          "move_to_trough": -5.82,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-07",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 17,
+          "move_to_trough": -8.12,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -7.79,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -7.79,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-19",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 5,
+          "move_to_trough": -1.2,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-20",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 4,
+          "move_to_trough": -1.82,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-20",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 4,
+          "move_to_trough": -3.06,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-21",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 3,
+          "move_to_trough": -3.1,
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-07-29",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 26,
+          "move_to_trough": -4.55,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-30",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 25,
+          "move_to_trough": 0.88,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-08-05",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 19,
+          "move_to_trough": -2.92,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-08-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 14,
+          "move_to_trough": -7.79,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-07-30",
+      "worst_ret10": -13.99,
+      "indices": [
+        "深证成指 -8.3%",
+        "创业板指 -12.13%",
+        "科创50 -13.99%",
+        "科创50 -9.65%",
+        "创业板指 -5.34%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-07-02",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -14.28,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-02",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -19.23,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-07",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 23,
+          "move_to_trough": -12.74,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-07",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 23,
+          "move_to_trough": -17.06,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-07",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 23,
+          "move_to_trough": -20.64,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-10",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -15.56,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -23.08,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-17",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -3.07,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-17",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -7.4,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-20",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -2.38,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-21",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 9,
+          "move_to_trough": -6.86,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-22",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 8,
+          "move_to_trough": -9.03,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-23",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -9.25,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-23",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -11.25,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-24",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": -6.79,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-24",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": -6.79,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-24",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": -11.12,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-27",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 3,
+          "move_to_trough": -6.1,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-27",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 3,
+          "move_to_trough": -6.1,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-27",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 3,
+          "move_to_trough": -9.64,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-27",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 3,
+          "move_to_trough": -9.64,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-27",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 3,
+          "move_to_trough": -12.14,
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-07-08",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 22,
+          "move_to_trough": -11.07,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-08",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 22,
+          "move_to_trough": -15.62,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-17",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 13,
+          "move_to_trough": -7.4,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-20",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 10,
+          "move_to_trough": -7.58,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-29",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 1,
+          "move_to_trough": -5.38,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-30",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-07-17",
+      "worst_ret10": -14.71,
+      "indices": [
+        "上证指数 -6.91%",
+        "创业板指 -14.71%",
+        "沪深300 -6.47%",
+        "科创50 -13.17%",
+        "深证成指 -11.72%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-06-17",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 30,
+          "move_to_trough": -6.81,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-18",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -14.5,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-18",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -19.37,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-18",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -19.37,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-18",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -10.26,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-22",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -16.28,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-22",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -21.35,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-22",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -10.49,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-22",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -10.49,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-22",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -11.98,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-23",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 24,
+          "move_to_trough": -7.93,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-25",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 22,
+          "move_to_trough": -16.98,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-26",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -6.53,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-26",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -6.53,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-02",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -6.57,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-02",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -6.57,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-02",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -11.56,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-02",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -14.65,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-02",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -5.88,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-02",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -5.88,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-03",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -6.91,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-06",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 11,
+          "move_to_trough": -6.86,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-07",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -9.97,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-07",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -12.35,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-07",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -5.49,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-07",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -14.3,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-10",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -10.78,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-10",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -5.26,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-10",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -16.93,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-17",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-17",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-17",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-07-08",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 9,
+          "move_to_trough": -8.25,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-08",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 9,
+          "move_to_trough": -10.84,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-09",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 8,
+          "move_to_trough": -6.75,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-07-17",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-07-08",
+      "worst_ret10": -6.93,
+      "indices": [
+        "深证成指 -5.84%",
+        "深证成指 -6.93%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-06-18",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -6.81,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-22",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 16,
+          "move_to_trough": -8.75,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-02",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": -3.61,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-07-07",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 1,
+          "move_to_trough": -1.87,
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-07-08",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-06-08",
+      "worst_ret10": -15.79,
+      "indices": [
+        "科创50 -5.78%",
+        "深证成指 -6.53%",
+        "创业板指 -5.21%",
+        "科创50 -15.79%",
+        "深证成指 -6.37%",
+        "创业板指 -7.61%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-05-11",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -6.78,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-13",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 26,
+          "move_to_trough": -5.61,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-14",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -5.23,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-14",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -5.87,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-14",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -4.09,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-14",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -5.73,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-18",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -4.17,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-18",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -4.57,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-18",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -2.48,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-18",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -3.75,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-18",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -3.75,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-20",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -2.8,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-21",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 18,
+          "move_to_trough": -9.5,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-21",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 18,
+          "move_to_trough": -3.28,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-27",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 12,
+          "move_to_trough": -5.78,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-27",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 12,
+          "move_to_trough": -12.06,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-27",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 12,
+          "move_to_trough": -3.74,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-29",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bearish_engulfing",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -5.6,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-05-29",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -8.84,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-01",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -2.42,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-01",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -3.52,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-04",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 4,
+          "move_to_trough": -2.43,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-06-08",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-05-22",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "bot_divergence",
+          "direction": "bullish",
+          "days_before": 17,
+          "move_to_trough": -3.37,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-03-31",
+      "worst_ret10": -7.22,
+      "indices": [
+        "科创50 -7.22%",
+        "创业板指 -6.04%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-03-03",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -0.76,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-03",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -9.51,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-12",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bearish_engulfing",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -4.0,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-17",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -7.22,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-18",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -8.47,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-19",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 12,
+          "move_to_trough": -6.18,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-23",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 8,
+          "move_to_trough": -1.55,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-24",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -2.05,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-24",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -2.05,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-26",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 5,
+          "move_to_trough": -2.68,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-26",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 5,
+          "move_to_trough": -2.68,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-30",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 1,
+          "move_to_trough": -2.7,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-30",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 1,
+          "move_to_trough": -2.59,
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-03-11",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 20,
+          "move_to_trough": -4.91,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-03-23",
+      "worst_ret10": -6.92,
+      "indices": [
+        "上证指数 -6.92%",
+        "深证成指 -5.13%",
+        "上证50 -5.76%",
+        "上证指数 -5.81%",
+        "深证成指 -5.35%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-02-26",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -8.0,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-03",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -7.5,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-03",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -4.83,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-03",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -7.36,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-04",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -6.59,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-06",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 17,
+          "move_to_trough": -6.7,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-09",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -5.76,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-10",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -6.36,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-13",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -6.55,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-17",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": -5.84,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-19",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 4,
+          "move_to_trough": -4.0,
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-03-23",
+          "code": "000001.SH",
+          "name": "上证指数",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-03-23",
+          "code": "000016.SH",
+          "name": "上证50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-03-13",
+      "worst_ret10": -7.69,
+      "indices": [
+        "科创50 -7.69%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-02-12",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -7.25,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-02-13",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -6.58,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-02-13",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -6.58,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-02-26",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -7.55,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-03",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -1.06,
+          "verdict": "hit"
+        }
+      ],
+      "noise": []
+    },
+    {
+      "trough_date": "2026-03-04",
+      "worst_ret10": -6.11,
+      "indices": [
+        "科创50 -6.11%",
+        "科创50 -5.43%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-02-12",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 20,
+          "move_to_trough": -6.71,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-02-13",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -6.04,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-02-13",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -6.04,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-02-26",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rally_fail_ma20",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": -7.02,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-03-03",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 1,
+          "move_to_trough": -0.49,
+          "verdict": "hit"
+        }
+      ],
+      "noise": []
+    },
+    {
+      "trough_date": "2026-02-06",
+      "worst_ret10": -8.45,
+      "indices": [
+        "科创50 -8.45%",
+        "科创50 -6.41%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-01-12",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -5.92,
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-01-29",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 8,
+          "move_to_trough": -5.65,
+          "verdict": "hit"
+        }
+      ],
+      "noise": []
+    },
+    {
+      "trough_date": "2025-11-27",
+      "worst_ret10": -6.33,
+      "indices": [
+        "创业板指 -5.32%",
+        "科创50 -6.33%"
+      ],
+      "warnings": [
+        {
+          "date": "2025-10-28",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 30,
+          "move_to_trough": -6.14,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-28",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 30,
+          "move_to_trough": -10.94,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-29",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -8.81,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-29",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -8.81,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-04",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 23,
+          "move_to_trough": -3.28,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-14",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -3.71,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-20",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -0.36,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-25",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 2,
+          "move_to_trough": 0.66,
+          "verdict": "miss"
+        },
+        {
+          "date": "2025-11-26",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 1,
+          "move_to_trough": -0.33,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-27",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2025-11-21",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 6,
+          "move_to_trough": 3.81,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-21",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 6,
+          "move_to_trough": 1.93,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-24",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 3,
+          "move_to_trough": 3.49,
+          "verdict": "hit"
+        }
+      ]
+    },
+    {
+      "trough_date": "2025-11-21",
+      "worst_ret10": -9.17,
+      "indices": [
+        "深证成指 -6.46%",
+        "创业板指 -8.98%",
+        "科创50 -9.17%",
+        "沪深300 -5.26%"
+      ],
+      "warnings": [
+        {
+          "date": "2025-10-24",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": -12.06,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-27",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -7.05,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-27",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -9.72,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-27",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -13.37,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-28",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 24,
+          "move_to_trough": -9.58,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-28",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 24,
+          "move_to_trough": -5.08,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-28",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 24,
+          "move_to_trough": -12.63,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-29",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 23,
+          "move_to_trough": -12.16,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-29",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 23,
+          "move_to_trough": -12.16,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-03",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 18,
+          "move_to_trough": -4.29,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-04",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 17,
+          "move_to_trough": -4.84,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-04",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 17,
+          "move_to_trough": -6.83,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-14",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -5.54,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-20",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 1,
+          "move_to_trough": -3.41,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-20",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 1,
+          "move_to_trough": -4.02,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-20",
+          "code": "000300.SH",
+          "name": "沪深300",
+          "detector": "ma_break_60",
+          "direction": "bearish",
+          "days_before": 1,
+          "move_to_trough": -2.44,
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2025-11-21",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        },
+        {
+          "date": "2025-11-21",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        },
+        {
+          "date": "2025-11-21",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 0,
+          "move_to_trough": 0.0,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2025-11-12",
+      "worst_ret10": -7.36,
+      "indices": [
+        "创业板指 -6.08%",
+        "科创50 -7.36%"
+      ],
+      "warnings": [
+        {
+          "date": "2025-10-14",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -2.19,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-24",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 19,
+          "move_to_trough": -5.66,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-27",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 16,
+          "move_to_trough": -3.48,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-27",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 16,
+          "move_to_trough": -7.06,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-28",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -3.33,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-28",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 15,
+          "move_to_trough": -6.27,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-29",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -6.08,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-29",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -6.08,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-11-04",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 8,
+          "move_to_trough": -0.38,
+          "verdict": "hit"
+        }
+      ],
+      "noise": []
+    },
+    {
+      "trough_date": "2025-10-23",
+      "worst_ret10": -8.95,
+      "indices": [
+        "深证成指 -5.1%",
+        "科创50 -8.95%"
+      ],
+      "warnings": [
+        {
+          "date": "2025-09-26",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 27,
+          "move_to_trough": -1.39,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-29",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 24,
+          "move_to_trough": -3.37,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-10",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -2.47,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-14",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 9,
+          "move_to_trough": -0.64,
+          "verdict": "hit"
+        }
+      ],
+      "noise": []
+    },
+    {
+      "trough_date": "2025-10-17",
+      "worst_ret10": -9.28,
+      "indices": [
+        "深证成指 -5.63%",
+        "创业板指 -9.28%",
+        "科创50 -7.55%",
+        "创业板指 -5.52%"
+      ],
+      "warnings": [
+        {
+          "date": "2025-09-17",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 30,
+          "move_to_trough": -3.98,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-17",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 30,
+          "move_to_trough": -6.74,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-17",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 30,
+          "move_to_trough": -0.53,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-18",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bearish",
+          "days_before": 29,
+          "move_to_trough": -1.24,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-22",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -3.56,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-22",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 25,
+          "move_to_trough": -5.55,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-26",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -3.94,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-26",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 21,
+          "move_to_trough": -6.86,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-29",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 18,
+          "move_to_trough": -5.86,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-09-30",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 17,
+          "move_to_trough": -9.35,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-09",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "top_divergence",
+          "direction": "bearish",
+          "days_before": 8,
+          "move_to_trough": -10.01,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-10",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": -4.99,
+          "verdict": "hit"
+        },
+        {
+          "date": "2025-10-14",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "macd_cross",
+          "direction": "bearish",
+          "days_before": 3,
+          "move_to_trough": -3.34,
+          "verdict": "hit"
+        }
+      ],
+      "noise": []
+    },
+    {
+      "trough_date": "2025-04-07",
+      "worst_ret10": -16.03,
+      "indices": [
+        "上证指数 -7.97%",
+        "深证成指 -12.38%",
+        "创业板指 -16.03%",
+        "沪深300 -8.31%",
+        "科创50 -11.38%",
+        "上证50 -5.92%"
+      ],
+      "warnings": [],
+      "noise": []
+    }
+  ]
 }

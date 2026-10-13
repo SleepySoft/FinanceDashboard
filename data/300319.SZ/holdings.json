@@ -32,11 +32,44 @@
       "idempotent_key": "2026-08-25_10:27:09_17.510_300_buy",
       "id": "t_cbac3d95",
       "fee": 5
+    },
+    {
+      "date": "2026-09-21",
+      "time": "13:43:09",
+      "type": "sell",
+      "price": 21.42,
+      "quantity": 300,
+      "fee": 5.0,
+      "note": "",
+      "idempotent_key": "2026-09-21_13:43:09_21.420_300_sell",
+      "id": "t_6b437195"
+    },
+    {
+      "date": "2026-09-28",
+      "time": "14:17:30",
+      "type": "buy",
+      "price": 18.98,
+      "quantity": 100,
+      "fee": 5.0,
+      "note": "",
+      "idempotent_key": "2026-09-28_14:17:30_18.980_100_buy",
+      "id": "t_89d56fa5"
+    },
+    {
+      "date": "2026-09-28",
+      "time": "14:18:09",
+      "type": "buy",
+      "price": 18.93,
+      "quantity": 100,
+      "fee": 5.0,
+      "note": "",
+      "idempotent_key": "2026-09-28_14:18:09_18.930_100_buy",
+      "id": "t_e772912e"
     }
   ],
   "t_trades": [
     {
-      "id": "tt_e2e9122b",
+      "id": "tt_97ee3481",
       "type": "正T(跨天)",
       "buy_date": "2026-07-21",
       "buy_time": "09:37:50",
@@ -48,23 +81,37 @@
       "profit": 1010.0,
       "buy_trade_id": "t_08aff37f",
       "sell_trade_id": "t_dac4bf14"
+    },
+    {
+      "id": "tt_a48d34eb",
+      "type": "正T(跨天)",
+      "buy_date": "2026-08-25",
+      "buy_time": "10:27:09",
+      "buy_price": 17.51,
+      "sell_date": "2026-09-21",
+      "sell_time": "13:43:09",
+      "sell_price": 21.42,
+      "quantity": 300,
+      "profit": 1173.0,
+      "buy_trade_id": "t_cbac3d95",
+      "sell_trade_id": "t_6b437195"
     }
   ],
   "adj_events": [],
   "summary": {
-    "total_quantity": 300,
-    "avg_cost": 17.51,
-    "total_cost": 5253.0,
-    "realized_pnl": 1010.0,
+    "total_quantity": 200,
+    "avg_cost": 18.955,
+    "total_cost": 3791.0,
+    "realized_pnl": 2183.0,
     "open_short": 0,
     "last_trade": {
-      "date": "2026-08-25",
-      "time": "10:27:09",
+      "date": "2026-09-28",
+      "time": "14:18:09",
       "type": "buy",
-      "price": 17.51,
-      "quantity": 300
+      "price": 18.93,
+      "quantity": 100
     },
-    "last_buy_price": 17.51,
-    "last_sell_price": 19.43
+    "last_buy_price": 18.93,
+    "last_sell_price": 21.42
   }
 }

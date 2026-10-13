@@ -7,16 +7,24 @@
     "risk": "red",
     "verdict": "red",
     "watchlist": false,
-    "unread": true
+    "unread": false
   },
   "price_marks": [],
-  "notes": [],
+  "notes": [
+    {
+      "time": "2026-10-08 07:57",
+      "content": "做铁塔的，亏损中。",
+      "price": 6.38
+    }
+  ],
   "holdings": {},
   "record_prices": {
-    "notes": {},
+    "notes": {
+      "2026-10-08 07:57": 6.38
+    },
     "reports": {
       "technical_20261004": 6.19
     }
   },
-  "status": "unassessed"
+  "status": "avoid"
 }
