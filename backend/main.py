@@ -38,6 +38,7 @@ SCHEDULER_TASKS = ("price_refresh", "anomaly_scan", "index_signals_scan")
 _scheduler_state = {
     "price_refresh": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
     "anomaly_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
+    "index_signals_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
 }
 
 

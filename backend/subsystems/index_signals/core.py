@@ -83,9 +83,11 @@ def fetch_index_daily(code: str, beg: str = "20240101") -> pd.DataFrame:
     rows = []
     for line in klines:
         p = line.split(",")
+        if len(p) < 6:
+            continue
         rows.append({
             "time": p[0], "open": float(p[1]), "close": float(p[2]),
-            "low": float(p[3]), "high": float(p[4]), "volume": float(p[5]),
+            "high": float(p[3]), "low": float(p[4]), "volume": float(p[5]),
         })
     df = pd.DataFrame(rows)
     if df.empty:
@@ -97,7 +99,29 @@ def fetch_index_daily(code: str, beg: str = "20240101") -> pd.DataFrame:
 def load_daily_cache() -> dict:
     """{code: [[date_str, open, close, low, high, volume], ...]} 按日期升序。"""
     cache = _safe_json_load(DAILY_CACHE_FILE, {})
-    return cache if isinstance(cache, dict) else {}
+    if not isinstance(cache, dict):
+        return {}
+
+    # 兼容 2026-10-13 之前 high/low 写反的历史缓存。统一在内存中修正，
+    # 下次成功增量拉取时随正常缓存写入一并落盘。
+    normalized = {}
+    for code, rows in cache.items():
+        if not isinstance(rows, list):
+            continue
+        clean_rows = []
+        for row in rows:
+            if not isinstance(row, list) or len(row) < 6:
+                continue
+            item = list(row[:6])
+            try:
+                if float(item[3]) > float(item[4]):
+                    item[3], item[4] = item[4], item[3]
+            except (TypeError, ValueError):
+                continue
+            clean_rows.append(item)
+        clean_rows.sort(key=lambda r: r[0])
+        normalized[code] = clean_rows
+    return normalized
 
 
 def save_daily_cache(cache: dict):
@@ -112,17 +136,20 @@ def get_index_frame(code: str) -> pd.DataFrame:
     beg = (datetime.strptime(last_date, "%Y%m%d") - timedelta(days=10)).strftime("%Y%m%d") if rows else "20240101"
     try:
         fresh = fetch_index_daily(code, beg=beg)
-        existing = {r[0] for r in rows}
+        # 同一交易日的数据可能在盘中继续变化，必须用最新响应覆盖缓存，
+        # 不能只追加从未出现过的日期。
+        by_date = {r[0]: r for r in rows}
         for _, r in fresh.iterrows():
             ds = r["time"].strftime("%Y-%m-%d")
-            if ds not in existing:
-                rows.append([ds, r["open"], r["close"], r["low"], r["high"], r["volume"]])
-        rows.sort(key=lambda r: r[0])
+            by_date[ds] = [ds, r["open"], r["close"], r["low"], r["high"], r["volume"]]
+        rows = sorted(by_date.values(), key=lambda r: r[0])
         cache[code] = rows
         save_daily_cache(cache)
     except Exception as e:
         print(f"[index-signals] {code} 增量拉取失败，使用缓存: {e}")
     df = pd.DataFrame(rows, columns=["time", "open", "close", "low", "high", "volume"])
+    if df.empty:
+        raise RuntimeError(f"指数 {code} 无可用缓存数据")
     df["time"] = pd.to_datetime(df["time"])
     for c in ["open", "close", "low", "high", "volume"]:
         df[c] = df[c].astype(float)
@@ -353,12 +380,14 @@ def run_scan() -> dict:
     existing_keys = {(s["code"], s["detector"], s["date"]) for s in data["signals"]}
     new_n = 0
     for code, d in frames.items():
-        tail = d.tail(60 + 65)  # 留指标余量
+        # 检测器内部按 0..N-1 标签访问 Series；切片后必须重建连续索引。
+        tail = d.tail(60 + 65).reset_index(drop=True)  # 留指标余量
         for det_name, fn in DETECTORS:
             try:
                 found = fn(tail, code)
             except Exception as e:
                 print(f"[index-signals] {det_name}@{code} 检测失败: {e}")
+                errors.append(f"{det_name}@{code}: {type(e).__name__}: {e}")
                 continue
             for s in found:
                 if (s["code"], s["detector"], s["date"]) in existing_keys:

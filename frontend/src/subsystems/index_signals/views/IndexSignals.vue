@@ -147,11 +147,12 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import api from '../../../api.js'
+import auth from '../../../composables/useAuth.js'
 
 const data = ref({})
 const scanning = ref(false)
 const scanMsg = ref('')
-const canWrite = ref(true)
+const canWrite = auth.canWrite
 const showDetail = ref(false)
 const expandedEvents = ref(false)
 const openEvents = ref([])
