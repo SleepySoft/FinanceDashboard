@@ -8,7 +8,7 @@ router = APIRouter(prefix="/api/index-signals", tags=["index-signals"])
 
 @router.get("")
 def get_signals():
-    """信号看板全量数据：指数状态 + 近90天信号 + 全量统计。"""
+    """信号看板全量数据：指数状态 + 评估表 + 大跌事件复盘 + 近90天信号。"""
     data = core.load_signals_data()
     stats = core.compute_stats(data)
     signals = data.get("signals", [])
@@ -19,6 +19,8 @@ def get_signals():
         "signals": sorted(recent, key=lambda s: s["date"], reverse=True),
         "active": sorted(active, key=lambda s: s["date"], reverse=True),
         "stats": stats,
+        "verdicts": data.get("verdicts", []),
+        "events": data.get("events", []),
         "total": len(signals),
         "last_scan": data.get("last_scan"),
         "version": data.get("version", 1),

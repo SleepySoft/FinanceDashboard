@@ -397,6 +397,8 @@ def run_scan() -> dict:
         }
 
     data["indices"] = indices
+    data["verdicts"] = compute_verdicts(data, frames)
+    data["events"] = compute_events(data, frames)
     data["last_scan"] = _now()
     data.setdefault("version", 1)
     save_signals_data(data)
@@ -434,3 +436,138 @@ def compute_stats(data: dict) -> list:
             row[f"ntot{h}"] = n_tot
         out.append(row)
     return out
+
+
+# ─── 检测器评估结论（评级规则固化自 2026-10-13 回测） ────
+
+VERDICTS = {
+    "shrinking_rally":   {"verdict": "trusted", "note": "唯一跨牛熊稳健：缩量反弹=逃命窗口，T+20命中82%"},
+    "top_divergence":    {"verdict": "regime",  "note": "仅下跌趋势有效（熊市段T+20均-10.7%），牛市段反指"},
+    "rally_fail_ma20":   {"verdict": "regime",  "note": "下跌趋势中的反弹不过MA20=下跌中继，熊市段T+20均-3.1%"},
+    "bear_alignment":    {"verdict": "regime",  "note": "空头排列形成后延续性良好，下跌趋势中有效"},
+    "macd_cross":        {"verdict": "regime",  "note": "金叉牛市有效（T+20均+7.6%）转熊后反指；死叉熊市T+20均-6.3%"},
+    "rsi6_extreme":      {"verdict": "regime",  "note": "极端超卖T+5命中88%但只限牛市；熊市接飞刀"},
+    "ma_break_60":       {"verdict": "retired", "note": "跌破MA60本身滞后，已被空头排列覆盖，停用"},
+    "vol_spike_drop":    {"verdict": "retired", "note": "放量下跌多是恐慌底而非续跌起点，停用"},
+    "bot_divergence":    {"verdict": "retired", "note": "底背离在加速下跌段是接飞刀指令（T+10命中12%），停用"},
+    "bearish_engulfing": {"verdict": "retired", "note": "高位吞没是趋势终结信号≠下跌预测（T+20命中0%），停用"},
+}
+
+VERDICT_LABEL = {"trusted": "✅ 稳健", "regime": "⚠️ 分状态", "retired": "❌ 证伪"}
+
+
+def compute_verdicts(data: dict, frames: dict) -> list:
+    """检测器评估表：评级 + 当前市场状态下实测表现。"""
+    stats = compute_stats(data)
+    # 当前市场 regime：多数指数 vs MA60
+    current_regime = "below"
+    if frames:
+        below_n = sum(1 for d in frames.values() if len(d) and d["close"].iloc[-1] < d["ma60"].iloc[-1])
+        current_regime = "below" if below_n >= len(frames) / 2 else "above"
+
+    by_det = {}
+    for r in stats:
+        k = (r["detector"], r["direction"])
+        if k not in by_det or r["regime"] == current_regime:
+            by_det[k] = r  # 优先取当前 regime 的统计
+
+    seen = set()
+    out = []
+    for det, v in VERDICTS.items():
+        directions = [k[1] for k in by_det if k[0] == det]
+        for direc in directions or [None]:
+            seen.add(det)
+            st = by_det.get((det, direc))
+            out.append({
+                "detector": det,
+                "direction": direc,
+                "verdict": v["verdict"],
+                "verdict_label": VERDICT_LABEL[v["verdict"]],
+                "note": v["note"],
+                "current_regime": current_regime,
+                "n": st["n"] if st else 0,
+                "hit20": st["hit20"] if st else None,
+                "avg20": st["avg20"] if st else None,
+            })
+    return out
+
+
+# ─── 大跌事件复盘：事前信号视角 ─────────────────────────
+
+def compute_events(data: dict, frames: dict, lookback_days: int = 30, min_drop: float = 5.0) -> list:
+    """识别大跌段落（10日跌幅≤-5%），关联事前信号。
+    回答的问题：这波大跌之前，系统看到了什么？"""
+    raw = []
+    for code, d in frames.items():
+        if len(d) < 15:
+            continue
+        dd = d.sort_values("time").reset_index(drop=True).copy()
+        dd["ret10"] = dd["close"].pct_change(10) * 100
+        mask = dd["ret10"] <= -min_drop
+        seg_id = (mask != mask.shift()).cumsum()
+        for _, grp in dd[mask].groupby(seg_id):
+            trough_i = int(grp["close"].idxmin())
+            trough = dd.loc[trough_i]
+            raw.append({
+                "code": code,
+                "trough_date": str(trough["time"].date()),
+                "trough_close": round(float(trough["close"]), 2),
+                "ret10": round(float(trough["ret10"]), 2),
+                "peak_close": round(float(dd.loc[trough_i - 10, "close"]), 2) if trough_i >= 10 else None,
+            })
+
+    # 同期事件跨指数合并（谷底日相差≤5天视为同一波）
+    raw.sort(key=lambda e: e["trough_date"])
+    merged = []
+    for e in raw:
+        if merged and abs((pd.Timestamp(e["trough_date"]) - pd.Timestamp(merged[-1]["trough_date"])).days) <= 5:
+            merged[-1]["indices"].append(e)
+            if e["ret10"] < merged[-1]["ret10"]:
+                merged[-1]["trough_date"] = e["trough_date"]
+                merged[-1]["ret10"] = e["ret10"]
+        else:
+            merged.append({"trough_date": e["trough_date"], "ret10": e["ret10"], "indices": [e]})
+
+    signals = data.get("signals", [])
+    events = []
+    for m in merged:
+        trough_date = pd.Timestamp(m["trough_date"])
+        ev = {
+            "trough_date": m["trough_date"],
+            "worst_ret10": m["ret10"],
+            "indices": [f"{INDICES.get(x['code'],{}).get('name',x['code'])} {x['ret10']}%" for x in m["indices"]],
+            "warnings": [],   # 事前看空/预警信号
+            "noise": [],      # 事前看多（接飞刀）信号
+        }
+        for s in signals:
+            sd = pd.Timestamp(s["date"])
+            if not (trough_date - pd.Timedelta(days=lookback_days) <= sd <= trough_date):
+                continue
+            if s["code"] not in [x["code"] for x in m["indices"]] and len(m["indices"]) < 6:
+                continue
+            days_before = (trough_date - sd).days
+            px = s.get("price_at_signal")
+            entry = {
+                "date": s["date"], "code": s["code"],
+                "name": INDICES.get(s["code"], {}).get("name", s["code"]),
+                "detector": s["detector"], "direction": s["direction"],
+                "days_before": days_before,
+            }
+            # 信号至谷底的实际跌幅（用该指数自身K线）
+            f = frames.get(s["code"])
+            if f is not None and px:
+                mrow = f[f["time"].dt.strftime("%Y-%m-%d") == m["trough_date"]]
+                if len(mrow):
+                    tc = float(mrow.iloc[0]["close"])
+                    entry["move_to_trough"] = round((tc / px - 1) * 100, 2)
+            if s["direction"] == "bearish":
+                entry["verdict"] = "hit" if entry.get("move_to_trough", 0) < 0 else "miss"
+                ev["warnings"].append(entry)
+            else:
+                entry["verdict"] = "hit" if entry.get("move_to_trough", 0) > 0 else "miss"
+                ev["noise"].append(entry)
+        ev["warnings"].sort(key=lambda x: x["date"])
+        ev["noise"].sort(key=lambda x: x["date"])
+        events.append(ev)
+    events.sort(key=lambda e: e["trough_date"], reverse=True)
+    return events[:20]

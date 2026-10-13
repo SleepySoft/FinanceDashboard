@@ -5,14 +5,28 @@
     </div>
 
     <h1 class="page-title">指数征兆</h1>
-    <p class="page-subtitle">
-      大跌的征兆能不能被提前看见？每个信号固化预测、到期自动结算、按市场状态分组统计命中率。
-      信号必须带 regime 标签才有意义——牛市里的顶背离是假信号，熊市里的金叉是接飞刀。
-    </p>
+    <p class="page-subtitle">大跌前有没有征兆？每个信号触发时留下不可篡改的预测，到期对答案。历史数据说话，不靠感觉。</p>
 
-    <!-- 指数状态 -->
+    <!-- ① 市场状态评估卡 -->
+    <div class="card verdict-card" v-if="marketVerdict">
+      <div class="verdict-headline">
+        <span class="regime-badge" :class="marketVerdict.regime">{{ marketVerdict.regimeText }}</span>
+        <span class="verdict-text">{{ marketVerdict.text }}</span>
+      </div>
+      <div class="verdict-detail">
+        <div class="v-item" v-for="(v, i) in marketVerdict.points" :key="i">{{ v }}</div>
+      </div>
+      <div class="controls-row">
+        <button v-if="canWrite" class="primary" @click="scanNow" :disabled="scanning">
+          {{ scanning ? '扫描中...' : '立即扫描' }}
+        </button>
+        <span class="muted">累计 {{ total }} 条信号{{ lastScan ? ' · 上次 ' + fmtTime(lastScan) : '' }}</span>
+        <span v-if="scanMsg" class="scan-msg">{{ scanMsg }}</span>
+      </div>
+    </div>
+
+    <!-- 指数状态条 -->
     <div class="card" v-if="Object.keys(indices).length">
-      <h3>指数状态 <span class="muted">{{ indexDate }}</span></h3>
       <div class="idx-grid">
         <div v-for="(v, code) in indices" :key="code" class="idx-item" :class="v.regime?.close_vs_ma60">
           <div class="idx-name">{{ v.name }}</div>
@@ -27,91 +41,105 @@
       </div>
     </div>
 
-    <!-- 控制 -->
-    <div class="card controls">
-      <button v-if="canWrite" class="primary" @click="scanNow" :disabled="scanning">
-        {{ scanning ? '扫描中...' : '立即扫描' }}
-      </button>
-      <span class="muted">
-        累计 {{ total }} 条信号{{ lastScan ? ' · 上次扫描 ' + fmtTime(lastScan) : '' }}
-      </span>
-      <div v-if="scanMsg" class="scan-result">{{ scanMsg }}</div>
-    </div>
-
-    <!-- 检测器统计矩阵 -->
+    <!-- ② 检测器评估表 -->
     <div class="card">
-      <h3>检测器准确度 <span class="muted">按触发时的市场状态（收盘价 vs MA60）分组 · hit=T+20命中率</span></h3>
+      <h3>检测器评估 <span class="muted">当前市场状态下的实测表现 · n=样本数 hit20=T+20命中率</span></h3>
       <div class="stats-table-wrap">
         <table class="stats-table">
           <thead>
-            <tr>
-              <th>检测器</th>
-              <th>方向</th>
-              <th>市场状态</th>
-              <th class="num">样本</th>
-              <th class="num">hit5</th>
-              <th class="num">hit10</th>
-              <th class="num">hit20</th>
-              <th class="num">avg20%</th>
-              <th class="num">未结算</th>
-            </tr>
+            <tr><th>评级</th><th>检测器</th><th class="num">样本</th><th class="num">hit20</th><th class="num">avg20%</th><th>评语</th></tr>
           </thead>
           <tbody>
-            <tr v-for="(r, i) in stats" :key="i"
-                :class="{ retired: isRetired(r.detector), highlight: r.regime === 'below' && r.n >= 5 }">
-              <td>{{ detName(r.detector) }}</td>
-              <td :class="r.direction">{{ r.direction === 'bearish' ? '看空' : '看多' }}</td>
-              <td>{{ regName(r.regime) }}</td>
-              <td class="num">{{ r.n }}</td>
-              <td class="num">{{ pct(r.hit5) }}</td>
-              <td class="num">{{ pct(r.hit10) }}</td>
-              <td class="num" :class="hitClass(r, 20)">{{ pct(r.hit20) }}</td>
-              <td class="num" :class="r.avg20 < 0 ? 'down' : 'up'">{{ r.avg20 ?? '-' }}</td>
-              <td class="num muted">{{ r.pending || '' }}</td>
+            <tr v-for="(v, i) in verdicts" :key="i" :class="v.verdict">
+              <td class="badge-cell">{{ v.verdict_label }}</td>
+              <td>{{ detName(v.detector) }}<span v-if="v.direction" class="dir-tag" :class="v.direction">{{ v.direction === 'bearish' ? '空' : '多' }}</span></td>
+              <td class="num">{{ v.n }}</td>
+              <td class="num" :class="hitTone(v)">{{ v.hit20 == null ? '—' : v.hit20 + '%' }}</td>
+              <td class="num" :class="v.avg20 < 0 ? 'down' : 'up'">{{ v.avg20 ?? '—' }}</td>
+              <td class="note-cell">{{ v.note }}</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="muted small">
-        灰色行 = 已被回测证伪、不再检测的历史信号（保留样本用于对照）。
-        高亮行 = MA60下方触发的信号（回测证明只有这一组有预测力）。
-      </p>
     </div>
 
-    <!-- 未结算预测 -->
-    <div class="card" v-if="active.length">
-      <h3>未结算预测 <span class="count-badge">{{ active.length }}</span></h3>
-      <div class="sig-list">
-        <div v-for="s in active.slice(0, 30)" :key="s.id" class="sig-item" :class="s.direction">
-          <span class="sig-date">{{ s.date }}</span>
-          <span class="sig-idx">{{ idxName(s.code) }}</span>
-          <span class="sig-det">{{ detName(s.detector) }}</span>
-          <span class="sig-dir" :class="s.direction">{{ s.direction === 'bearish' ? '看空' : '看多' }}</span>
-          <span class="chip" :class="s.regime?.close_vs_ma60">{{ s.regime?.close_vs_ma60 === 'above' ? 'MA60上' : 'MA60下' }}</span>
-          <span class="muted" v-if="s.outcome?.fwd5 != null">T+5: {{ s.outcome.fwd5 }}%</span>
-          <span class="muted" v-if="s.outcome?.fwd10 != null">T+10: {{ s.outcome.fwd10 }}%</span>
-          <span class="muted">{{ daysLeft(s) }}</span>
+    <!-- ③ 大跌事件复盘 -->
+    <div class="card">
+      <h3>大跌事件复盘 <span class="muted">每波10日跌超5%的下跌 · 事前信号与接飞刀记录</span></h3>
+      <div class="event-list">
+        <div v-for="(e, i) in events.slice(0, expandedEvents ? events.length : 4)" :key="e.trough_date" class="event-item">
+          <div class="event-head" @click="toggleEvent(i)">
+            <span class="event-date">📉 {{ e.trough_date }}</span>
+            <span class="event-ret">{{ e.worst_ret10 }}%</span>
+            <span class="muted">{{ e.indices.join(' · ') }}</span>
+          </div>
+          <template v-if="openEvents.includes(i) || i < 2">
+            <div v-if="e.warnings.length" class="event-group">
+              <div class="group-label">事前预警（{{ e.warnings.length }}）</div>
+              <div v-for="(w, j) in e.warnings" :key="'w' + j" class="event-sig warn">
+                <span class="sig-date">{{ w.date }}</span>
+                <span class="sig-idx">{{ w.name }}</span>
+                <span class="sig-det">{{ detName(w.detector) }}</span>
+                <span class="sig-lead">提前{{ w.days_before }}天</span>
+                <span class="sig-move" :class="w.move_to_trough < 0 ? 'down' : 'up'">至谷底{{ w.move_to_trough }}%</span>
+                <span class="sig-verdict" :class="w.verdict">{{ w.verdict === 'hit' ? '✅ 命中' : '❌ 未中' }}</span>
+              </div>
+            </div>
+            <div v-if="e.noise.length" class="event-group">
+              <div class="group-label bad">接飞刀记录（{{ e.noise.length }}）<span class="muted"> — 看多信号在下跌段全部失效，是噪音</span></div>
+              <div v-for="(n, j) in e.noise" :key="'n' + j" class="event-sig noise">
+                <span class="sig-date">{{ n.date }}</span>
+                <span class="sig-idx">{{ n.name }}</span>
+                <span class="sig-det">{{ detName(n.detector) }}</span>
+                <span class="sig-lead">提前{{ n.days_before }}天</span>
+                <span class="sig-move down">至谷底{{ n.move_to_trough }}%</span>
+              </div>
+            </div>
+            <div v-if="!e.warnings.length && !e.noise.length" class="muted small">事前30天无信号记录</div>
+          </template>
         </div>
       </div>
+      <button v-if="events.length > 4" class="ghost" @click="expandedEvents = !expandedEvents">
+        {{ expandedEvents ? '收起' : `展开全部 ${events.length} 个事件` }}
+      </button>
     </div>
 
-    <!-- 信号时间线 -->
-    <div class="card" v-if="signals.length">
-      <h3>信号时间线 <span class="muted">近120天</span></h3>
-      <div class="sig-list">
-        <div v-for="s in signals" :key="s.id" class="sig-item" :class="s.direction">
-          <span class="sig-date">{{ s.date }}</span>
-          <span class="sig-idx">{{ idxName(s.code) }}</span>
-          <span class="sig-det">{{ detName(s.detector) }}</span>
-          <span class="sig-dir" :class="s.direction">{{ s.direction === 'bearish' ? '看空' : '看多' }}</span>
-          <span class="sig-src" :class="s.source">{{ s.source === 'backtest' ? '回测' : '实盘' }}</span>
-          <span v-if="s.outcome?.settled" class="sig-fwd">
-            <span :class="hitColor(s, 5)">5日{{ s.outcome.fwd5 }}%</span>
-            <span :class="hitColor(s, 20)">20日{{ s.outcome.fwd20 }}%</span>
-          </span>
-          <span v-else class="muted">结算中</span>
+    <!-- ④ 细节：未结算 + 时间线 -->
+    <div class="card">
+      <h3 class="foldable" @click="showDetail = !showDetail">{{ showDetail ? '▾' : '▸' }} 明细数据（未结算预测 · 信号时间线）</h3>
+      <template v-if="showDetail">
+        <div v-if="active.length" class="sub-section">
+          <div class="subsection-title">未结算预测（{{ active.length }}）</div>
+          <div class="sig-list">
+            <div v-for="s in active.slice(0, 20)" :key="s.id" class="sig-item" :class="s.direction">
+              <span class="sig-date">{{ s.date }}</span>
+              <span class="sig-idx">{{ idxName(s.code) }}</span>
+              <span class="sig-det">{{ detName(s.detector) }}</span>
+              <span class="sig-dir" :class="s.direction">{{ s.direction === 'bearish' ? '看空' : '看多' }}</span>
+              <span class="muted" v-if="s.outcome?.fwd5 != null">T+5: {{ s.outcome.fwd5 }}%</span>
+              <span class="muted" v-if="s.outcome?.fwd10 != null">T+10: {{ s.outcome.fwd10 }}%</span>
+              <span class="muted">{{ pendingHint(s) }}</span>
+            </div>
+          </div>
         </div>
-      </div>
+        <div class="sub-section">
+          <div class="subsection-title">信号时间线（近120天）</div>
+          <div class="sig-list">
+            <div v-for="s in signals" :key="s.id" class="sig-item" :class="s.direction">
+              <span class="sig-date">{{ s.date }}</span>
+              <span class="sig-idx">{{ idxName(s.code) }}</span>
+              <span class="sig-det">{{ detName(s.detector) }}</span>
+              <span class="sig-dir" :class="s.direction">{{ s.direction === 'bearish' ? '看空' : '看多' }}</span>
+              <span class="sig-src" :class="s.source">{{ s.source === 'backtest' ? '回测' : '实盘' }}</span>
+              <span v-if="s.outcome?.settled" class="sig-fwd">
+                <span :class="fwdHit(s, 5)">5日{{ s.outcome.fwd5 }}%</span>
+                <span :class="fwdHit(s, 20)">20日{{ s.outcome.fwd20 }}%</span>
+              </span>
+              <span v-else class="muted">结算中</span>
+            </div>
+          </div>
+        </div>
+      </template>
     </div>
   </div>
 </template>
@@ -123,51 +151,92 @@ import api from '../../../api.js'
 const data = ref({})
 const scanning = ref(false)
 const scanMsg = ref('')
-const canWrite = ref(document.cookie.includes('session') || true)
+const canWrite = ref(true)
+const showDetail = ref(false)
+const expandedEvents = ref(false)
+const openEvents = ref([])
 
 const indices = computed(() => data.value.indices || {})
-const indexDate = computed(() => Object.values(indices.value)[0]?.date || '')
-const stats = computed(() => (data.value.stats || []).filter(r => r.n >= 2 || r.pending >= 0).sort((a, b) => a.detector.localeCompare(b.detector)))
+const verdicts = computed(() => data.value.verdicts || [])
+const events = computed(() => data.value.events || [])
 const signals = computed(() => data.value.signals || [])
 const active = computed(() => data.value.active || [])
 const total = computed(() => data.value.total || 0)
 const lastScan = computed(() => data.value.last_scan)
 
+// ─── 市场状态评估卡 ───
+const marketVerdict = computed(() => {
+  const idxs = Object.values(indices.value)
+  if (!idxs.length) return null
+  const below = idxs.filter(v => v.regime?.close_vs_ma60 === 'below').length
+  const slopeDown = idxs.filter(v => v.regime?.ma60_slope === 'down').length
+  const allBelow = below === idxs.length
+  const allDown = slopeDown >= idxs.length * 0.7
+  const oversold = idxs.filter(v => (v.rsi6 ?? 100) < 15).length
+  const today = new Date().toISOString().slice(0, 10)
+  const todaySignals = signals.value.filter(s => s.date === today && s.source === 'live')
+
+  let regimeText, text
+  if (allBelow && allDown) {
+    regimeText = '下跌趋势'
+    text = '全部指数在MA60下方且MA60下拐——历史上这个状态下，看空信号有效、看多信号是接飞刀。反弹是减仓窗口，不是抄底信号。'
+  } else if (allBelow) {
+    regimeText = 'MA60下方'
+    text = '指数在MA60下方但中期均线尚未全面下拐——趋势转换期，信号可信度打折，等方向确认。'
+  } else if (!allBelow && !allDown) {
+    regimeText = '上涨趋势'
+    text = '多数指数在MA60上方——历史上这个状态下，看多信号（低位金叉、超卖）有效，看空信号多为假警报。'
+  } else {
+    regimeText = '震荡分化'
+    text = '指数状态分化——没有统一方向，信号按单指数状态分别参考。'
+  }
+
+  const points = []
+  points.push(`${below}/${idxs.length} 个指数在MA60下方，${slopeDown} 个MA60下拐`)
+  if (oversold) points.push(`${oversold} 个指数RSI6低于15（极端超卖）——历史上超卖反弹只限牛市有效，下跌趋势中超卖之后还有超卖`)
+  for (const s of todaySignals.slice(0, 3)) {
+    const vd = verdicts.value.find(v => v.detector === s.detector && v.direction === s.direction)
+    const perf = vd && vd.n >= 3 ? `当前状态下历史 hit20=${vd.hit20}%` : '当前状态下历史样本不足'
+    points.push(`今日信号：${idxName(s.code)} ${detName(s.detector)}${s.direction === 'bearish' ? '看空' : '看多'}——${vd ? vd.verdict_label : ''} · ${perf}`)
+  }
+  if (!todaySignals.length) points.push('今日暂无新触发信号')
+
+  return { regime: allBelow && allDown ? 'bear' : allBelow ? 'warn' : 'bull', regimeText, text, points }
+})
+
 const DET_NAMES = {
   top_divergence: '顶背离', rally_fail_ma20: '反抽不过MA20', shrinking_rally: '缩量反弹',
   bear_alignment: '空头排列', rsi6_extreme: 'RSI6极端', macd_cross: 'MACD交叉',
-  ma_break_60: '跌破MA60(已停用)', vol_spike_drop: '放量下跌(已停用)',
-  bot_divergence: '底背离(已停用)', bearish_engulfing: '高位吞没(已停用)',
+  ma_break_60: '跌破MA60', vol_spike_drop: '放量下跌',
+  bot_divergence: '底背离', bearish_engulfing: '高位吞没',
 }
-const RETIRED = new Set(['ma_break_60', 'vol_spike_drop', 'bot_divergence', 'bearish_engulfing'])
-
 function detName(d) { return DET_NAMES[d] || d }
-function isRetired(d) { return RETIRED.has(d) }
 function idxName(code) { return indices.value[code]?.name || code }
-function pct(v) { return v == null ? '-' : v + '%' }
-function regName(r) { return { above: 'MA60上方', below: 'MA60下方', unknown: '未知' }[r] || r }
-function hitClass(r, h) {
-  const v = r[`hit${h}`]
-  if (v == null) return ''
-  if (r.direction === 'bearish') return v >= 60 ? 'good' : v <= 40 ? 'bad' : ''
-  return v >= 60 ? 'good' : v <= 40 ? 'bad' : ''
+function fmtTime(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }
-function hitColor(s, h) {
+function hitTone(v) {
+  if (v.hit20 == null) return ''
+  if (v.direction === 'bearish') return v.hit20 >= 60 ? 'good' : v.hit20 <= 40 ? 'bad' : ''
+  return v.hit20 >= 60 ? 'good' : v.hit20 <= 40 ? 'bad' : ''
+}
+function fwdHit(s, h) {
   const v = s.outcome?.[`fwd${h}`]
   if (v == null) return ''
   const hit = s.direction === 'bearish' ? v < 0 : v > 0
   return hit ? 'up' : 'down'
 }
-function daysLeft(s) {
-  const fwd20 = s.outcome?.fwd20
-  if (fwd20 != null) return ''
-  const t10 = s.outcome?.fwd10
-  return t10 != null ? '等T+20结算' : (s.outcome?.fwd5 != null ? '等T+10' : '等T+5')
+function pendingHint(s) {
+  if (s.outcome?.fwd10 != null) return '等T+20结算'
+  if (s.outcome?.fwd5 != null) return '等T+10'
+  return '等T+5'
 }
-function fmtTime(iso) {
-  if (!iso) return ''
-  const d = new Date(iso)
-  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+function toggleEvent(i) {
+  const p = openEvents.value.indexOf(i)
+  if (p >= 0) openEvents.value.splice(p, 1)
+  else openEvents.value.push(i)
 }
 
 async function load() {
@@ -179,7 +248,7 @@ async function scanNow() {
   scanMsg.value = ''
   try {
     const r = await api.indexSignals.scan()
-    scanMsg.value = `完成：新信号 ${r.new_signals}，结算 ${r.settled}${r.errors?.length ? '，错误: ' + r.errors.join('; ') : ''}`
+    scanMsg.value = `新信号 ${r.new_signals}，结算 ${r.settled}`
     await load()
   } catch (e) {
     scanMsg.value = '扫描失败: ' + e.message
@@ -198,17 +267,35 @@ onMounted(load)
 .small { font-size: 12px; }
 .card { background: #1e293b; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
 .card h3 { margin: 0 0 12px; font-size: 15px; }
-.controls { display: flex; align-items: center; gap: 12px; }
-button.primary { background: #2563eb; color: white; border: none; padding: 7px 16px; border-radius: 6px; cursor: pointer; }
-button:disabled { opacity: 0.5; }
-.scan-result { font-size: 13px; color: #94a3b8; }
+.foldable { cursor: pointer; user-select: none; }
 
-.idx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+/* 评估卡 */
+.verdict-card { border-left: 4px solid #475569; }
+.verdict-card:has(.regime-badge.bear) { border-left-color: #dc2626; }
+.verdict-card:has(.regime-badge.bull) { border-left-color: #16a34a; }
+.verdict-card:has(.regime-badge.warn) { border-left-color: #d97706; }
+.verdict-headline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.regime-badge { font-size: 15px; font-weight: 700; padding: 3px 14px; border-radius: 8px; }
+.regime-badge.bear { background: #7f1d1d; color: #fca5a5; }
+.regime-badge.bull { background: #14532d; color: #86efac; }
+.regime-badge.warn { background: #78350f; color: #fcd34d; }
+.verdict-text { font-size: 14px; line-height: 1.6; color: #e2e8f0; flex: 1; min-width: 260px; }
+.verdict-detail { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.v-item { font-size: 13px; color: #94a3b8; padding-left: 12px; position: relative; }
+.v-item::before { content: '·'; position: absolute; left: 0; }
+.controls-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+button.primary { background: #2563eb; color: white; border: none; padding: 7px 16px; border-radius: 6px; cursor: pointer; }
+button.ghost { background: transparent; color: #94a3b8; border: 1px solid #475569; padding: 5px 12px; border-radius: 6px; cursor: pointer; margin-top: 8px; }
+button:disabled { opacity: 0.5; }
+.scan-msg { font-size: 13px; color: #94a3b8; }
+
+/* 指数状态条 */
+.idx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 .idx-item { background: #0f172a; border-radius: 8px; padding: 10px 12px; border-left: 3px solid #475569; }
 .idx-item.above { border-left-color: #16a34a; }
 .idx-item.below { border-left-color: #dc2626; }
 .idx-name { font-size: 12px; color: #94a3b8; }
-.idx-close { font-size: 20px; font-weight: 600; margin: 2px 0; }
+.idx-close { font-size: 18px; font-weight: 600; margin: 2px 0; }
 .idx-pct.up { color: #f87171; }
 .idx-pct.down { color: #4ade80; }
 .idx-meta { display: flex; gap: 6px; margin: 4px 0; }
@@ -219,20 +306,43 @@ button:disabled { opacity: 0.5; }
 .chip.slope.down { background: #7f1d1d; color: #fca5a5; }
 .idx-rsi { font-size: 11px; color: #64748b; }
 
+/* 评估表 */
 .stats-table-wrap { overflow-x: auto; }
 .stats-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.stats-table th, .stats-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid #334155; }
-.stats-table th.num, .stats-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.stats-table th, .stats-table td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #334155; vertical-align: top; }
+.stats-table th.num, .stats-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stats-table tr.retired { opacity: 0.45; }
-.stats-table tr.highlight { background: rgba(220, 38, 38, 0.07); }
-.stats-table td.bearish { color: #f87171; }
-.stats-table td.bullish { color: #4ade80; }
+.stats-table tr.trusted { background: rgba(22, 163, 74, 0.08); }
+.badge-cell { white-space: nowrap; font-size: 12px; }
+.note-cell { color: #94a3b8; font-size: 12px; line-height: 1.5; }
+.dir-tag { font-size: 10px; padding: 0 5px; border-radius: 5px; margin-left: 6px; }
+.dir-tag.bearish { background: #7f1d1d; color: #fca5a5; }
+.dir-tag.bullish { background: #14532d; color: #86efac; }
 .num.good { color: #4ade80; font-weight: 600; }
 .num.bad { color: #f87171; }
 .up { color: #4ade80; }
 .down { color: #f87171; }
 
-.count-badge { background: #334155; border-radius: 9px; padding: 1px 8px; font-size: 12px; margin-left: 6px; }
+/* 事件复盘 */
+.event-list { display: flex; flex-direction: column; gap: 10px; }
+.event-item { background: #0f172a; border-radius: 8px; padding: 10px 12px; }
+.event-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; cursor: pointer; }
+.event-date { font-weight: 600; }
+.event-ret { color: #f87171; font-weight: 700; font-variant-numeric: tabular-nums; }
+.event-group { margin-top: 8px; }
+.group-label { font-size: 12px; color: #94a3b8; margin-bottom: 4px; }
+.group-label.bad { color: #fbbf24; }
+.event-sig { display: flex; align-items: center; gap: 10px; padding: 4px 8px; font-size: 13px; flex-wrap: wrap; border-left: 2px solid #475569; margin: 3px 0; }
+.event-sig.warn { border-left-color: #dc2626; }
+.event-sig.noise { border-left-color: #b45309; opacity: 0.85; }
+.sig-lead { color: #94a3b8; font-size: 12px; }
+.sig-move { font-variant-numeric: tabular-nums; }
+.sig-verdict.hit { color: #4ade80; font-size: 12px; }
+.sig-verdict.miss { color: #f87171; font-size: 12px; }
+
+/* 明细 */
+.sub-section { margin-top: 10px; }
+.subsection-title { font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
 .sig-list { display: flex; flex-direction: column; gap: 4px; }
 .sig-item { display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: #0f172a; border-radius: 6px; font-size: 13px; flex-wrap: wrap; }
 .sig-item.bearish { border-left: 3px solid #dc2626; }

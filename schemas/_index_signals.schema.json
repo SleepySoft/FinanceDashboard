@@ -6,6 +6,8 @@
   "properties": {
     "version": { "type": "integer" },
     "indices": { "type": "object" },
+    "verdicts": { "type": "array" },
+    "events": { "type": "array" },
     "signals": {
       "type": "array",
       "items": {
