@@ -21,6 +21,7 @@
 
 ## 子系统一句话
 
+- **页面边界**：顶层页面统一归入 `frontend/src/features/<feature>/views/`；独立后端服务归入 `backend/modules/<module>/`，看板和股票详情最后做内部整理（[page-module-boundaries.md](page-module-boundaries.md)）。
 - **回测**：vectorbt 内核，策略注册表 + 记录持久化（[backtest-design.md](backtest-design.md)）。
 - **powbox**：Hashcash 风格 POW，前后端自包含模块，可直接拷去其他项目（[powbox-design.md](powbox-design.md)）。
 - **提醒**：个股面板负责创建与管理，顶部「提醒」进入跨股票时间轴；第一版只做站内持久提醒（[reminders.md](../drafts/reminders.md)）。
