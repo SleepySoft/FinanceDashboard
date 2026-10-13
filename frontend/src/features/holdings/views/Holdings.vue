@@ -133,8 +133,8 @@
 
 <script setup>
 import { ref, computed, onMounted, nextTick } from 'vue'
-import api from '../api.js'
-import { usePersistentSet, useScrollRestore } from '../composables/useSession.js'
+import api from '../../../api.js'
+import { usePersistentSet, useScrollRestore } from '../../../composables/useSession.js'
 
 const loading = ref(true)
 const loadError = ref('')
