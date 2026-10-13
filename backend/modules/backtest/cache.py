@@ -5,6 +5,10 @@ import os
 from datetime import datetime
 
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+DEFAULT_CACHE_DIR = os.path.join(PROJECT_ROOT, "data", "_backtest_cache")
+
+
 class BacktestCache:
     """
     回测结果缓存 — 基于参数哈希
@@ -17,7 +21,7 @@ class BacktestCache:
     """
 
     def __init__(self, cache_dir: str = None):
-        self.cache_dir = cache_dir or '/root/data/FinanceDashboard/data/backtest/cache'
+        self.cache_dir = cache_dir or DEFAULT_CACHE_DIR
         os.makedirs(self.cache_dir, exist_ok=True)
 
     def _make_key(self, strategy_id: str, params: dict,

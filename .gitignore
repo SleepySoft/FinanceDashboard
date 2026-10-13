@@ -35,6 +35,7 @@ data/_dashboard.json
 data/_users.json
 data/_sessions.json
 data/_secrets.json
+data/_backtest_cache/
 
 # Agent 访问密钥（本机文件，勿提交）
 agent_token.txt
