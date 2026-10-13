@@ -11,13 +11,13 @@ class StrategyRegistry:
 
     def __init__(self, custom_dir: str = None):
         self.strategies = {}  # {strategy_id: StrategyClass}
-        self.custom_dir = custom_dir or '/root/data/FinanceDashboard/backend/strategy/custom'
+        self.custom_dir = custom_dir or str(Path(__file__).resolve().parent / "custom")
         self._load_builtin()
         self._load_custom()
 
     def _load_builtin(self):
         """加载内置策略"""
-        from strategy.builtin import ma_cross, rsi_reversal, macd_trend, breakout
+        from .strategies import ma_cross, rsi_reversal, macd_trend, breakout
 
         modules = [ma_cross, rsi_reversal, macd_trend, breakout]
         for module in modules:
@@ -75,7 +75,7 @@ class StrategyRegistry:
 
     def _is_builtin(self, sid: str) -> bool:
         """判断是否为内置策略"""
-        from strategy.builtin import ma_cross, rsi_reversal, macd_trend, breakout
+        from .strategies import ma_cross, rsi_reversal, macd_trend, breakout
         builtin_modules = [ma_cross, rsi_reversal, macd_trend, breakout]
         for module in builtin_modules:
             for name, obj in inspect.getmembers(module):

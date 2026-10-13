@@ -10,7 +10,7 @@ import hashlib
 from typing import Dict, List, Optional
 from dataclasses import dataclass
 
-from backtest.data_provider import DataSource
+from .data_provider import DataSource
 
 
 @dataclass

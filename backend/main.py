@@ -19,7 +19,7 @@ from contextlib import asynccontextmanager, suppress
 from datetime import datetime, timezone, timedelta
 import auth
 from providers import router as providers_router
-from subsystems.backtest.routes import router as backtest_router
+from modules.backtest.routes import router as backtest_router
 from subsystems.anomaly.routes import router as anomaly_router
 from subsystems.index_signals.routes import router as index_signals_router
 from messages import router as messages_router

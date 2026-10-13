@@ -8,8 +8,8 @@ import numpy as np
 from typing import List, Dict, Optional
 from dataclasses import dataclass
 
-from backtest.factors import FactorEngine
-from backtest.engine import BacktestEngine, BacktestConfig
+from .factors import FactorEngine
+from .engine import BacktestEngine, BacktestConfig
 
 
 @dataclass
@@ -311,7 +311,7 @@ def quick_backtest(
             {"factor_id": "rsi", "operator": ">", "value": 70},
             "2023-01-01", "2024-12-31")
     """
-    from backtest.data_provider import get_data_source
+    from .data_provider import get_data_source
 
     ds = data_source or get_data_source('tushare')
     factor_engine = FactorEngine(ds)
