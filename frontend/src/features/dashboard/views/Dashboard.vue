@@ -681,11 +681,11 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch, shallowRef, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import api from '../api.js'
-import StockModal from '../components/StockModal.vue'
-import { usePersistentSet, readState, writeState, removeState, useScrollRestore } from '../composables/useSession.js'
-import auth from '../composables/useAuth.js'
-import statusCats from '../composables/useStatusCategories.js'
+import api from '../../../api.js'
+import StockModal from '../../../components/StockModal.vue'
+import { usePersistentSet, readState, writeState, removeState, useScrollRestore } from '../../../composables/useSession.js'
+import auth from '../../../composables/useAuth.js'
+import statusCats from '../../../composables/useStatusCategories.js'
 
 const route = useRoute()
 const router = useRouter()

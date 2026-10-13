@@ -10,9 +10,9 @@
 <script setup>
 import { computed, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import StockPanel from '../components/StockPanel.vue'
-import { useScrollRestore } from '../composables/useSession.js'
-import auth from '../composables/useAuth.js'
+import StockPanel from '../../../components/StockPanel.vue'
+import { useScrollRestore } from '../../../composables/useSession.js'
+import auth from '../../../composables/useAuth.js'
 
 const route = useRoute()
 const router = useRouter()
