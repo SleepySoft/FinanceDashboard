@@ -106,6 +106,7 @@ data/
 20. **页面优先的模块边界（2026-10-13）** — 前端顶层页面统一放在 `frontend/src/features/<feature>/views/`；分析、回测、异动、指数征兆、持仓、提醒、消息的后端服务统一放在 `backend/modules/<module>/`。看板和股票详情是成熟核心页面，内部重构必须最后进行，子功能留在各自模块目录，不按技术层横向拆散。完整映射见 `docs/what/page-module-boundaries.md`。
 21. **文件使用台账（2026-10-13）** — 运行时文件、动态加载文件、运维工具、研究材料和兼容保留文件统一记录在 `docs/what/file-usage-inventory.md`。不参与产品运行的研究脚本与产物放 `research/`，诊断脚本放 `scripts/diagnostics/`；后续清理必须先更新台账并核对动态加载和外部入口。
 22. **回测与分析完成边界（2026-10-13）** — 回测执行统一由 `backend/modules/backtest/service.py` 编排，`records.py` 独占 `_backtest_records.json`，缓存使用项目相对目录 `data/_backtest_cache/`。分析完成副作用由 `backend/modules/analysis/completion.py` 编排；股票元数据、报告价格快照、Agent 提醒和报告缓存全部成功后，任务才写为 `completed`，失败时保持原状态供重试。
+23. **薄内核 + 共享领域 + 功能模块（2026-10-13）** — 系统采用模块化单体：稳定且无业务语义的数据安全、权限、配置和调度能力进入薄 `core`；股票与行情作为跨页面共享领域；回测、分析、异动、持仓等保持模块自治。`core` 不得导入业务模块，每种数据文件只能有一个写入所有者。看板和股票详情最后迁移。完整规则见 `docs/what/kernel-and-feature-architecture.md`。
 
 ## 登录与权限（2026-08-11 新增）
 

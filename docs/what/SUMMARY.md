@@ -21,6 +21,7 @@
 
 ## 子系统一句话
 
+- **总体架构**：采用薄内核 + 共享领域 + 功能模块；技术不变量进 `core`，股票/行情语义进共享领域，页面算法留在各自模块（[kernel-and-feature-architecture.md](kernel-and-feature-architecture.md)）。
 - **页面边界**：顶层页面统一归入 `frontend/src/features/<feature>/views/`；独立后端服务归入 `backend/modules/<module>/`，看板和股票详情最后做内部整理（[page-module-boundaries.md](page-module-boundaries.md)）。
 - **文件边界**：运行时、动态加载、运维工具、研究材料和兼容文件按 [file-usage-inventory.md](file-usage-inventory.md) 持续登记；低静态引用不等于可删除。
 - **回测**：vectorbt 内核，策略注册表 + 记录持久化（[backtest-design.md](backtest-design.md)）。
