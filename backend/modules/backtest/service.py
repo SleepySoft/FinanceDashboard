@@ -175,10 +175,10 @@ def run_backtest(req: BacktestRunReq):
         )
         if cached:
             return {
+                **cached,
                 "id": f"bt_{uuid.uuid4().hex[:8]}",
                 "status": "success",
                 "from_cache": True,
-                **cached
             }
 
     # 获取数据

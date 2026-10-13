@@ -67,7 +67,13 @@ class BacktestServiceTests(unittest.TestCase):
             end_date="2026-03-01",
             use_cache=True,
         )
-        cached = {"summary": {"total_return": 0.2}, "trades": []}
+        cached = {
+            "id": "bt_old",
+            "status": "success",
+            "from_cache": False,
+            "summary": {"total_return": 0.2},
+            "trades": [],
+        }
         with (
             patch.object(service, "get_registry", return_value=_Registry()),
             patch.object(service.cache, "get", return_value=cached),
@@ -76,6 +82,7 @@ class BacktestServiceTests(unittest.TestCase):
             result = service.run_backtest(req)
 
         self.assertTrue(result["from_cache"])
+        self.assertNotEqual(result["id"], "bt_old")
         self.assertEqual(result["summary"], cached["summary"])
         save_record.assert_not_called()
 
