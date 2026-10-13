@@ -19,7 +19,7 @@ from contextlib import asynccontextmanager, suppress
 from datetime import datetime, timezone, timedelta
 import auth
 from providers import router as providers_router
-from modules.analysis import routes as analysis_routes, service as analysis_service
+from modules.analysis import completion as analysis_completion, routes as analysis_routes
 from modules.backtest.routes import router as backtest_router
 from modules.anomaly.routes import router as anomaly_router
 from modules.index_signals.routes import router as index_signals_router
@@ -1242,47 +1242,14 @@ def delete_note(code: str, note_time: str):
         pass
     return {"deleted": note_time}
 
-def _complete_analysis_task(task: dict, req):
-    """Temporary adapter until stock/report services are extracted from this module."""
-    # Create stock entry if not exists
-    code = task["code"]
-    name = task.get("name", code)
-    if not os.path.exists(_meta_path(code)) and not os.path.exists(_state_path(code)):
-        _init_stock(code, name, task.get("sector", ""))
-
-    # Mark stock as unread - new analysis report not yet reviewed by user
-    meta = _load_meta(code)
-    meta.setdefault("tags", {})["unread"] = True
-    price = _current_stock_price(code)
-    if price is not None:
-        submitted_paths = [req.report_path] if req.report_path else []
-        submitted_paths.extend(
-            report.get("path") for report in (req.reports or [])
-            if isinstance(report, dict) and report.get("path")
-        )
-        report_prices = meta.setdefault("record_prices", {}).setdefault("reports", {})
-        for report_path in submitted_paths:
-            report_id = str(report_path).replace("\\", "/").rsplit("/", 1)[-1]
-            if report_id.endswith(".md"):
-                report_id = report_id[:-3]
-            if report_id:
-                report_prices[report_id] = price
-    _save_meta(code, meta)
-
-    submitted_paths = [req.report_path] if req.report_path else []
-    submitted_paths.extend(
-        report.get("path") for report in (req.reports or [])
-        if isinstance(report, dict) and report.get("path")
-    )
-    report_ids = [str(path).replace("\\", "/").rsplit("/", 1)[-1].removesuffix(".md")
-                  for path in submitted_paths]
-    reminder_service.replace_agent_proposals(code, task_id, req.reminders or [], report_ids)
-
-    # Update reports cache (program-managed, no hand-editing)
-    _update_reports_cache(code, name)
-
-
-analysis_service.configure(on_complete=_complete_analysis_task)
+analysis_completion.configure(
+    stock_exists=lambda code: os.path.exists(_meta_path(code)) or os.path.exists(_state_path(code)),
+    init_stock=_init_stock,
+    load_meta=_load_meta,
+    save_meta=_save_meta,
+    current_price=_current_stock_price,
+    update_reports_cache=_update_reports_cache,
+)
 
 # ─── Dashboard ────────────────────────────────────────
 

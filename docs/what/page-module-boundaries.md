@@ -16,8 +16,8 @@
 |------|----------|----------|----------|
 | 看板 | `features/dashboard/views/Dashboard.vue` | `main.py` 的 dashboard/price/cache 能力及股票共享服务 | 成熟核心页，整页保留，最后做内部整理 |
 | 股票详情 | `features/stock-detail/views/StockDetail.vue` | `main.py` 股票/报告/笔记接口及 `ladder.py`、`price_levels.py`、`views.py` | 成熟核心页，共享 `StockPanel`，不提前拆散 |
-| 分析请求 | `features/analysis/views/AnalysisRequests.vue` | `modules/analysis/` | 请求队列、领取、完成、失败形成独立工作流 |
-| 回测 | `features/backtest/views/` | `modules/backtest/` | 页面、策略注册、数据源、引擎和记录集中在同一模块 |
+| 分析请求 | `features/analysis/views/AnalysisRequests.vue` | `modules/analysis/` | 请求队列、领取、完成、失败及股票侧完成编排形成独立工作流 |
+| 回测 | `features/backtest/views/` | `modules/backtest/` | 页面、执行服务、记录仓库、策略注册、数据源和引擎集中在同一模块 |
 | 异动 | `features/anomaly/views/AnomalyBoard.vue` | `modules/anomaly/` | 扫描与页面接口集中管理 |
 | 指数征兆 | `features/index-signals/views/IndexSignals.vue` | `modules/index_signals/` | 数据源、检测器、缓存、扫描与路由集中管理 |
 | 持仓 | `features/holdings/views/Holdings.vue` | `modules/holdings/` | `holdings.json` 读写、成交重建和 API 保持聚合 |

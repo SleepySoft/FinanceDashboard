@@ -105,6 +105,7 @@ data/
 19. **个股提醒与全局时间轴（2026-10-07 新增，`backend/modules/reminders/`）** — 提醒按股票存入 `reminders.json`，核心字段为未来时间 `remind_at` 与事项 `action`。用户在个股面板创建的提醒立即为 `active`；Agent 只能随任务完成请求提交 `proposed` 建议，用户接受后才生效。顶部「提醒」入口显示到期和待确认数量，`/reminders` 提供跨股票时间轴、列表和状态筛选。提醒是站内持久记录，不会自动执行分析或发送站外通知。
 20. **页面优先的模块边界（2026-10-13）** — 前端顶层页面统一放在 `frontend/src/features/<feature>/views/`；分析、回测、异动、指数征兆、持仓、提醒、消息的后端服务统一放在 `backend/modules/<module>/`。看板和股票详情是成熟核心页面，内部重构必须最后进行，子功能留在各自模块目录，不按技术层横向拆散。完整映射见 `docs/what/page-module-boundaries.md`。
 21. **文件使用台账（2026-10-13）** — 运行时文件、动态加载文件、运维工具、研究材料和兼容保留文件统一记录在 `docs/what/file-usage-inventory.md`。不参与产品运行的研究脚本与产物放 `research/`，诊断脚本放 `scripts/diagnostics/`；后续清理必须先更新台账并核对动态加载和外部入口。
+22. **回测与分析完成边界（2026-10-13）** — 回测执行统一由 `backend/modules/backtest/service.py` 编排，`records.py` 独占 `_backtest_records.json`，缓存使用项目相对目录 `data/_backtest_cache/`。分析完成副作用由 `backend/modules/analysis/completion.py` 编排；股票元数据、报告价格快照、Agent 提醒和报告缓存全部成功后，任务才写为 `completed`，失败时保持原状态供重试。
 
 ## 登录与权限（2026-08-11 新增）
 

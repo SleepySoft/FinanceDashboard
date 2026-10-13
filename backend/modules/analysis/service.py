@@ -1,19 +1,10 @@
 import uuid
 from datetime import datetime, timezone
-from typing import Callable, Optional
 
 from fastapi import HTTPException
 
-from . import repository
+from . import completion, repository
 from .models import AgentTaskCompleteReq, SubmitRequestReq
-
-
-_on_complete: Optional[Callable[[dict, AgentTaskCompleteReq], None]] = None
-
-
-def configure(*, on_complete: Callable[[dict, AgentTaskCompleteReq], None]):
-    global _on_complete
-    _on_complete = on_complete
 
 
 def _now() -> str:
@@ -81,18 +72,18 @@ def complete_task(task_id: str, req: AgentTaskCompleteReq) -> dict:
     task = next((task for task in tasks if task["id"] == task_id), None)
     if not task:
         raise HTTPException(404, "Task not found")
-    task["status"] = "completed"
-    task["completed_at"] = _now()
-    task["result"] = {
+    result = {
         "report_path": req.report_path,
         "summary": req.summary,
         "reports": req.reports,
         "reminders": len(req.reminders or []),
     }
+    # 股票、报告缓存和提醒全部成功后再提交任务状态；失败时保留原状态以便重试。
+    completion.apply(task, req)
+    task["status"] = "completed"
+    task["completed_at"] = _now()
+    task["result"] = result
     repository.save_tasks(tasks)
-    if _on_complete is None:
-        raise RuntimeError("analysis completion hook is not configured")
-    _on_complete(task, req)
     return task
 
 
