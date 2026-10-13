@@ -21,7 +21,7 @@ import auth
 from providers import router as providers_router
 from modules.analysis import routes as analysis_routes, service as analysis_service
 from modules.backtest.routes import router as backtest_router
-from subsystems.anomaly.routes import router as anomaly_router
+from modules.anomaly.routes import router as anomaly_router
 from subsystems.index_signals.routes import router as index_signals_router
 from messages import router as messages_router
 from feedback import router as feedback_router
@@ -411,7 +411,7 @@ def _run_price_refresh_job() -> dict:
 
 
 def _run_anomaly_scan_job() -> dict:
-    from subsystems.anomaly.core import run_daily_scan
+    from modules.anomaly.core import run_daily_scan
     return run_daily_scan(trade_date=None)
 
 
