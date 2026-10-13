@@ -132,6 +132,10 @@ export default {
     clearAll: (code) => api(`/stocks/${code}/feedback/all`, { method: 'DELETE' }),
     remove: (code, username) => api(`/stocks/${code}/feedback/${encodeURIComponent(username)}`, { method: 'DELETE' }),
   },
+  indexSignals: {
+    list: () => api('/index-signals'),
+    scan: () => api('/index-signals/scan', { method: 'POST' }),
+  },
   holdings: {
     list: () => api('/holdings'),
     get: (code) => api(`/holdings/${code}`),

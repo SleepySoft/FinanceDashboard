@@ -171,14 +171,14 @@ function fmtTime(iso) {
 }
 
 async function load() {
-  data.value = await api('/index-signals')
+  data.value = await api.indexSignals.list()
 }
 
 async function scanNow() {
   scanning.value = true
   scanMsg.value = ''
   try {
-    const r = await api('/index-signals/scan', { method: 'POST' })
+    const r = await api.indexSignals.scan()
     scanMsg.value = `完成：新信号 ${r.new_signals}，结算 ${r.settled}${r.errors?.length ? '，错误: ' + r.errors.join('; ') : ''}`
     await load()
   } catch (e) {
