@@ -12,7 +12,7 @@ import Messages from './views/Messages.vue'
 import Reminders from './views/Reminders.vue'
 import StrategyLibrary from './features/backtest/views/StrategyLibrary.vue'
 import Backtest from './features/backtest/views/Backtest.vue'
-import IndexSignals from './subsystems/index_signals/views/IndexSignals.vue'
+import IndexSignals from './features/index-signals/views/IndexSignals.vue'
 import auth from './composables/useAuth.js'
 
 const routes = [

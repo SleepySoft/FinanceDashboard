@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 import numpy as np
 import pandas as pd
 
-from subsystems.index_signals import core
+from modules.index_signals import core
 
 
 def make_frame(days=300):
