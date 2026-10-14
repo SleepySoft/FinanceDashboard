@@ -1,6 +1,6 @@
 # 文件使用台账
 
-> 最近审计：2026-10-13
+> 最近审计：2026-10-14
 > 目的：记录文件是否参与运行、为何保留，以及下一批清理候选。后续文件整理以本台账为基线，不再仅凭文件名删除。
 
 ## 使用分类
@@ -41,6 +41,13 @@
 - `docs/index-timeline.md/json` → `research/index-cycles/`。
 
 网格筛选脚本的输出路径已改为脚本所在目录，不再污染正式 `data/`。
+
+## 2026-10-14 指数研究补全
+
+- `research/index-cycles/build_index_timeline.py`：全历史指数周期生成器，只写研究目录。
+- `research/index-cycles/l1-segments.csv`、`l2-segments.csv`：共享时间轴上的牛熊阶段与阶段内主要涨跌，可直接用于回测分组。
+- `research/index-cycles/daily/*.csv`：六个主要指数从各自首日起的回测切片日线，带 L1/L2 阶段 ID。
+- `research/index-cycles/index-timeline.md/json`：由生成器重建为全历史逐年分析及两级阶段摘要。
 
 ### 移入诊断目录
 

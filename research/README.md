@@ -5,7 +5,7 @@
 ## 目录
 
 - `grid-screening/`：ETF 网格适配度研究；脚本和当前 CSV 结果放在一起。
-- `index-cycles/`：A 股指数周期索引的 Markdown 阅读版与 JSON 结构化版本。
+- `index-cycles/`：A 股主要指数全历史两级周期研究；含可复跑脚本、阶段清单、Markdown/JSON 摘要和回测切片日线。
 - `stock-analysis/`：未纳入正式个股 `data/{code}/reports/` 体系的历史专题分析。
 
 ## 边界
