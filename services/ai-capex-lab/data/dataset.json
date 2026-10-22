@@ -1,0 +1,60 @@
+{
+  "meta": {
+    "name": "US AI Investment Dataset",
+    "version": "0.1.0",
+    "updated": "2026-10-22",
+    "unit": "USD billions",
+    "note": "All figures are company-wide capex (NOT AI-only; no company discloses AI-only capex). AI-only portion is a model assumption (default 65%). Capex definitions differ per company: Amazon cash capex; Microsoft incl. finance leases; Alphabet PPE purchases; Meta PPE + finance-lease principal; Oracle net cash capex. NVIDIA fiscal year ends late January — fiscal year N mapped to calendar year N-1."
+  },
+  "capex_annual": {
+    "years": [2023, 2024, 2025, 2026],
+    "2026_is": "guidance midpoint",
+    "companies": {
+      "Amazon":   {"values": [52.7, 83.0, 131.8, 220.0], "source": "aicomputetracker.com buildout table (2026-10-15); 2026 guidance raised from $200B to $220B (2026-08)"},
+      "Microsoft":{"values": [41.2, 75.6, 118.0, 175.0], "source": "aicomputetracker; platformonomics.com 2025 retrospective ($118B incl. finance leases); FY26 tracking $120B+/qtr run-rate"},
+      "Alphabet": {"values": [32.3, 52.5, 91.4, 200.0], "source": "10-K/10-Q; 2026 guidance $195-205B (raised Aug 2026 from $180-190B)"},
+      "Meta":     {"values": [28.1, 39.2, 72.2, 137.5],  "source": "earnings releases; 2026 guidance $130-145B; Hyperion SPV ($27B) off-balance-sheet NOT included"},
+      "Oracle":   {"values": [6.9, 21.2, 55.7, 70.0],    "source": "aicomputetracker; FY27 estimate net cash capex, not comparable to prior gross", "optional": true}
+    }
+  },
+  "capex_quarterly_2026_h1": {
+    "note": "2026 H1 actuals",
+    "big4_total": 301.0,
+    "meta_q2": 31.1,
+    "google_q2": 44.9,
+    "source": "io-fund.com (2026-08-05); CFO Dive (2026-09-08)"
+  },
+  "nvidia_datacenter": {
+    "note": "NVIDIA fiscal year ends ~Jan 28; FYn mapped to calendar year n-1 approximately",
+    "fiscal_years": [2023, 2024, 2025, 2026, 2027],
+    "values": [15.0, 47.4, 115.2, 193.5, null],
+    "fy2026_total_revenue": 215.9,
+    "fy2027_h1": 164.3,
+    "fy2027_q2_annualized": 356.0,
+    "source": "NVIDIA press releases; Q2 FY2027 $89.0B +117% YoY (2026-08-26); midgardfinance.com research"
+  },
+  "ai_model_revenue": {
+    "note": "Narrow definition: foundation-model labs only (gross). Anthropic figures include partner co-sell revenue that partially overlaps with cloud AI revenue — overlap flagged, not removed.",
+    "years": [2023, 2024, 2025, 2026],
+    "OpenAI":   {"values": [1.6, 3.7, 20.0, 50.0], "note_2026": "annualized ~$50B as of Sep 2026; year-end target >=$70B; Q1'26 $5.7B"},
+    "Anthropic":{"values": [0.1, 1.0, 8.0, 65.0],  "note_2026": "annualized $65B Jul 2026 (gross incl. cloud partners); Jan 2026 run-rate was $9B; NYT: >$100B expected by year-end"},
+    "Others":   {"values": [0.3, 0.8, 3.0, 7.0],   "note_2026": "xAI ~$2-3B, Perplexity ~$1B, Cohere/Mistral ~$2-3B, estimate"},
+    "sources": "company reports via press; user survey 2026-10-16; Futurum (2026-02-12) for early series"
+  },
+  "commitments_off_balance": {
+    "meta_uncommenced_leases": 182.9,
+    "meta_noncancelable_commitments": 237.7,
+    "moodys_uncommenced_dc_leases_hyperscale5": 662.0,
+    "moodys_note": "= 113% of adjusted debt (Feb 2026)",
+    "sp_big5_cumulative_5y": 1100.0,
+    "sp_projection_through_2030": 5300.0,
+    "ms_2027_big5_forecast": 1120.0,
+    "sources": "MLQ.ai (2026-08-02); Moody's via MLQ; S&P Global via cfodive.com (2026-09-08); Morgan Stanley via press"
+  },
+  "capex_share_estimates": {
+    "alphabet_2025": "60% servers / 40% DC+networking",
+    "amazon_aws_share_2025": "AWS capex $96.5B = 72% of Amazon total (platformonomics)",
+    "external_estimates_ai_share_of_big4_capex": "60-70% (Axis Intelligence via intellectia.ai)",
+    "default_assumption": 0.65
+  }
+}

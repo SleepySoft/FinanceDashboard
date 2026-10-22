@@ -1,0 +1,114 @@
+/* AI Capex Lab — visual reference: Financial Times graphics desk
+   (John Burn-Murdoch school): warm paper, ink text, disciplined accents. */
+
+:root {
+  --paper: #FFF9F0;
+  --paper-card: #FFFFFF;
+  --ink: #26221D;
+  --ink-soft: #5C564F;
+  --ink-faint: #8A8378;
+  --line: #E4DCCB;
+  --blue: #0F5499;
+  --blue-deep: #0A3A6B;
+  --teal: #0F8299;
+  --red: #990F3D;
+  --red-soft: rgba(153, 15, 61, .10);
+  --green: #0E8A5F;
+  --ochre: #C77B12;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--ink);
+  padding: 28px 20px 18px;
+}
+.masthead-inner { max-width: 1180px; margin: 0 auto; }
+.kicker {
+  font-size: 11px; letter-spacing: .22em; color: var(--red);
+  font-weight: 700; margin-bottom: 6px;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: 34px; font-weight: 700; letter-spacing: .01em;
+}
+.standfirst {
+  margin-top: 8px; max-width: 720px; color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.board {
+  max-width: 1180px; margin: 18px auto 0; padding: 0 20px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+.score {
+  background: var(--paper-card); border: 1px solid var(--line);
+  border-top: 3px solid var(--blue); padding: 10px 14px;
+}
+.score-label { font-size: 11px; color: var(--ink-faint); letter-spacing: .04em; }
+.score-value {
+  font-family: Georgia, serif; font-size: 24px; font-weight: 700;
+  color: var(--ink); margin-top: 2px;
+}
+.score:first-child { border-top-color: var(--red); }
+.score:first-child .score-value { color: var(--red); }
+
+.controls {
+  max-width: 1180px; margin: 18px auto 0; padding: 14px 20px 18px;
+  background: var(--paper-card); border: 1px solid var(--line);
+}
+.presets { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.presets-hint { font-size: 12px; color: var(--ink-faint); margin-left: 8px; }
+.preset-btn {
+  font: inherit; font-size: 13px; padding: 5px 16px; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--ink);
+}
+.preset-btn.active { background: var(--ink); color: var(--paper); }
+
+.sliders {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px 22px;
+}
+.slider-row { font-size: 12px; }
+.slider-head { display: flex; justify-content: space-between; color: var(--ink-soft); }
+.slider-val { font-weight: 700; color: var(--blue-deep); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--blue); margin-top: 3px; }
+.slider-check { display: flex; align-items: center; gap: 6px; margin-top: 2px; color: var(--ink-soft); }
+.slider-check input { accent-color: var(--blue); }
+
+.charts {
+  max-width: 1180px; margin: 18px auto 0; padding: 0 20px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+}
+.chart-card {
+  background: var(--paper-card); border: 1px solid var(--line);
+  padding: 16px 16px 8px;
+}
+.chart-card.full { grid-column: 1 / -1; }
+.chart-card h2 {
+  font-family: Georgia, "Songti SC", serif; font-size: 18px;
+  border-left: 4px solid var(--red); padding-left: 10px;
+}
+.chart-note { font-size: 12px; color: var(--ink-faint); margin: 6px 0 4px; padding-left: 14px; }
+.chart { width: 100%; height: 340px; }
+.chart.tall { height: 420px; }
+
+.colophon {
+  max-width: 1180px; margin: 22px auto 40px; padding: 14px 20px;
+  border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-faint);
+}
+.colophon code { background: #F1EAD9; padding: 0 4px; }
+
+@media (max-width: 860px) {
+  .charts { grid-template-columns: 1fr; }
+  h1 { font-size: 26px; }
+}

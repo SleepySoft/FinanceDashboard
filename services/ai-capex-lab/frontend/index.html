@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI资本开支沙盒 · AI Capex Lab</title>
+<link rel="stylesheet" href="./static/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="kicker">AI CAPEX LAB</div>
+    <h1>AI资本开支沙盒</h1>
+    <p class="standfirst">一个问题：<strong>累计投进去的钱，什么时候能被累计赚回来的钱追上？</strong>拖动滑块，自己当一回空头或多头。所有金额为十亿美元。</p>
+  </div>
+</header>
+
+<div class="board" id="scoreboard">
+  <div class="score"><div class="score-label">交点年份</div><div class="score-value" id="sb-cross">—</div></div>
+  <div class="score"><div class="score-label">累计AI资本开支 (2035)</div><div class="score-value" id="sb-cumcx">—</div></div>
+  <div class="score"><div class="score-label">累计AI收入 (2035)</div><div class="score-value" id="sb-cumrev">—</div></div>
+  <div class="score"><div class="score-label">折旧峰值</div><div class="score-value" id="sb-dep">—</div></div>
+  <div class="score"><div class="score-label">年度P&amp;L转正</div><div class="score-value" id="sb-pl">—</div></div>
+</div>
+
+<div class="controls">
+  <div class="presets">
+    <button class="preset-btn" data-preset="bear">熊市</button>
+    <button class="preset-btn active" data-preset="base">基准</button>
+    <button class="preset-btn" data-preset="bull">牛市</button>
+    <span class="presets-hint">预设只是起点，滑块才是观点</span>
+  </div>
+  <div class="sliders" id="sliders"></div>
+</div>
+
+<main class="charts">
+  <section class="chart-card full">
+    <h2>The Gap · 累计投入 vs 累计收入</h2>
+    <p class="chart-note">蓝色=累计AI相关资本开支，绿色=累计AI收入，红色阴影=缺口。交点即"回本之年"。虚线之后是投影。</p>
+    <div id="chart-gap" class="chart tall"></div>
+  </section>
+
+  <section class="chart-card">
+    <h2>折旧墙 · 按采购年份分层</h2>
+    <p class="chart-note">每一年的资本开支在折旧年限内摊销。墙越高，利润表越疼。</p>
+    <div id="chart-wall" class="chart"></div>
+  </section>
+
+  <section class="chart-card">
+    <h2>地面真相 · Big-4资本开支 × 英伟达</h2>
+    <p class="chart-note"> stacked柱=Big-4分项，线=英伟达数据中心收入（右轴，财年近似映射）。云厂花出去的，六成流向英伟达。</p>
+    <div id="chart-truth" class="chart"></div>
+  </section>
+
+  <section class="chart-card">
+    <h2>年度对决 · AI收入 vs 折旧</h2>
+    <p class="chart-note">绿柱=AI收入，红柱=AI基础设施折旧。绿柱持续高过红柱，这台机器才算自给自足。</p>
+    <div id="chart-pl" class="chart"></div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <p><strong>数据口径与免责</strong>：资本开支为公司整体口径（无公司披露纯AI口径），Big-4含亚马逊物流/零售资产；英伟达财年至1月末，财年N近似映射日历年N−1；"AI收入"窄口径=模型实验室毛收入，Anthropic含云伙伴共销、与云AI收入存在重叠。2026年资本开支为指引中值。所有投影均为情景假设，非预测。</p>
+  <p>来源：公司10-K/财报电话会、aicomputetracker.com（2026-10-15）、platformonomics.com、NVIDIA新闻稿、S&amp;P Global、Moody's。数据集：<code>data/dataset.json</code>。</p>
+</footer>
+
+<script src="./static/vendor/echarts.min.js"></script>
+<script src="./static/app.js"></script>
+</body>
+</html>
