@@ -136,6 +136,10 @@ export default {
     list: () => api('/index-signals'),
     scan: () => api('/index-signals/scan', { method: 'POST' }),
   },
+  articles: {
+    list: () => api('/articles'),
+    content: (path) => api(`/articles/content?path=${encodeURIComponent(path)}`),
+  },
   holdings: {
     list: () => api('/holdings'),
     get: (code) => api(`/holdings/${code}`),
