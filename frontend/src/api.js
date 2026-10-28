@@ -1,14 +1,19 @@
 const API_BASE = '/api'
+const DEFAULT_TIMEOUT_MS = 20000 // 网络层停顿保护：连接 Stall 时最多等 20s 即失败，避免永久转圈
 
 // ─── Global Toast System ───────────────────────────────────────
 // Emit toast events anywhere: window.dispatchEvent(new CustomEvent('fd:toast', { detail: { message, type, duration } }))
 
 async function api(path, opts = {}) {
+  const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
   try {
     const headers = { 'Content-Type': 'application/json', ...opts.headers }
     const res = await fetch(API_BASE + path, {
       headers,
       ...opts,
+      signal: ctrl.signal,
       body: opts.body ? JSON.stringify(opts.body) : undefined,
     })
     if (!res.ok) {
@@ -23,13 +28,19 @@ async function api(path, opts = {}) {
     }
     return res.json()
   } catch (networkErr) {
-    // Network / CORS / DNS failure — not an HTTP error response
-    if (networkErr.name === 'TypeError' || !networkErr.message?.includes('HTTP')) {
+    // 超时（AbortError）也归为网络层失败，给用户可感知的提示而不是永久等待
+    if (networkErr.name === 'AbortError') {
+      window.dispatchEvent(new CustomEvent('fd:toast', {
+        detail: { message: '请求超时，请检查网络后重试', type: 'error', duration: 6000 }
+      }))
+    } else if (networkErr.name === 'TypeError' || !networkErr.message?.includes('HTTP')) {
       window.dispatchEvent(new CustomEvent('fd:toast', {
         detail: { message: '网络错误或后端未响应，请稍后重试', type: 'error', duration: 6000 }
       }))
     }
     throw networkErr
+  } finally {
+    clearTimeout(timer)
   }
 }
 

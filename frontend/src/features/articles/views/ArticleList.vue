@@ -9,6 +9,11 @@
 
     <div v-if="loading" class="loading">扫描目录中…</div>
 
+    <div v-else-if="error" class="card error">
+      <p>目录扫描失败：{{ error }}</p>
+      <button class="retry-btn" @click="load">重试</button>
+    </div>
+
     <template v-else-if="articles.length">
       <!-- 平铺时间线（含目录路径） -->
       <div v-if="viewMode === 'timeline'" class="card article-timeline">
@@ -88,12 +93,17 @@ const articles = ref([])
 const tree = ref([])
 const rootHint = ref('articles/')
 const viewMode = ref('timeline') // timeline | tree
+const error = ref('')
 
 function open(a) {
   router.push({ path: '/article', query: { p: a.path } })
 }
 
-onMounted(async () => {
+onMounted(load)
+
+async function load() {
+  loading.value = true
+  error.value = ''
   try {
     const data = await api.articles.list()
     articles.value = data.articles || []
@@ -101,10 +111,12 @@ onMounted(async () => {
     rootHint.value = data.root || 'articles/'
     // 有目录时用树形，全平铺时用时间线
     viewMode.value = tree.value.some(n => n.type === 'dir') ? 'tree' : 'timeline'
+  } catch (e) {
+    error.value = e?.message || '网络错误'
   } finally {
     loading.value = false
   }
-})
+}
 </script>
 
 <style scoped>
@@ -138,5 +150,8 @@ onMounted(async () => {
 .article-folder { color: #475569; font-size: 11px; white-space: nowrap; padding-top: 4px; }
 
 .empty { padding: 40px 24px; text-align: center; color: #cbd5e1; }
+.error { padding: 32px 24px; text-align: center; color: #f87171; }
+.retry-btn { margin-top: 12px; padding: 6px 20px; background: #1d4ed8; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.retry-btn:hover { background: #2563eb; }
 .empty .muted { color: #64748b; font-size: 13px; margin-top: 8px; }
 </style>
