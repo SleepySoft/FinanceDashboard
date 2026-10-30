@@ -30,7 +30,7 @@
           <input type="checkbox" v-model="enabled" :value="s.key" />
           <span class="dot"></span>{{ s.label }}
         </label>
-        <label class="composite-toggle">
+        <label class="composite-toggle" v-if="hasComposite">
           <input type="checkbox" v-model="showComposite" /> 综合
         </label>
       </div>
@@ -65,7 +65,7 @@
           {{ p.label }}：{{ p.text }}
         </div>
       </div>
-      <div class="hint small">z-score 归一化（基于当前窗口各序列均值/标准差）· 数据源：东方财富 / 龙虎榜 / Tushare（历史回填）</div>
+      <div class="hint small">z-score 归一化（窗口内均值/标准差）· 综合线已反向处理跌停 · 数据源：东方财富 / 龙虎榜 / Tushare（历史回填）</div>
     </div>
   </div>
 </template>
@@ -134,11 +134,14 @@ function zAt(idx, key) {
 
 const visibleSeries = computed(() => {
   const list = ALL_SERIES.filter(s => stats.value[s.key] && rows.value.some(r => r[s.key] != null))
-  if (showComposite.value) {
+  if (showComposite.value && hasComposite.value) {
     list.push({ key: '_composite', label: '综合', color: '#20242b', composite: true })
   }
   return list
 })
+
+// 综合线默认只叠「天然同向」的序列；主动反向映射后口径仍一致，但把映射开关亮出来给用户
+const hasComposite = computed(() => enabled.value.some(k => stats.value[k]))
 
 const visible = computed(() =>
   visibleSeries.value.filter(s => s.composite || enabled.value.includes(s.key))
@@ -169,11 +172,16 @@ function segments(s) {
   return segs
 }
 
+// 综合线内部对反向指标做符号翻转（z 取负），保证「综合向上 = 情绪更贪婪」
+const INVERT = { dt: true }
+
 function compositeAt(i) {
   let sum = 0, cnt = 0
   for (const k of enabled.value) {
-    const z = zAt(i, k)
-    if (z != null) { sum += z; cnt++ }
+    let z = zAt(i, k)
+    if (z == null) continue
+    if (INVERT[k]) z = -z
+    sum += z; cnt++
   }
   return cnt ? sum / cnt : null
 }
