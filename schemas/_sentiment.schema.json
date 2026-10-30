@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "data/_sentiment.json — 市场情绪温度计日频序列（程序管理，勿手改）",
+  "type": "object",
+  "required": ["history"],
+  "properties": {
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "zt", "zb", "dt", "max_streak", "prev_zt_perf", "prev_zt_n", "zt_fund", "lhb_net", "lhb_count"],
+        "properties": {
+          "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "zt": { "type": ["number", "null"] },
+          "zb": { "type": ["number", "null"] },
+          "dt": { "type": ["number", "null"] },
+          "max_streak": { "type": ["number", "null"] },
+          "prev_zt_perf": { "type": ["number", "null"] },
+          "prev_zt_n": { "type": ["number", "null"] },
+          "zt_fund": { "type": ["number", "null"] },
+          "lhb_net": { "type": ["number", "null"] },
+          "lhb_count": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "last_scan": { "type": ["string", "null"] },
+    "version": { "type": "number" }
+  }
+}

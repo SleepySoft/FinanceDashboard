@@ -74,6 +74,9 @@
       <router-link to="/holdings" class="hs-link">📦 持仓管理 →</router-link>
     </div>
 
+    <!-- 市场情绪温度计 -->
+    <SentimentPanel />
+
     <!-- Loading -->
     <div v-if="loading && stocks.length === 0" class="card empty">加载中...</div>
 
@@ -683,6 +686,7 @@ import { ref, computed, onMounted, onUnmounted, watch, shallowRef, nextTick } fr
 import { useRoute, useRouter } from 'vue-router'
 import api from '../../../api.js'
 import StockModal from '../../../components/StockModal.vue'
+import SentimentPanel from '../../../components/SentimentPanel.vue'
 import { usePersistentSet, readState, writeState, removeState, useScrollRestore } from '../../../composables/useSession.js'
 import auth from '../../../composables/useAuth.js'
 import statusCats from '../../../composables/useStatusCategories.js'

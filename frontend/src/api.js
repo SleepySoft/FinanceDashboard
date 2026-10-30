@@ -147,6 +147,10 @@ export default {
     list: () => api('/index-signals'),
     scan: () => api('/index-signals/scan', { method: 'POST' }),
   },
+  sentiment: {
+    list: () => api('/sentiment'),
+    scan: () => api('/sentiment/scan', { method: 'POST' }),
+  },
   articles: {
     list: () => api('/articles'),
     content: (path) => api(`/articles/content?path=${encodeURIComponent(path)}`),

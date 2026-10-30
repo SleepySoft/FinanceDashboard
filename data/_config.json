@@ -89,5 +89,6 @@
       "label": "最后卖出"
     }
   ],
-  "index_signals_scan_interval_min": 240
+  "index_signals_scan_interval_min": 240,
+  "sentiment_scan_interval_min": 240
 }

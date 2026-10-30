@@ -23,6 +23,7 @@ from modules.analysis import completion as analysis_completion, routes as analys
 from modules.backtest.routes import router as backtest_router
 from modules.anomaly.routes import router as anomaly_router
 from modules.index_signals.routes import router as index_signals_router
+from modules.sentiment.routes import router as sentiment_router
 from modules.articles.routes import router as articles_router
 from modules.holdings import module as holdings_module
 from modules.messages import router as messages_router
@@ -35,19 +36,20 @@ from modules.reminders import module as reminder_service
 from powbox import pow as powbox_pow
 from powbox import routes as powbox_routes
 
-# ─── 定时任务（价格刷新 / 异动扫描 / 指数信号） ───────────────────────────
-SCHEDULER_TASKS = ("price_refresh", "anomaly_scan", "index_signals_scan")
+# ─── 定时任务(价格刷新 / 异动扫描 / 指数信号) ───────────────────────────
+SCHEDULER_TASKS = ("price_refresh", "anomaly_scan", "index_signals_scan", "sentiment_scan")
 
 _scheduler_state = {
     "price_refresh": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
     "anomaly_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
     "index_signals_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
+    "sentiment_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
 }
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """应用启动时拉起后台定时任务，关闭时优雅取消。"""
+    """应用启动时拉起后台定时任务,关闭时优雅取消。"""
     task = asyncio.create_task(_scheduler_loop())
     print("[scheduler] 后台定时任务已启动")
     try:
@@ -73,6 +75,7 @@ app.include_router(analysis_routes.router)
 app.include_router(backtest_router)
 app.include_router(anomaly_router)
 app.include_router(index_signals_router)
+app.include_router(sentiment_router)
 app.include_router(articles_router)
 app.include_router(holdings_module.router)
 app.include_router(providers_router)
@@ -86,7 +89,7 @@ app.include_router(views.router)
 app.include_router(reminder_service.stock_router)
 app.include_router(reminder_service.global_router)
 
-# POW 模块钩子：HMAC 密钥用站点 api_key 派生；最低难度读 _config.json
+# POW 模块钩子:HMAC 密钥用站点 api_key 派生;最低难度读 _config.json
 powbox_pow.init(
     secret_fn=lambda: auth.load_config().get("api_key") or "powbox-insecure-default",
     difficulty_fn=lambda: auth.load_config().get("pow_difficulty", 20),
@@ -105,10 +108,10 @@ powbox_routes.init(
 )
 app.include_router(powbox_routes.router, prefix="/api/pow")
 
-# GET 但实际会改动数据的接口：未登录一律禁止（不参与"未登录只读"）
+# GET 但实际会改动数据的接口:未登录一律禁止(不参与"未登录只读")
 AUTH_REQUIRED_GETS = {"/api/prices/refresh", "/api/dashboard/refresh"}
 
-# 只读账号允许写的前缀：POW 证明、消息箱、股票反馈（朋友们的只读账号可参与互动），
+# 只读账号允许写的前缀:POW 证明、消息箱、股票反馈(朋友们的只读账号可参与互动),
 # 其余写操作仍一律 403
 READONLY_WRITE_PREFIXES = ("/api/pow", "/api/messages")
 
@@ -116,17 +119,17 @@ READONLY_WRITE_PREFIXES = ("/api/pow", "/api/messages")
 def _readonly_write_allowed(path: str) -> bool:
     if any(path.startswith(p) for p in READONLY_WRITE_PREFIXES):
         return True
-    # /api/stocks/{code}/feedback 及 /feedback/{username}；浏览记录仅管理员可写
+    # /api/stocks/{code}/feedback 及 /feedback/{username};浏览记录仅管理员可写
     return path.startswith("/api/stocks/") and "/feedback" in path
 
 
 @app.middleware("http")
 async def permission_control(request: Request, call_next):
-    """全局权限控制：
+    """全局权限控制:
     - /api/auth/* 与 /api/health 公开
-    - /api/agent/* 需要登录或 X-API-Key（Agent 接口，不对外开放）
-    - 其余读接口：allow_anonymous_read=true 时未登录可读；false 时需登录
-    - 所有写接口：必须登录或 X-API-Key
+    - /api/agent/* 需要登录或 X-API-Key(Agent 接口,不对外开放)
+    - 其余读接口:allow_anonymous_read=true 时未登录可读;false 时需登录
+    - 所有写接口:必须登录或 X-API-Key
     """
     path = request.url.path
     if not path.startswith("/api"):
@@ -143,8 +146,8 @@ async def permission_control(request: Request, call_next):
 
     user = auth.get_current_user(request)
     if user:
-        # 只读账号：可读所有数据，写操作除白名单（POW/消息/股票反馈）外一律 403
-        # （/api/auth/* 已在上方放行，修改自己的密码、登出不受影响）；Agent API Key 拥有完整权限
+        # 只读账号:可读所有数据,写操作除白名单(POW/消息/股票反馈)外一律 403
+        # (/api/auth/* 已在上方放行,修改自己的密码、登出不受影响);Agent API Key 拥有完整权限
         if (
             method not in ("GET", "HEAD")
             and user != "_agent"
@@ -166,7 +169,7 @@ async def permission_control(request: Request, call_next):
             return await call_next(request)
         return JSONResponse({"detail": "需要登录"}, status_code=401)
 
-    # 评论/反馈关闭登录要求时，未登录访客可通过 POW 提交；具体身份由接口校验。
+    # 评论/反馈关闭登录要求时,未登录访客可通过 POW 提交;具体身份由接口校验。
     if not auth.load_config().get("comments_require_login", True):
         if path == "/api/pow/challenge" or (
             path.startswith("/api/stocks/")
@@ -178,26 +181,26 @@ async def permission_control(request: Request, call_next):
     return JSONResponse({"detail": "需要登录后才能进行写操作"}, status_code=401)
 
 # ─── 数据文件防护 ─────────────────────────────────────
-# 原则：任何一个数据文件损坏/格式异常，都不能让整个接口 500。
-# 读取一律走 _safe_json_load（出错返回默认值并打日志），
-# 写入一律走 _atomic_json_dump（临时文件 + os.replace，杜绝半截文件）。
+# 原则:任何一个数据文件损坏/格式异常,都不能让整个接口 500。
+# 读取一律走 _safe_json_load(出错返回默认值并打日志),
+# 写入一律走 _atomic_json_dump(临时文件 + os.replace,杜绝半截文件)。
 
 def _safe_json_load(path: str, default):
-    """读取 JSON 文件；损坏/编码错误/类型不符时返回 default，绝不抛异常。"""
+    """读取 JSON 文件;损坏/编码错误/类型不符时返回 default,绝不抛异常。"""
     try:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
         if default is not None and not isinstance(data, type(default)):
-            print(f"[data-guard] {os.path.basename(path)} 类型不符(期望 {type(default).__name__})，使用默认值")
+            print(f"[data-guard] {os.path.basename(path)} 类型不符(期望 {type(default).__name__}),使用默认值")
             return default
         return data
     except Exception as e:
-        print(f"[data-guard] 读取 {path} 失败: {type(e).__name__}: {e}，使用默认值")
+        print(f"[data-guard] 读取 {path} 失败: {type(e).__name__}: {e},使用默认值")
         return default
 
 
 def _atomic_json_dump(path: str, data):
-    """原子写 JSON：先写同目录临时文件再 os.replace，避免写盘半截留下损坏文件。"""
+    """原子写 JSON:先写同目录临时文件再 os.replace,避免写盘半截留下损坏文件。"""
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -206,7 +209,7 @@ def _atomic_json_dump(path: str, data):
 
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
-    """兜底：任何未处理异常返回结构化 500 并打印堆栈，而不是让连接直接断掉。"""
+    """兜底:任何未处理异常返回结构化 500 并打印堆栈,而不是让连接直接断掉。"""
     traceback.print_exc()
     return JSONResponse(
         {"detail": f"服务器内部错误: {type(exc).__name__}: {exc}"},
@@ -299,7 +302,7 @@ def _fetch_prices_sina(codes: list) -> dict:
     """Fetch real-time prices from Sina Finance API."""
     if not codes:
         return {}
-    
+
     sina_codes = []
     for c in codes:
         c = c.upper().strip()
@@ -314,14 +317,14 @@ def _fetch_prices_sina(codes: list) -> dict:
             sina_codes.append("bj" + num)
         else:
             sina_codes.append("sz" + c.replace(".", "").replace("-", ""))
-    
+
     try:
         import urllib.request
         url = f"https://hq.sinajs.cn/list={','.join(sina_codes)}"
         req = urllib.request.Request(url, headers={"Referer": "https://finance.sina.com.cn"})
         with urllib.request.urlopen(req, timeout=10) as resp:
             data = resp.read().decode("gbk")
-        
+
         prices = {}
         for line in data.strip().split(";"):
             line = line.strip()
@@ -392,13 +395,14 @@ _INTERVAL_KEYS = {
     "price_refresh": "price_refresh_interval_min",
     "anomaly_scan": "anomaly_scan_interval_min",
     "index_signals_scan": "index_signals_scan_interval_min",
+    "sentiment_scan": "sentiment_scan_interval_min",
 }
 
 
 def _summarize_result(result) -> str:
     if isinstance(result, dict):
         parts = []
-        for key in ("updated", "stocks_found", "sectors_found", "new_signals", "settled", "message"):
+        for key in ("updated", "stocks_found", "sectors_found", "new_signals", "settled", "added", "filled", "total", "message"):
             if key in result:
                 parts.append(f"{key}={result[key]}")
         return ", ".join(parts) if parts else str(result)[:200]
@@ -424,15 +428,21 @@ def _run_index_signals_scan_job() -> dict:
     return run_scan()
 
 
+def _run_sentiment_scan_job() -> dict:
+    from modules.sentiment.core import run_scan as sentiment_scan
+    return sentiment_scan()
+
+
 _JOBS = {
     "price_refresh": _run_price_refresh_job,
     "anomaly_scan": _run_anomaly_scan_job,
     "index_signals_scan": _run_index_signals_scan_job,
+    "sentiment_scan": _run_sentiment_scan_job,
 }
 
 
 async def _scheduler_loop():
-    """每 10 秒检查一次配置；按间隔触发任务（独立线程执行，不阻塞事件循环）。"""
+    """每 10 秒检查一次配置;按间隔触发任务(独立线程执行,不阻塞事件循环)。"""
     while True:
         try:
             cfg = auth.load_config()
@@ -515,7 +525,7 @@ def _current_stock_price(code: str) -> Optional[float]:
 
 def _scan_reports(code: str) -> list:
     """Scan reports directory for report files. First source of truth.
-    文件名格式异常（日期段不是8位数字）时仍收录，但 created_at 置空，
+    文件名格式异常(日期段不是8位数字)时仍收录,但 created_at 置空,
     避免非法日期串流入 fromisoformat 导致详情页 500。"""
     d = _reports_dir(code)
     if not os.path.exists(d):
@@ -532,7 +542,7 @@ def _scan_reports(code: str) -> list:
             if len(rdate) == 8 and rdate.isdigit():
                 rdate = f"{rdate[:4]}-{rdate[4:6]}-{rdate[6:]}"
             else:
-                print(f"[data-guard] {code}/reports/{fname} 文件名日期段异常，created_at 置空")
+                print(f"[data-guard] {code}/reports/{fname} 文件名日期段异常,created_at 置空")
                 rdate = ""
         else:
             rtype = "full"
@@ -558,8 +568,8 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 def _normalize_price_marks(marks) -> list:
-    """规范化价格标记：补 id（内容哈希，确定性，多次加载稳定）、note→label 兼容、
-    price 转 float，丢弃无法修复的条目。防止历史脏数据（缺 id/用 note 字段）导致删除 500。"""
+    """规范化价格标记:补 id(内容哈希,确定性,多次加载稳定)、note→label 兼容、
+    price 转 float,丢弃无法修复的条目。防止历史脏数据(缺 id/用 note 字段)导致删除 500。"""
     if not isinstance(marks, list):
         return []
     result = []
@@ -573,10 +583,10 @@ def _normalize_price_marks(marks) -> list:
         try:
             m["price"] = float(m.get("price"))
         except (TypeError, ValueError):
-            print(f"[data-guard] 价格标记缺有效 price，已丢弃: {m}")
+            print(f"[data-guard] 价格标记缺有效 price,已丢弃: {m}")
             continue
         m.setdefault("type", "custom")
-        # 来源：manual（用户手工）/ agent（AI 技术面标记），手工添加默认 manual
+        # 来源:manual(用户手工)/ agent(AI 技术面标记),手工添加默认 manual
         if m.get("source") not in ("manual", "agent"):
             m["source"] = "manual"
         if not m.get("id"):
@@ -590,7 +600,7 @@ def _normalize_price_marks(marks) -> list:
 def _load_meta(code: str) -> dict:
     """Load meta.json (static) + state.json (mutable), merge and return.
     Ensures all expected fields exist with sensible defaults to prevent downstream crashes.
-    单个文件损坏时降级为默认值，绝不抛 JSON 解析异常。"""
+    单个文件损坏时降级为默认值,绝不抛 JSON 解析异常。"""
     meta_path = _meta_path(code)
     if not os.path.exists(meta_path):
         raise HTTPException(404, f"Stock {code} not found")
@@ -603,7 +613,7 @@ def _load_meta(code: str) -> dict:
 
     merged = {**static, **mutable}
 
-    # code/name 兜底：缺失时用目录名，避免下游 KeyError 拖垮整个列表接口
+    # code/name 兜底:缺失时用目录名,避免下游 KeyError 拖垮整个列表接口
     merged.setdefault("code", code)
     merged.setdefault("name", merged["code"])
 
@@ -633,7 +643,7 @@ def _load_meta(code: str) -> dict:
 
 
 def _get_latest_note(code: str) -> Optional[dict]:
-    """Get the latest note from notes.md. 文件读取失败（编码损坏等）返回 None。"""
+    """Get the latest note from notes.md. 文件读取失败(编码损坏等)返回 None。"""
     path = _notes_path(code)
     if not os.path.exists(path):
         return None
@@ -667,7 +677,7 @@ def _save_meta(code: str, meta: dict):
     static_fields = {"code", "name", "sector", "type", "added_at"}
     # Never save reports/cache to state - they are derived from disk
     derive_fields = {"reports", "cache"}
-    
+
     # Migrate top-level dimensions to tags if present
     if "dimensions" in meta and isinstance(meta["dimensions"], dict):
         tags = meta.setdefault("tags", {})
@@ -680,7 +690,7 @@ def _save_meta(code: str, meta: dict):
                     tags[key] = val
         # Remove stale top-level dimensions
         del meta["dimensions"]
-    
+
     # Validate and fix tags values before saving
     if "tags" in meta and isinstance(meta["tags"], dict):
         tags = meta["tags"]
@@ -699,7 +709,7 @@ def _save_meta(code: str, meta: dict):
                     tags[key] = {1: "green", 0: "none", -1: "red"}.get(tags[key], "none")
                 else:
                     tags[key] = "none"
-    
+
     static = {k: v for k, v in meta.items() if k in static_fields}
     mutable = {k: v for k, v in meta.items() if k not in static_fields and k not in derive_fields}
 
@@ -805,7 +815,7 @@ def _init_stock(code: str, name: str = "", sector: str = "") -> dict:
     """Initialize stock directory. If already exists, only update name/sector if provided."""
     d = _stock_dir(code)
     meta_path = _meta_path(code)
-    
+
     # If already initialized, only update name/sector if explicitly provided
     if os.path.exists(meta_path):
         existing = _load_meta(code)
@@ -819,7 +829,7 @@ def _init_stock(code: str, name: str = "", sector: str = "") -> dict:
         if updated:
             _save_meta(code, existing)
         return existing
-    
+
     # New stock initialization
     if not name:
         name = _fetch_stock_name(code)
@@ -912,7 +922,7 @@ def list_stocks():
                 "price_updated": p.get("updated_at")
             })
         except Exception as e:
-            # 单个股票数据异常只跳过该股票，不影响整个列表
+            # 单个股票数据异常只跳过该股票,不影响整个列表
             print(f"[data-guard] /api/stocks 跳过 {entry}: {type(e).__name__}: {e}")
             continue
     return stocks
@@ -935,7 +945,7 @@ def get_stock(code: str, request: Request):
         "fundamental": {"last": last_fund, "valid_until": None},
         "technical": {"last": last_tech, "valid_until": None}
     }
-    # Compute valid_until from report dates（日期串异常时跳过，不影响详情页）
+    # Compute valid_until from report dates(日期串异常时跳过,不影响详情页)
     def _parse_dt(s):
         try:
             return datetime.fromisoformat(s.replace("Z", "+00:00"))
@@ -1003,8 +1013,8 @@ def update_status(code: str, req: StatusReq):
 
 
 def _reassign_removed_statuses(removed_keys) -> int:
-    """分类被删除后，把仍在使用这些 status 的股票移入内置「无分类」(none)。
-    单股异常跳过，不影响其他股票；返回迁移的股票数。"""
+    """分类被删除后,把仍在使用这些 status 的股票移入内置「无分类」(none)。
+    单股异常跳过,不影响其他股票;返回迁移的股票数。"""
     removed = set(removed_keys)
     if not removed:
         return 0
@@ -1021,10 +1031,10 @@ def _reassign_removed_statuses(removed_keys) -> int:
             _save_meta(entry, meta)
             count += 1
         except Exception as e:
-            print(f"[data-guard] 迁移分类失败，跳过 {entry}: {type(e).__name__}: {e}")
+            print(f"[data-guard] 迁移分类失败,跳过 {entry}: {type(e).__name__}: {e}")
             continue
     if count:
-        print(f"[auth] 分类 {sorted(removed)} 已删除，{count} 只股票移入「无分类」")
+        print(f"[auth] 分类 {sorted(removed)} 已删除,{count} 只股票移入「无分类」")
     return count
 
 
@@ -1063,9 +1073,9 @@ def delete_price_mark(code: str, mark_id: str):
     return {"ok": True}
 
 
-# ─── AI 价格标记（技术面水位：阻力位/支撑位/筹码密集区等） ────
-# 与手工标记共存于 price_marks，按 source 分区：AI 只能整体替换 agent 档，
-# 手工（manual）标记不受影响。与价格阶梯（ladder）的关系见 AGENTS.md 决策 16。
+# ─── AI 价格标记(技术面水位:阻力位/支撑位/筹码密集区等) ────
+# 与手工标记共存于 price_marks,按 source 分区:AI 只能整体替换 agent 档,
+# 手工(manual)标记不受影响。与价格阶梯(ladder)的关系见 AGENTS.md 决策 16。
 
 class AgentPriceMarkItem(BaseModel):
     label: str
@@ -1080,7 +1090,7 @@ class AgentPriceMarksReq(BaseModel):
 
 @app.put("/api/agent/stocks/{code}/price-marks")
 def agent_replace_price_marks(code: str, req: AgentPriceMarksReq):
-    """AI 整体替换自己的价格标记（source=agent），手工标记保留。传空列表即清空 AI 标记。"""
+    """AI 整体替换自己的价格标记(source=agent),手工标记保留。传空列表即清空 AI 标记。"""
     meta = _load_meta(code)
     manual = [m for m in meta.get("price_marks", []) if m.get("source", "manual") == "manual"]
     registry = {
@@ -1281,7 +1291,7 @@ def get_dashboard(request: Request):
         cached = cache.get(code, {})
 
         try:
-            # Calculate diffs for price marks（单个标记异常只跳过该标记）
+            # Calculate diffs for price marks(单个标记异常只跳过该标记)
             marks_with_diff = []
             for m in meta.get("price_marks", []):
                 if not isinstance(m, dict):
@@ -1321,10 +1331,10 @@ def get_dashboard(request: Request):
                 "last_viewed": views.last_viewed(code, viewer)
             })
         except Exception as e:
-            # 单个股票数据异常只跳过该股票，不影响整个看板
+            # 单个股票数据异常只跳过该股票,不影响整个看板
             print(f"[data-guard] /api/dashboard 跳过 {entry}: {type(e).__name__}: {e}")
             continue
-    
+
     return {
         "stocks": stocks,
         "stock_order": _normalize_stock_order(
@@ -1380,7 +1390,7 @@ def refresh_prices():
     codes = _get_stock_codes()
     if not codes:
         return {"updated": 0, "prices": {}, "message": "No stocks tracked"}
-    
+
     prices = _fetch_prices_sina(codes)
     _update_dashboard_prices(prices)
     return {
@@ -1393,7 +1403,7 @@ def refresh_prices():
 
 @app.get("/api/scheduler/status")
 def scheduler_status():
-    """定时任务运行状态（设置页展示：是否启用、间隔、上次/下次运行）。"""
+    """定时任务运行状态(设置页展示:是否启用、间隔、上次/下次运行)。"""
     cfg = auth.load_config()
     tasks = {}
     for name in SCHEDULER_TASKS:
@@ -1417,7 +1427,7 @@ class TushareTestReq(BaseModel):
 
 @app.post("/api/tushare/test")
 def test_tushare(req: Optional[TushareTestReq] = None):
-    """测试 Tushare token 连通性（不保存，仅验证）。"""
+    """测试 Tushare token 连通性(不保存,仅验证)。"""
     token = ""
     if req and req.token:
         token = req.token.strip()
@@ -1435,7 +1445,7 @@ def test_tushare(req: Optional[TushareTestReq] = None):
         ok = df is not None and len(df) > 0
         return {"ok": ok, "message": "Tushare token 有效" if ok else "Tushare token 无效或权限不足"}
     except Exception as e:
-        return {"ok": False, "message": f"Tushare 连接失败：{e}"}
+        return {"ok": False, "message": f"Tushare 连接失败:{e}"}
 
 # ─── Health ───────────────────────────────────────────
 
@@ -1447,14 +1457,14 @@ def health():
 #  Report Status API (for AI agent self-check)
 # ═══════════════════════════════════════════════════════
 
-# 报告有效期（天）
-# 技术分析时效短（市场变化快），财务分析时效长（基本面变化慢）
+# 报告有效期(天)
+# 技术分析时效短(市场变化快),财务分析时效长(基本面变化慢)
 FUNDAMENTAL_VALIDITY_DAYS = 90
 TECHNICAL_VALIDITY_DAYS = 7
 
 def _scan_stock_reports(stock_dir: str):
     """
-    扫描某只股票的reports目录，返回按类型聚合的报告信息。
+    扫描某只股票的reports目录,返回按类型聚合的报告信息。
     返回: {
         "fundamental": {"latest_date": "2026-07-21", "count": 2, "files": [...]},
         "technical": {"latest_date": null, "count": 0, "files": []},
@@ -1509,7 +1519,7 @@ def _is_report_expired(report_date_str: Optional[str], report_type: str) -> bool
 @app.get("/api/reports/status")
 def get_reports_status():
     """
-    返回所有股票的分析报告状态，供AI自检使用。
+    返回所有股票的分析报告状态,供AI自检使用。
 
     返回格式:
     {
