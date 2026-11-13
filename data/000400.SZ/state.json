@@ -24,10 +24,18 @@
       "updated_at": "2026-10-07T13:14:20.830192+00:00"
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "time": "2026-11-03 15:03",
+      "content": "Q3增收不增利，继续观察。",
+      "price": 24.79
+    }
+  ],
   "holdings": {},
   "record_prices": {
-    "notes": {},
+    "notes": {
+      "2026-11-03 15:03": 24.79
+    },
     "reports": {}
   },
   "status": "neutral"

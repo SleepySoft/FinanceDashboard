@@ -3,15 +3,15 @@
   "indices": {
     "000001.SH": {
       "name": "上证指数",
-      "close": 3645.44,
-      "pct": -0.98,
-      "rsi6": 34.1,
-      "dif": -59.56,
-      "date": "2026-10-29",
+      "close": 3631.06,
+      "pct": -0.68,
+      "rsi6": 25.8,
+      "dif": -38.68,
+      "date": "2026-11-13",
       "regime": {
-        "close": 3645.44,
-        "ma60": 3860.87,
-        "ma250": 3982.0,
+        "close": 3631.06,
+        "ma60": 3817.65,
+        "ma250": 3968.73,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
@@ -19,15 +19,15 @@
     },
     "399001.SZ": {
       "name": "深证成指",
-      "close": 11136.56,
-      "pct": -2.93,
-      "rsi6": 32.9,
-      "dif": -553.46,
-      "date": "2026-10-29",
+      "close": 10964.86,
+      "pct": -2.08,
+      "rsi6": 24.6,
+      "dif": -372.01,
+      "date": "2026-11-13",
       "regime": {
-        "close": 11136.56,
-        "ma60": 13261.76,
-        "ma250": 14033.26,
+        "close": 10964.86,
+        "ma60": 12738.44,
+        "ma250": 13939.33,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
@@ -35,15 +35,15 @@
     },
     "399006.SZ": {
       "name": "创业板指",
-      "close": 2516.89,
-      "pct": -4.47,
-      "rsi6": 34.3,
-      "dif": -190.62,
-      "date": "2026-10-29",
+      "close": 2572.07,
+      "pct": 3.11,
+      "rsi6": 72.7,
+      "dif": -148.19,
+      "date": "2026-11-11",
       "regime": {
-        "close": 2516.89,
-        "ma60": 3235.33,
-        "ma250": 3417.87,
+        "close": 2572.07,
+        "ma60": 3090.1,
+        "ma250": 3393.65,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
@@ -51,15 +51,15 @@
     },
     "000300.SH": {
       "name": "沪深300",
-      "close": 4034.45,
-      "pct": -1.21,
-      "rsi6": 36.4,
-      "dif": -112.77,
-      "date": "2026-10-29",
+      "close": 4075.71,
+      "pct": 0.41,
+      "rsi6": 68.1,
+      "dif": -73.5,
+      "date": "2026-11-11",
       "regime": {
-        "close": 4034.45,
-        "ma60": 4459.91,
-        "ma250": 4645.65,
+        "close": 4075.71,
+        "ma60": 4373.69,
+        "ma250": 4624.08,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
@@ -67,15 +67,15 @@
     },
     "000688.SH": {
       "name": "科创50",
-      "close": 1220.52,
-      "pct": -4.86,
-      "rsi6": 26.7,
-      "dif": -86.72,
-      "date": "2026-10-29",
+      "close": 1316.82,
+      "pct": 0.53,
+      "rsi6": 65.5,
+      "dif": -44.79,
+      "date": "2026-11-13",
       "regime": {
-        "close": 1220.52,
-        "ma60": 1562.79,
-        "ma250": 1542.93,
+        "close": 1316.82,
+        "ma60": 1485.06,
+        "ma250": 1534.95,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
@@ -83,15 +83,15 @@
     },
     "000016.SH": {
       "name": "上证50",
-      "close": 2750.93,
-      "pct": -0.08,
-      "rsi6": 52.0,
-      "dif": -31.37,
-      "date": "2026-10-29",
+      "close": 2768.24,
+      "pct": -0.14,
+      "rsi6": 13.9,
+      "dif": -10.86,
+      "date": "2026-11-13",
       "regime": {
-        "close": 2750.93,
-        "ma60": 2864.35,
-        "ma250": 2952.53,
+        "close": 2768.24,
+        "ma60": 2837.29,
+        "ma250": 2941.48,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
@@ -545,14 +545,15 @@
         "direction": "bearish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         },
         "fwd5": -1.92,
         "fwd10": -3.75,
-        "fwd20": null
+        "fwd20": -5.88
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -3118,14 +3119,15 @@
         "direction": "bullish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         },
         "fwd5": -3.69,
         "fwd10": -8.1,
-        "fwd20": null
+        "fwd20": -14.37
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -4833,14 +4835,15 @@
         "direction": "bearish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         },
         "fwd5": -5.07,
         "fwd10": -10.21,
-        "fwd20": null
+        "fwd20": -16.14
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -4871,14 +4874,15 @@
         "direction": "bearish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         },
         "fwd5": -3.69,
         "fwd10": -8.1,
-        "fwd20": null
+        "fwd20": -14.37
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -6001,14 +6005,15 @@
         "direction": "bullish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         },
         "fwd5": -5.61,
         "fwd10": -12.53,
-        "fwd20": null
+        "fwd20": -21.69
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -7989,14 +7994,15 @@
         "direction": "bearish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         },
         "fwd5": -7.47,
         "fwd10": -14.57,
-        "fwd20": null
+        "fwd20": -23.47
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -8027,14 +8033,15 @@
         "direction": "bearish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         },
         "fwd5": -5.61,
         "fwd10": -12.53,
-        "fwd20": null
+        "fwd20": -21.69
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -13369,14 +13376,15 @@
         "direction": "bearish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         },
         "fwd5": -8.31,
         "fwd10": -14.58,
-        "fwd20": null
+        "fwd20": -23.07
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -16137,14 +16145,15 @@
         "direction": "bearish"
       },
       "outcome": {
-        "settled": false,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": true
+          "10": true,
+          "20": true
         },
         "fwd5": 0.44,
         "fwd10": -1.16,
-        "fwd20": null
+        "fwd20": -1.58
       },
       "source": "backtest",
       "created_at": "2026-10-13T02:00:00+00:00",
@@ -16189,11 +16198,12 @@
       "outcome": {
         "fwd5": -2.74,
         "fwd10": -4.04,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -3.07,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         }
       },
       "source": "live",
@@ -16230,11 +16240,12 @@
       "outcome": {
         "fwd5": -1.87,
         "fwd10": -3.23,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -4.32,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         }
       },
       "source": "live",
@@ -16271,11 +16282,12 @@
       "outcome": {
         "fwd5": -1.75,
         "fwd10": -2.98,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -3.54,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         }
       },
       "source": "live",
@@ -16311,11 +16323,12 @@
       "outcome": {
         "fwd5": -6.03,
         "fwd10": -8.71,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -15.53,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16351,11 +16364,12 @@
       "outcome": {
         "fwd5": -6.37,
         "fwd10": -10.01,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -9.11,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16391,11 +16405,12 @@
       "outcome": {
         "fwd5": -5.42,
         "fwd10": -7.66,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -11.6,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16431,11 +16446,12 @@
       "outcome": {
         "fwd5": -4.47,
         "fwd10": -8.97,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -8.95,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16472,11 +16488,12 @@
       "outcome": {
         "fwd5": -8.24,
         "fwd10": -12.84,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -23.89,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         }
       },
       "source": "live",
@@ -16512,11 +16529,12 @@
       "outcome": {
         "fwd5": -8.56,
         "fwd10": -13.57,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -23.68,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16552,11 +16570,12 @@
       "outcome": {
         "fwd5": -8.35,
         "fwd10": -15.14,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -15.47,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16592,11 +16611,12 @@
       "outcome": {
         "fwd5": -7.67,
         "fwd10": -11.8,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -19.0,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16632,11 +16652,12 @@
       "outcome": {
         "fwd5": -7.34,
         "fwd10": -10.93,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -16.86,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16672,11 +16693,12 @@
       "outcome": {
         "fwd5": -7.41,
         "fwd10": -13.87,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -15.42,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16712,11 +16734,12 @@
       "outcome": {
         "fwd5": -3.21,
         "fwd10": -5.33,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -8.31,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16752,11 +16775,12 @@
       "outcome": {
         "fwd5": -3.35,
         "fwd10": -6.36,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -4.57,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16793,11 +16817,12 @@
       "outcome": {
         "fwd5": -11.36,
         "fwd10": -14.46,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -26.64,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         }
       },
       "source": "live",
@@ -16834,11 +16859,12 @@
       "outcome": {
         "fwd5": -9.79,
         "fwd10": -11.8,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -24.39,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
+          "10": true,
+          "20": true
         }
       },
       "source": "live",
@@ -16874,11 +16900,12 @@
       "outcome": {
         "fwd5": -6.65,
         "fwd10": -10.33,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -9.54,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16914,11 +16941,12 @@
       "outcome": {
         "fwd5": -5.18,
         "fwd10": -7.67,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -14.0,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16954,11 +16982,12 @@
       "outcome": {
         "fwd5": -6.84,
         "fwd10": -7.48,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -11.72,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -16994,11 +17023,12 @@
       "outcome": {
         "fwd5": -5.94,
         "fwd10": -12.25,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -10.61,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -17034,11 +17064,12 @@
       "outcome": {
         "fwd5": -2.85,
         "fwd10": -5.26,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -5.92,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -17074,11 +17105,12 @@
       "outcome": {
         "fwd5": -3.89,
         "fwd10": -5.76,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -5.24,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -17114,11 +17146,12 @@
       "outcome": {
         "fwd5": -5.47,
         "fwd10": -8.12,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -10.2,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -17194,11 +17227,12 @@
       "outcome": {
         "fwd5": -2.23,
         "fwd10": -7.16,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -5.76,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -17234,11 +17268,12 @@
       "outcome": {
         "fwd5": -3.95,
         "fwd10": -10.22,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -3.65,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -17273,11 +17308,13 @@
       },
       "outcome": {
         "fwd5": -1.09,
-        "fwd10": null,
-        "fwd20": null,
-        "settled": false,
+        "fwd10": -5.38,
+        "fwd20": -7.1,
+        "settled": true,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -17312,11 +17349,12 @@
       },
       "outcome": {
         "fwd5": -3.18,
-        "fwd10": null,
+        "fwd10": -9.21,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false
         }
       },
       "source": "live",
@@ -17351,11 +17389,13 @@
       },
       "outcome": {
         "fwd5": -0.97,
-        "fwd10": null,
-        "fwd20": null,
-        "settled": false,
+        "fwd10": -10.35,
+        "fwd20": -3.08,
+        "settled": true,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false,
+          "20": false
         }
       },
       "source": "live",
@@ -17390,11 +17430,12 @@
       },
       "outcome": {
         "fwd5": -2.25,
-        "fwd10": null,
+        "fwd10": -6.83,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false
         }
       },
       "source": "live",
@@ -17429,11 +17470,12 @@
       },
       "outcome": {
         "fwd5": -4.71,
-        "fwd10": null,
+        "fwd10": -7.83,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false
         }
       },
       "source": "live",
@@ -17468,11 +17510,12 @@
       },
       "outcome": {
         "fwd5": -3.88,
-        "fwd10": null,
+        "fwd10": -10.47,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false
         }
       },
       "source": "live",
@@ -17507,11 +17550,12 @@
       },
       "outcome": {
         "fwd5": -6.97,
-        "fwd10": null,
+        "fwd10": -12.69,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false
         }
       },
       "source": "live",
@@ -17546,11 +17590,12 @@
       },
       "outcome": {
         "fwd5": -2.26,
-        "fwd10": null,
+        "fwd10": -11.2,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false
         }
       },
       "source": "live",
@@ -17585,11 +17630,12 @@
       },
       "outcome": {
         "fwd5": -0.69,
-        "fwd10": null,
+        "fwd10": -9.95,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false
         }
       },
       "source": "live",
@@ -17624,11 +17670,12 @@
       },
       "outcome": {
         "fwd5": -2.33,
-        "fwd10": null,
+        "fwd10": -0.39,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
+          "5": false,
+          "10": false
         }
       },
       "source": "live",
@@ -17662,6 +17709,365 @@
         "direction": "bullish"
       },
       "outcome": {
+        "fwd5": 0.01,
+        "fwd10": 0.58,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": true,
+          "10": true
+        }
+      },
+      "source": "live",
+      "created_at": "2026-10-29T06:58:52.963214+00:00"
+    },
+    {
+      "code": "000016.SH",
+      "date": "2026-10-29",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.39,
+        "ma20": 2781.71
+      },
+      "regime": {
+        "close": 2762.79,
+        "ma60": 2864.55,
+        "ma250": 2952.58,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2762.79,
+      "id": "sig_75192b7a6f",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": 1.75,
+        "fwd10": 0.34,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": false,
+          "10": false
+        }
+      },
+      "source": "live",
+      "created_at": "2026-10-30T05:07:00.915652+00:00"
+    },
+    {
+      "code": "000001.SH",
+      "date": "2026-11-05",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.19,
+        "ma20": 3701.78
+      },
+      "regime": {
+        "close": 3694.84,
+        "ma60": 3845.62,
+        "ma250": 3976.67,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 3694.84,
+      "id": "sig_6554e8146c",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": -0.82,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": true
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-05T02:38:42.633322+00:00"
+    },
+    {
+      "code": "000001.SH",
+      "date": "2026-11-04",
+      "detector": "macd_cross",
+      "direction": "bullish",
+      "strength": 0.5,
+      "detail": {
+        "dif": -57.96
+      },
+      "regime": {
+        "close": 3686.17,
+        "ma60": 3848.68,
+        "ma250": 3977.69,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 3686.17,
+      "id": "sig_2ec05446c4",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bullish"
+      },
+      "outcome": {
+        "fwd5": -0.06,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": false
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-05T02:38:42.653669+00:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-11-05",
+      "detector": "macd_cross",
+      "direction": "bullish",
+      "strength": 0.5,
+      "detail": {
+        "dif": -80.09
+      },
+      "regime": {
+        "close": 1317.4,
+        "ma60": 1529.66,
+        "ma250": 1539.16,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1317.4,
+      "id": "sig_04e51d1e19",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bullish"
+      },
+      "outcome": {
+        "fwd5": 1.8,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": true
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-05T02:38:42.776533+00:00"
+    },
+    {
+      "code": "000001.SH",
+      "date": "2026-11-06",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.39,
+        "ma20": 3693.3
+      },
+      "regime": {
+        "close": 3649.18,
+        "ma60": 3841.35,
+        "ma250": 3975.26,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 3649.18,
+      "id": "sig_a7a8dfbe65",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": 0.52,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": false
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.769403+00:00"
+    },
+    {
+      "code": "399001.SZ",
+      "date": "2026-11-05",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 2.99,
+        "ma20": 11619.21
+      },
+      "regime": {
+        "close": 11471.09,
+        "ma60": 13048.21,
+        "ma250": 13994.57,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 11471.09,
+      "id": "sig_1d5a35d3fa",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": -2.38,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": true
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.798578+00:00"
+    },
+    {
+      "code": "399001.SZ",
+      "date": "2026-11-06",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 3.16,
+        "ma20": 11545.91
+      },
+      "regime": {
+        "close": 11175.78,
+        "ma60": 12999.31,
+        "ma250": 13985.32,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 11175.78,
+      "id": "sig_32b0da6e3a",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": -1.89,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": true
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.799216+00:00"
+    },
+    {
+      "code": "399001.SZ",
+      "date": "2026-11-04",
+      "detector": "macd_cross",
+      "direction": "bullish",
+      "strength": 0.5,
+      "detail": {
+        "dif": -544.43
+      },
+      "regime": {
+        "close": 11335.69,
+        "ma60": 13092.76,
+        "ma250": 14001.84,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 11335.69,
+      "id": "sig_c582c06733",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bullish"
+      },
+      "outcome": {
+        "fwd5": 0.51,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": true
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.821505+00:00"
+    },
+    {
+      "code": "399006.SZ",
+      "date": "2026-11-05",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.95,
+        "ma20": 2677.16
+      },
+      "regime": {
+        "close": 2566.8,
+        "ma60": 3159.68,
+        "ma250": 3405.89,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2566.8,
+      "id": "sig_b96a3af8a3",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
         "fwd5": null,
         "fwd10": null,
         "fwd20": null,
@@ -17669,10 +18075,736 @@
         "hits": {}
       },
       "source": "live",
-      "created_at": "2026-10-29T06:58:52.963214+00:00"
+      "created_at": "2026-11-08T02:40:10.832064+00:00"
+    },
+    {
+      "code": "399006.SZ",
+      "date": "2026-11-06",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 2.14,
+        "ma20": 2648.26
+      },
+      "regime": {
+        "close": 2465.23,
+        "ma60": 3142.17,
+        "ma250": 3402.81,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2465.23,
+      "id": "sig_d918103c2e",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.832656+00:00"
+    },
+    {
+      "code": "399006.SZ",
+      "date": "2026-11-05",
+      "detector": "macd_cross",
+      "direction": "bullish",
+      "strength": 0.5,
+      "detail": {
+        "dif": -180.12
+      },
+      "regime": {
+        "close": 2566.8,
+        "ma60": 3159.68,
+        "ma250": 3405.89,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2566.8,
+      "id": "sig_fc43177ca9",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bullish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.857342+00:00"
+    },
+    {
+      "code": "000300.SH",
+      "date": "2026-11-05",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.77,
+        "ma20": 4126.01
+      },
+      "regime": {
+        "close": 4113.41,
+        "ma60": 4414.79,
+        "ma250": 4634.57,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 4113.41,
+      "id": "sig_75af1911aa",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.868565+00:00"
+    },
+    {
+      "code": "000300.SH",
+      "date": "2026-11-04",
+      "detector": "macd_cross",
+      "direction": "bullish",
+      "strength": 0.5,
+      "detail": {
+        "dif": -102.45
+      },
+      "regime": {
+        "close": 4101.34,
+        "ma60": 4423.87,
+        "ma250": 4636.75,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 4101.34,
+      "id": "sig_046c0c0bd8",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bullish"
+      },
+      "outcome": {
+        "fwd5": -0.52,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": false
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.890118+00:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-11-05",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 4.77,
+        "ma20": 1310.79
+      },
+      "regime": {
+        "close": 1286.68,
+        "ma60": 1529.15,
+        "ma250": 1539.03,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1286.68,
+      "id": "sig_c78595f3dd",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": 1.8,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": false
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.899709+00:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-11-06",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 7.96,
+        "ma20": 1300.59
+      },
+      "regime": {
+        "close": 1253.2,
+        "ma60": 1521.68,
+        "ma250": 1538.11,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1253.2,
+      "id": "sig_46d5eef547",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": 5.08,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": false
+        }
+      },
+      "source": "live",
+      "created_at": "2026-11-08T02:40:10.900321+00:00"
+    },
+    {
+      "code": "399001.SZ",
+      "date": "2026-11-09",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.4,
+        "ma20": 11484.88
+      },
+      "regime": {
+        "close": 11164.3,
+        "ma60": 12946.86,
+        "ma250": 13976.25,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 11164.3,
+      "id": "sig_8b2f1325e3",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-09T06:40:33.854711+00:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-11-09",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 5.22,
+        "ma20": 1292.23
+      },
+      "regime": {
+        "close": 1259.47,
+        "ma60": 1513.6,
+        "ma250": 1537.26,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1259.47,
+      "id": "sig_e528fabcfb",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-09T06:40:33.947889+00:00"
+    },
+    {
+      "code": "000001.SH",
+      "date": "2026-11-10",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.73,
+        "ma20": 3679.96
+      },
+      "regime": {
+        "close": 3670.46,
+        "ma60": 3831.76,
+        "ma250": 3972.56,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 3670.46,
+      "id": "sig_ea5724b2b3",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-10T02:40:53.191594+00:00"
+    },
+    {
+      "code": "399001.SZ",
+      "date": "2026-11-10",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 3.41,
+        "ma20": 11428.66
+      },
+      "regime": {
+        "close": 11248.17,
+        "ma60": 12895.4,
+        "ma250": 13966.41,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 11248.17,
+      "id": "sig_41bc0f0cff",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-10T02:40:53.221645+00:00"
+    },
+    {
+      "code": "399001.SZ",
+      "date": "2026-11-10",
+      "detector": "shrinking_rally",
+      "direction": "bearish",
+      "strength": 0.4,
+      "detail": {
+        "ret5": 3.41,
+        "vol_ratio": 0.49
+      },
+      "regime": {
+        "close": 11248.17,
+        "ma60": 12895.4,
+        "ma250": 13966.41,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 11248.17,
+      "id": "sig_66d805eadc",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-10T02:40:53.224689+00:00"
+    },
+    {
+      "code": "399006.SZ",
+      "date": "2026-11-10",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 4.62,
+        "ma20": 2600.18
+      },
+      "regime": {
+        "close": 2502.05,
+        "ma60": 3106.51,
+        "ma250": 3396.44,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2502.05,
+      "id": "sig_e834f9b4bf",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-10T02:40:53.255087+00:00"
+    },
+    {
+      "code": "399006.SZ",
+      "date": "2026-11-10",
+      "detector": "shrinking_rally",
+      "direction": "bearish",
+      "strength": 0.4,
+      "detail": {
+        "ret5": 4.62,
+        "vol_ratio": 0.5
+      },
+      "regime": {
+        "close": 2502.05,
+        "ma60": 3106.51,
+        "ma250": 3396.44,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2502.05,
+      "id": "sig_bf497a0f83",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-10T02:40:53.258142+00:00"
+    },
+    {
+      "code": "000300.SH",
+      "date": "2026-11-10",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.42,
+        "ma20": 4090.78
+      },
+      "regime": {
+        "close": 4065.97,
+        "ma60": 4383.6,
+        "ma250": 4626.65,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 4065.97,
+      "id": "sig_c3ffc9437f",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-10T02:40:53.288863+00:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-11-10",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 10.81,
+        "ma20": 1284.53
+      },
+      "regime": {
+        "close": 1275.69,
+        "ma60": 1505.86,
+        "ma250": 1536.4,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1275.69,
+      "id": "sig_c5ef1ce7cd",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-10T02:40:53.318678+00:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-11-10",
+      "detector": "shrinking_rally",
+      "direction": "bearish",
+      "strength": 0.4,
+      "detail": {
+        "ret5": 10.81,
+        "vol_ratio": 0.42
+      },
+      "regime": {
+        "close": 1275.69,
+        "ma60": 1505.86,
+        "ma250": 1536.4,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1275.69,
+      "id": "sig_57a011e10d",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-10T02:40:53.322356+00:00"
+    },
+    {
+      "code": "399006.SZ",
+      "date": "2026-11-11",
+      "detector": "rally_fail_ma20",
+      "direction": "bearish",
+      "strength": 0.6,
+      "detail": {
+        "ret5": 1.16,
+        "ma20": 2585.18
+      },
+      "regime": {
+        "close": 2574.37,
+        "ma60": 3090.14,
+        "ma250": 3393.66,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2574.37,
+      "id": "sig_41f2bdaa91",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-11T06:41:19.097799+00:00"
+    },
+    {
+      "code": "000016.SH",
+      "date": "2026-11-11",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 2767.12,
+        "ma60": 2842.72
+      },
+      "regime": {
+        "close": 2765.54,
+        "ma60": 2842.72,
+        "ma250": 2943.43,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2765.54,
+      "id": "sig_62e4f89475",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-11T10:41:23.537307+00:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-11-13",
+      "detector": "shrinking_rally",
+      "direction": "bearish",
+      "strength": 0.4,
+      "detail": {
+        "ret5": 5.08,
+        "vol_ratio": 0.5
+      },
+      "regime": {
+        "close": 1316.82,
+        "ma60": 1485.06,
+        "ma250": 1534.95,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1316.82,
+      "id": "sig_0cc1ac5fd2",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "live",
+      "created_at": "2026-11-13T02:42:00.072721+00:00"
     }
   ],
-  "last_scan": "2026-10-29T22:59:06.707756+00:00",
+  "last_scan": "2026-11-13T06:42:05.136222+00:00",
   "verdicts": [
     {
       "detector": "shrinking_rally",
@@ -17681,7 +18813,7 @@
       "verdict_label": "✅ 稳健",
       "note": "唯一跨牛熊稳健：缩量反弹=逃命窗口，T+20命中82%",
       "current_regime": "below",
-      "n": 7,
+      "n": 11,
       "hit20": 71,
       "avg20": -0.49
     },
@@ -17703,7 +18835,7 @@
       "verdict_label": "⚠️ 分状态",
       "note": "下跌趋势中的反弹不过MA20=下跌中继，熊市段T+20均-3.1%",
       "current_regime": "below",
-      "n": 37,
+      "n": 55,
       "hit20": 51,
       "avg20": -1.37
     },
@@ -17714,9 +18846,9 @@
       "verdict_label": "⚠️ 分状态",
       "note": "空头排列形成后延续性良好，下跌趋势中有效",
       "current_regime": "below",
-      "n": 98,
-      "hit20": 41,
-      "avg20": 1.76
+      "n": 99,
+      "hit20": 48,
+      "avg20": -0.35
     },
     {
       "detector": "macd_cross",
@@ -17736,7 +18868,7 @@
       "verdict_label": "⚠️ 分状态",
       "note": "金叉牛市有效（T+20均+7.6%）转熊后反指；死叉熊市T+20均-6.3%",
       "current_regime": "below",
-      "n": 24,
+      "n": 29,
       "hit20": 43,
       "avg20": -1.01
     },
@@ -17759,8 +18891,8 @@
       "note": "极端超卖T+5命中88%但只限牛市；熊市接飞刀",
       "current_regime": "below",
       "n": 47,
-      "hit20": 75,
-      "avg20": 2.32
+      "hit20": 32,
+      "avg20": -5.22
     },
     {
       "detector": "ma_break_60",
@@ -17770,8 +18902,8 @@
       "note": "跌破MA60本身滞后，已被空头排列覆盖，停用",
       "current_regime": "below",
       "n": 65,
-      "hit20": 47,
-      "avg20": 0.25
+      "hit20": 48,
+      "avg20": 0.16
     },
     {
       "detector": "vol_spike_drop",
@@ -17792,8 +18924,8 @@
       "note": "底背离在加速下跌段是接飞刀指令（T+10命中12%），停用",
       "current_regime": "below",
       "n": 9,
-      "hit20": 14,
-      "avg20": -9.62
+      "hit20": 11,
+      "avg20": -11.49
     },
     {
       "detector": "bearish_engulfing",
@@ -17809,154 +18941,42 @@
   ],
   "events": [
     {
-      "trough_date": "2026-10-29",
-      "worst_ret10": -10.22,
+      "trough_date": "2026-11-09",
+      "worst_ret10": -6.81,
       "indices": [
-        "深证成指 -5.76%",
-        "创业板指 -9.57%",
-        "科创50 -10.22%"
+        "创业板指 -6.81%"
       ],
       "warnings": [
         {
-          "date": "2026-09-29",
+          "date": "2026-11-05",
           "code": "399006.SZ",
           "name": "创业板指",
-          "detector": "bear_alignment",
+          "detector": "rally_fail_ma20",
           "direction": "bearish",
-          "days_before": 30,
-          "move_to_trough": -19.91,
+          "days_before": 4,
+          "move_to_trough": -4.22,
           "verdict": "hit"
         },
         {
-          "date": "2026-09-29",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "bear_alignment",
+          "date": "2026-11-06",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rally_fail_ma20",
           "direction": "bearish",
-          "days_before": 30,
-          "move_to_trough": -22.23,
-          "verdict": "hit"
-        },
-        {
-          "date": "2026-09-30",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "bear_alignment",
-          "direction": "bearish",
-          "days_before": 29,
-          "move_to_trough": -20.23,
+          "days_before": 3,
+          "move_to_trough": -0.27,
           "verdict": "hit"
         }
       ],
       "noise": [
         {
-          "date": "2026-09-30",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 29,
-          "move_to_trough": -13.59,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-09-30",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 29,
-          "move_to_trough": -19.72,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-08",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 21,
-          "move_to_trough": -11.76,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-08",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 21,
-          "move_to_trough": -17.12,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-08",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 21,
-          "move_to_trough": -16.19,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-09",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 20,
-          "move_to_trough": -11.91,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-09",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 20,
-          "move_to_trough": -17.3,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-09",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 20,
-          "move_to_trough": -16.25,
-          "verdict": "miss"
-        },
-        {
           "date": "2026-10-12",
           "code": "399006.SZ",
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 17,
-          "move_to_trough": -15.08,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-12",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 17,
-          "move_to_trough": -14.45,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-13",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 16,
-          "move_to_trough": -8.14,
+          "days_before": 28,
+          "move_to_trough": -17.05,
           "verdict": "miss"
         },
         {
@@ -17965,28 +18985,8 @@
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 16,
-          "move_to_trough": -12.72,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-13",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 16,
-          "move_to_trough": -12.26,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-14",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 15,
-          "move_to_trough": -8.04,
+          "days_before": 27,
+          "move_to_trough": -14.74,
           "verdict": "miss"
         },
         {
@@ -17995,28 +18995,8 @@
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 15,
-          "move_to_trough": -12.2,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-14",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 15,
-          "move_to_trough": -11.57,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-15",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 14,
-          "move_to_trough": -5.76,
+          "days_before": 26,
+          "move_to_trough": -14.24,
           "verdict": "miss"
         },
         {
@@ -18025,28 +19005,8 @@
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 14,
-          "move_to_trough": -9.57,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-15",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 14,
-          "move_to_trough": -10.22,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-16",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 13,
-          "move_to_trough": -5.64,
+          "days_before": 25,
+          "move_to_trough": -11.66,
           "verdict": "miss"
         },
         {
@@ -18055,28 +19015,8 @@
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 13,
-          "move_to_trough": -9.22,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-16",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 13,
-          "move_to_trough": -10.17,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-19",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 10,
-          "move_to_trough": -5.76,
+          "days_before": 24,
+          "move_to_trough": -11.32,
           "verdict": "miss"
         },
         {
@@ -18085,28 +19025,8 @@
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 10,
-          "move_to_trough": -8.35,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-19",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 10,
-          "move_to_trough": -8.18,
-          "verdict": "miss"
-        },
-        {
-          "date": "2026-10-20",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 9,
-          "move_to_trough": -5.63,
+          "days_before": 21,
+          "move_to_trough": -10.48,
           "verdict": "miss"
         },
         {
@@ -18115,8 +19035,8 @@
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 9,
-          "move_to_trough": -8.12,
+          "days_before": 20,
+          "move_to_trough": -10.25,
           "verdict": "miss"
         },
         {
@@ -18125,8 +19045,8 @@
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 8,
-          "move_to_trough": -7.12,
+          "days_before": 19,
+          "move_to_trough": -9.28,
           "verdict": "miss"
         },
         {
@@ -18135,8 +19055,301 @@
           "name": "创业板指",
           "detector": "rsi6_extreme",
           "direction": "bullish",
-          "days_before": 7,
-          "move_to_trough": -2.33,
+          "days_before": 18,
+          "move_to_trough": -4.59,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-11-05",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 4,
+          "move_to_trough": -4.22,
+          "verdict": "miss"
+        }
+      ]
+    },
+    {
+      "trough_date": "2026-11-03",
+      "worst_ret10": -14.24,
+      "indices": [
+        "深证成指 -8.21%",
+        "创业板指 -12.69%",
+        "科创50 -14.24%",
+        "科创50 -6.86%"
+      ],
+      "warnings": [],
+      "noise": [
+        {
+          "date": "2026-10-08",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 26,
+          "move_to_trough": -13.82,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-08",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 26,
+          "move_to_trough": -21.24,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-08",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 26,
+          "move_to_trough": -20.95,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-09",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 25,
+          "move_to_trough": -13.96,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-09",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 25,
+          "move_to_trough": -21.41,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-09",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 25,
+          "move_to_trough": -21.0,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-12",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 22,
+          "move_to_trough": -19.31,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-12",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 22,
+          "move_to_trough": -19.31,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-13",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 21,
+          "move_to_trough": -10.28,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-13",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 21,
+          "move_to_trough": -17.06,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-13",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 21,
+          "move_to_trough": -17.24,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-14",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 20,
+          "move_to_trough": -10.19,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-14",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 20,
+          "move_to_trough": -16.57,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-14",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 20,
+          "move_to_trough": -16.59,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-15",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 19,
+          "move_to_trough": -7.95,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-15",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 19,
+          "move_to_trough": -14.07,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-15",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 19,
+          "move_to_trough": -15.32,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-16",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 18,
+          "move_to_trough": -7.84,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-16",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 18,
+          "move_to_trough": -13.73,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-16",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 18,
+          "move_to_trough": -15.26,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-19",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 15,
+          "move_to_trough": -7.96,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-19",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 15,
+          "move_to_trough": -12.91,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-19",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 15,
+          "move_to_trough": -13.38,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-20",
+          "code": "399001.SZ",
+          "name": "深证成指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 14,
+          "move_to_trough": -7.83,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-20",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 14,
+          "move_to_trough": -12.69,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-21",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 13,
+          "move_to_trough": -11.75,
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-10-22",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 12,
+          "move_to_trough": -7.19,
           "verdict": "miss"
         }
       ]
@@ -20842,57 +22055,6 @@
           "direction": "bearish",
           "days_before": 8,
           "move_to_trough": -0.38,
-          "verdict": "hit"
-        }
-      ],
-      "noise": []
-    },
-    {
-      "trough_date": "2025-10-23",
-      "worst_ret10": -8.95,
-      "indices": [
-        "深证成指 -5.1%",
-        "科创50 -8.95%"
-      ],
-      "warnings": [
-        {
-          "date": "2025-09-26",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "macd_cross",
-          "direction": "bearish",
-          "days_before": 27,
-          "move_to_trough": -1.39,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-09-29",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "top_divergence",
-          "direction": "bearish",
-          "days_before": 24,
-          "move_to_trough": -3.37,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-10-10",
-          "code": "399001.SZ",
-          "name": "深证成指",
-          "detector": "macd_cross",
-          "direction": "bearish",
-          "days_before": 13,
-          "move_to_trough": -2.47,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-10-14",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "macd_cross",
-          "direction": "bearish",
-          "days_before": 9,
-          "move_to_trough": -0.64,
           "verdict": "hit"
         }
       ],
