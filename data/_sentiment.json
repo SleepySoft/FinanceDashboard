@@ -4000,15 +4000,15 @@
       "date": "2026-11-13",
       "zt": 37,
       "zb": 21,
-      "dt": 30,
+      "dt": 33,
       "max_streak": 4,
-      "prev_zt_perf": -1.32,
+      "prev_zt_perf": -1.54,
       "prev_zt_n": 37,
-      "zt_fund": 39.14,
-      "lhb_net": null,
-      "lhb_count": null
+      "zt_fund": 24.05,
+      "lhb_net": -3.7,
+      "lhb_count": 56
     }
   ],
-  "last_scan": "2026-11-13T06:42:06.516820+00:00",
+  "last_scan": "2026-11-13T10:42:09.984356+00:00",
   "version": 1
 }
