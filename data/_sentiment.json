@@ -4070,17 +4070,17 @@
     },
     {
       "date": "2026-11-23",
-      "zt": 139,
-      "zb": 27,
-      "dt": 4,
+      "zt": 146,
+      "zb": 24,
+      "dt": 3,
       "max_streak": 5,
-      "prev_zt_perf": 7.21,
+      "prev_zt_perf": 7.69,
       "prev_zt_n": 28,
-      "zt_fund": 122.39,
-      "lhb_net": null,
-      "lhb_count": null
+      "zt_fund": 78.94,
+      "lhb_net": 8.1,
+      "lhb_count": 68
     }
   ],
-  "last_scan": "2026-11-23T06:45:46.320339+00:00",
+  "last_scan": "2026-11-23T10:45:50.281039+00:00",
   "version": 1
 }
