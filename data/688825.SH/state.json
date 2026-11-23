@@ -5,7 +5,7 @@
     "quality": "green",
     "valuation": "yellow",
     "timing": "yellow",
-    "risk": "yellow",
+    "risk": "red",
     "verdict": "yellow",
     "unread": false
   },
@@ -16,5 +16,6 @@
     "notes": {},
     "reports": {}
   },
-  "status": "unassessed"
+  "status": "unassessed",
+  "unread": true
 }

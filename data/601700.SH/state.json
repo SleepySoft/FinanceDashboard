@@ -1,22 +1,14 @@
 {
   "tags": {
     "overall": "red",
-    "quality": "yellow",
+    "quality": "red",
     "valuation": "red",
     "timing": "red",
     "risk": "red",
     "verdict": "red",
     "watchlist": false,
-    "unread": false
+    "unread": true
   },
-  "price_marks": [],
-  "notes": [
-    {
-      "time": "2026-10-08 07:57",
-      "content": "做铁塔的，亏损中。",
-      "price": 6.38
-    }
-  ],
   "holdings": {},
   "record_prices": {
     "notes": {
@@ -26,5 +18,6 @@
       "technical_20261004": 6.19
     }
   },
-  "status": "avoid"
+  "status": "avoid",
+  "unread": true
 }

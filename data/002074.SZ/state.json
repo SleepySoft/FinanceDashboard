@@ -1,12 +1,13 @@
 {
   "tags": {
-    "overall": "none",
+    "overall": "red",
     "watchlist": true,
-    "quality": "none",
-    "valuation": "none",
-    "timing": "none",
-    "risk": "none",
-    "verdict": "yellow"
+    "quality": "red",
+    "valuation": "red",
+    "timing": "red",
+    "risk": "red",
+    "verdict": "red",
+    "unread": true
   },
   "price_marks": [
     {

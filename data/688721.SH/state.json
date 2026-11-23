@@ -2,10 +2,11 @@
   "tags": {
     "overall": "red",
     "watchlist": false,
-    "quality": "yellow",
+    "quality": "red",
     "valuation": "red",
     "timing": "red",
-    "risk": "red"
+    "risk": "red",
+    "verdict": "red"
   },
   "price_marks": [
     {
@@ -30,5 +31,6 @@
       "2026-09-06 07:56": 37.33
     },
     "reports": {}
-  }
+  },
+  "unread": true
 }

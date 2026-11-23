@@ -2,9 +2,9 @@
   "tags": {
     "overall": "yellow",
     "watchlist": true,
-    "quality": "yellow",
-    "valuation": "yellow",
-    "timing": "red",
+    "quality": "green",
+    "valuation": "green",
+    "timing": "yellow",
     "risk": "yellow",
     "verdict": "none",
     "unread": false
@@ -32,5 +32,6 @@
     },
     "reports": {}
   },
-  "status": "neutral"
+  "status": "neutral",
+  "unread": true
 }

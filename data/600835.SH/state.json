@@ -7,7 +7,7 @@
     "timing": "red",
     "risk": "yellow",
     "verdict": "yellow",
-    "unread": false
+    "unread": true
   },
   "price_marks": [],
   "daily_briefs": [],

@@ -4,11 +4,11 @@
     "watchlist": false,
     "quality": "green",
     "valuation": "green",
-    "timing": "none",
-    "risk": "green",
-    "verdict": "green"
+    "timing": "yellow",
+    "risk": "yellow",
+    "verdict": "green",
+    "unread": true
   },
-  "notes": [],
   "status": "waiting",
   "daily_briefs": [
     {

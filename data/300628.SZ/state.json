@@ -1,12 +1,12 @@
 {
   "tags": {
-    "overall": "none",
+    "overall": "green",
     "watchlist": false,
     "quality": "green",
-    "valuation": "yellow",
-    "timing": "none",
+    "valuation": "green",
+    "timing": "green",
     "risk": "yellow",
-    "verdict": "none"
+    "verdict": "yellow"
   },
   "price_marks": [
     {
@@ -126,5 +126,6 @@
   "record_prices": {
     "notes": {},
     "reports": {}
-  }
+  },
+  "unread": true
 }

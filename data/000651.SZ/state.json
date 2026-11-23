@@ -3,12 +3,12 @@
     "overall": "red",
     "watchlist": false,
     "quality": "green",
-    "valuation": "red",
-    "timing": "none",
-    "risk": "yellow",
-    "verdict": "red"
+    "valuation": "yellow",
+    "timing": "red",
+    "risk": "red",
+    "verdict": "red",
+    "unread": true
   },
-  "notes": [],
   "status": "core_position",
   "daily_briefs": [
     {

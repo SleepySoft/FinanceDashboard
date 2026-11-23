@@ -6,7 +6,8 @@
     "valuation": "yellow",
     "timing": "yellow",
     "risk": "red",
-    "verdict": "yellow"
+    "verdict": "yellow",
+    "unread": true
   },
   "status": "waiting",
   "price_marks": [],

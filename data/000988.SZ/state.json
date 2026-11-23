@@ -1,13 +1,13 @@
 {
   "tags": {
-    "unread": true,
-    "watchlist": false,
     "overall": "yellow",
     "quality": "yellow",
     "valuation": "yellow",
     "timing": "yellow",
     "risk": "yellow",
-    "verdict": "yellow"
+    "verdict": "yellow",
+    "unread": true,
+    "watchlist": false
   },
   "status": "waiting",
   "notes": [

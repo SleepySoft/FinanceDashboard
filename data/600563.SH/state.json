@@ -4,9 +4,10 @@
     "watchlist": false,
     "quality": "green",
     "valuation": "green",
-    "timing": "none",
+    "timing": "yellow",
     "risk": "yellow",
-    "verdict": "green"
+    "verdict": "green",
+    "unread": true
   },
   "notes": [],
   "daily_briefs": [

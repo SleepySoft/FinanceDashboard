@@ -4,11 +4,11 @@
     "watchlist": false,
     "quality": "red",
     "valuation": "red",
-    "timing": "none",
-    "risk": "yellow",
-    "verdict": "red"
+    "timing": "red",
+    "risk": "red",
+    "verdict": "red",
+    "unread": true
   },
-  "price_marks": [],
   "daily_briefs": [
     {
       "id": "af88331e",
@@ -99,12 +99,6 @@
       "change_pct": 3.87,
       "amplitude": 4.27,
       "created_at": "2026-08-10T07:30:01.684925+00:00"
-    }
-  ],
-  "notes": [
-    {
-      "time": "2026-07-25 03:10",
-      "content": "养猪太蠢了，关注接下来的变化。"
     }
   ],
   "status": "avoid"

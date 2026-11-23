@@ -1,38 +1,38 @@
 {
-  "tags": {
-    "overall": "none",
-    "watchlist": true,
-    "quality": "none",
-    "valuation": "none",
-    "timing": "none",
-    "risk": "none",
-    "verdict": "none",
-    "unread": false
+ "tags": {
+  "overall": "yellow",
+  "watchlist": true,
+  "quality": "green",
+  "valuation": "green",
+  "timing": "red",
+  "risk": "yellow",
+  "verdict": "yellow",
+  "unread": true
+ },
+ "price_marks": [
+  {
+   "id": "8da81c5e",
+   "label": "标记",
+   "price": 7.02,
+   "type": "mark",
+   "created_at": "2026-09-13T14:28:18.736717+00:00"
+  }
+ ],
+ "daily_briefs": [],
+ "updated_at": "2026-09-11T18:26:54.741742+08:00",
+ "notes": [
+  {
+   "time": "2026-09-13 14:28",
+   "content": "煤+LNG，近几年表现不好，便宜一半再说。",
+   "price": 7.02
+  }
+ ],
+ "holdings": {},
+ "record_prices": {
+  "notes": {
+   "2026-09-13 14:28": 7.02
   },
-  "price_marks": [
-    {
-      "id": "8da81c5e",
-      "label": "标记",
-      "price": 7.02,
-      "type": "mark",
-      "created_at": "2026-09-13T14:28:18.736717+00:00"
-    }
-  ],
-  "daily_briefs": [],
-  "updated_at": "2026-09-11T18:26:54.741742+08:00",
-  "notes": [
-    {
-      "time": "2026-09-13 14:28",
-      "content": "煤+LNG，近几年表现不好，便宜一半再说。",
-      "price": 7.02
-    }
-  ],
-  "holdings": {},
-  "record_prices": {
-    "notes": {
-      "2026-09-13 14:28": 7.02
-    },
-    "reports": {}
-  },
-  "status": "neutral"
+  "reports": {}
+ },
+ "status": "neutral"
 }

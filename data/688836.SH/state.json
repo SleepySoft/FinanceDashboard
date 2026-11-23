@@ -24,5 +24,6 @@
     },
     "reports": {}
   },
-  "status": "waiting"
+  "status": "waiting",
+  "unread": true
 }

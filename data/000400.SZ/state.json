@@ -2,35 +2,13 @@
   "tags": {
     "overall": "yellow",
     "quality": "yellow",
-    "valuation": "green",
+    "valuation": "yellow",
     "timing": "yellow",
     "risk": "yellow",
     "verdict": "yellow",
     "watchlist": false,
-    "unread": false
+    "unread": true
   },
-  "price_marks": [
-    {
-      "id": "3409bdd7",
-      "label": "关注价",
-      "price": 21.61,
-      "type": "mark",
-      "source": "manual",
-      "state": "active",
-      "note": "",
-      "valid_from": null,
-      "valid_until": "2026-10-07",
-      "created_at": "2026-10-07T13:14:20.830192+00:00",
-      "updated_at": "2026-10-07T13:14:20.830192+00:00"
-    }
-  ],
-  "notes": [
-    {
-      "time": "2026-11-03 15:03",
-      "content": "Q3增收不增利，继续观察。",
-      "price": 24.79
-    }
-  ],
   "holdings": {},
   "record_prices": {
     "notes": {
@@ -38,5 +16,6 @@
     },
     "reports": {}
   },
-  "status": "neutral"
+  "status": "neutral",
+  "unread": true
 }

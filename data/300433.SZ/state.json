@@ -3,9 +3,9 @@
     "overall": "yellow",
     "watchlist": true,
     "quality": "yellow",
-    "valuation": "yellow",
+    "valuation": "red",
     "timing": "yellow",
-    "risk": "yellow",
+    "risk": "red",
     "verdict": "none",
     "unread": false
   },
@@ -32,5 +32,6 @@
     },
     "reports": {}
   },
-  "status": "neutral"
+  "status": "neutral",
+  "unread": true
 }

@@ -1,12 +1,13 @@
 {
   "tags": {
-    "overall": "yellow",
+    "overall": "green",
     "watchlist": false,
-    "quality": "none",
+    "quality": "green",
     "valuation": "yellow",
-    "timing": "none",
+    "timing": "yellow",
     "risk": "yellow",
-    "verdict": "yellow"
+    "verdict": "green",
+    "unread": true
   },
   "notes": [],
   "daily_briefs": [

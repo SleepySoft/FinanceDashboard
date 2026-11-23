@@ -4007,8 +4007,80 @@
       "zt_fund": 24.05,
       "lhb_net": -3.7,
       "lhb_count": 56
+    },
+    {
+      "date": "2026-11-16",
+      "zt": 32,
+      "zb": 16,
+      "dt": 60,
+      "max_streak": 4,
+      "prev_zt_perf": 0.99,
+      "prev_zt_n": 36,
+      "zt_fund": 18.77,
+      "lhb_net": 7.09,
+      "lhb_count": 59
+    },
+    {
+      "date": "2026-11-17",
+      "zt": 37,
+      "zb": 20,
+      "dt": 67,
+      "max_streak": 3,
+      "prev_zt_perf": 0.23,
+      "prev_zt_n": 32,
+      "zt_fund": 29.43,
+      "lhb_net": 0.38,
+      "lhb_count": 75
+    },
+    {
+      "date": "2026-11-18",
+      "zt": 41,
+      "zb": 24,
+      "dt": 40,
+      "max_streak": 4,
+      "prev_zt_perf": 1.57,
+      "prev_zt_n": 37,
+      "zt_fund": 38.44,
+      "lhb_net": 5.44,
+      "lhb_count": 82
+    },
+    {
+      "date": "2026-11-19",
+      "zt": 23,
+      "zb": 24,
+      "dt": 68,
+      "max_streak": 3,
+      "prev_zt_perf": -0.12,
+      "prev_zt_n": 42,
+      "zt_fund": 19.12,
+      "lhb_net": 5.41,
+      "lhb_count": 78
+    },
+    {
+      "date": "2026-11-20",
+      "zt": 28,
+      "zb": 7,
+      "dt": 58,
+      "max_streak": 4,
+      "prev_zt_perf": -3.4,
+      "prev_zt_n": 23,
+      "zt_fund": 19.85,
+      "lhb_net": 24.31,
+      "lhb_count": 61
+    },
+    {
+      "date": "2026-11-23",
+      "zt": 139,
+      "zb": 27,
+      "dt": 4,
+      "max_streak": 5,
+      "prev_zt_perf": 7.21,
+      "prev_zt_n": 28,
+      "zt_fund": 122.39,
+      "lhb_net": null,
+      "lhb_count": null
     }
   ],
-  "last_scan": "2026-11-13T10:42:09.984356+00:00",
+  "last_scan": "2026-11-23T06:45:46.320339+00:00",
   "version": 1
 }

@@ -3,7 +3,7 @@
     "overall": "yellow",
     "quality": "green",
     "valuation": "yellow",
-    "timing": "yellow",
+    "timing": "red",
     "risk": "red",
     "verdict": "yellow",
     "watchlist": false,

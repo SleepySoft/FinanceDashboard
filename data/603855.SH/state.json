@@ -4,10 +4,10 @@
     "quality": "green",
     "valuation": "green",
     "timing": "yellow",
-    "risk": "yellow",
+    "risk": "green",
     "verdict": "green",
     "watchlist": false,
-    "unread": false
+    "unread": true
   },
   "price_marks": [
     {

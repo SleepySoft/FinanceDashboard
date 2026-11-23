@@ -1,15 +1,15 @@
 {
   "tags": {
-    "overall": "none",
+    "overall": "red",
     "watchlist": true,
     "quality": "red",
-    "valuation": "yellow",
-    "timing": "none",
-    "risk": "yellow",
-    "verdict": "none"
+    "valuation": "red",
+    "timing": "red",
+    "risk": "red",
+    "verdict": "red",
+    "unread": true
   },
   "status": "waiting",
-  "price_marks": [],
   "daily_briefs": [
     {
       "id": "006ce06c",
@@ -101,19 +101,6 @@
       "amplitude": 8.35,
       "created_at": "2026-08-11T07:30:01.290328+00:00"
     }
-  ],
-  "notes": [
-    {
-      "time": "2026-09-10 03:09",
-      "content": "典型的高高低低股，公司本身没兴趣，现在是高点，低的话可以买点博下个高点。",
-      "price": 21.0
-    },
-    "07-21异动：跌4.8%，振幅10.6%，突破近期低点，分数94(strong)",
-    "2025年6月3日刚摘*ST帽（*ST荣控→荣丰控股）",
-    "2025年报：扭亏为盈2615万，营收4.06亿(+204%)",
-    "Q1-Q3均亏损，Q4突击盈利5355万——利润调节痕迹明显",
-    "主营：房地产(79%)转跨境物流(11%)，计划三年退出地产",
-    "策略：摘帽概念票，游资最爱，波动极大，仅适合短线博弈"
   ],
   "holdings": {},
   "record_prices": {

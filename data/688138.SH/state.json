@@ -3,9 +3,10 @@
     "overall": "yellow",
     "watchlist": false,
     "quality": "yellow",
-    "valuation": "red",
+    "valuation": "yellow",
     "timing": "yellow",
-    "risk": "yellow"
+    "risk": "yellow",
+    "verdict": "none"
   },
   "price_marks": [
     {
@@ -30,5 +31,6 @@
       "2026-09-06 07:54": 33.59
     },
     "reports": {}
-  }
+  },
+  "unread": true
 }

@@ -2,8 +2,8 @@
   "tags": {
     "overall": "yellow",
     "watchlist": true,
-    "quality": "yellow",
-    "valuation": "yellow",
+    "quality": "green",
+    "valuation": "green",
     "timing": "yellow",
     "risk": "red",
     "verdict": "yellow",
@@ -25,5 +25,6 @@
     },
     "reports": {}
   },
-  "status": "waiting"
+  "status": "waiting",
+  "unread": true
 }

@@ -4,9 +4,10 @@
     "watchlist": true,
     "quality": "red",
     "valuation": "red",
-    "timing": "yellow",
+    "timing": "red",
     "risk": "red",
-    "verdict": "red"
+    "verdict": "red",
+    "unread": true
   },
   "status": "avoid",
   "price_marks": [],

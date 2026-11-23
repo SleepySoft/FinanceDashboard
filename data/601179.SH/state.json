@@ -1,28 +1,21 @@
 {
   "tags": {
     "overall": "yellow",
-    "quality": "green",
-    "valuation": "yellow",
-    "timing": "red",
-    "risk": "yellow",
+    "quality": "yellow",
+    "valuation": "red",
+    "timing": "yellow",
+    "risk": "red",
     "verdict": "yellow",
-    "unread": false,
+    "unread": true,
     "watchlist": false
   },
-  "notes": [
-    {
-      "time": "2026-10-08 14:17",
-      "content": "牛是牛，特么ROE这么低。现在是退潮阶段，便宜买安全垫高，但凡贵一点都不买。",
-      "price": 11.79
-    }
-  ],
   "holdings": {},
-  "price_marks": [],
   "record_prices": {
     "notes": {
       "2026-10-08 14:17": 11.79
     },
     "reports": {}
   },
-  "status": "waiting"
+  "status": "waiting",
+  "unread": true
 }

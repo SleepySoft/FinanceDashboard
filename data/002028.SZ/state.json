@@ -1,42 +1,21 @@
 {
   "tags": {
     "overall": "yellow",
-    "quality": "green",
+    "quality": "yellow",
     "valuation": "yellow",
     "timing": "red",
     "risk": "yellow",
     "verdict": "yellow",
-    "unread": false,
+    "unread": true,
     "watchlist": false
   },
-  "notes": [
-    {
-      "time": "2026-10-08 08:07",
-      "content": "ROE高，净利润年年上升，股东人数也持续上升，股价下冲中。扩张，开拓国外市场。看起来是家很猛的公司，同时也炒得最厉害。先观察。",
-      "price": 117.11
-    }
-  ],
   "holdings": {},
-  "price_marks": [
-    {
-      "id": "4b612877",
-      "label": "关注价",
-      "price": 117.11,
-      "type": "mark",
-      "source": "manual",
-      "state": "active",
-      "note": "",
-      "valid_from": null,
-      "valid_until": "2026-10-08",
-      "created_at": "2026-10-08T08:07:47.509673+00:00",
-      "updated_at": "2026-10-08T08:07:47.509673+00:00"
-    }
-  ],
   "record_prices": {
     "notes": {
       "2026-10-08 08:07": 117.11
     },
     "reports": {}
   },
-  "status": "neutral"
+  "status": "neutral",
+  "unread": true
 }
