@@ -23,6 +23,7 @@ from modules.analysis import completion as analysis_completion, routes as analys
 from modules.backtest.routes import router as backtest_router
 from modules.anomaly.routes import router as anomaly_router
 from modules.index_signals.routes import router as index_signals_router
+from modules.leverage.routes import router as leverage_router
 from modules.sentiment.routes import router as sentiment_router
 from modules.articles.routes import router as articles_router
 from modules.holdings import module as holdings_module
@@ -37,13 +38,14 @@ from powbox import pow as powbox_pow
 from powbox import routes as powbox_routes
 
 # ─── 定时任务(价格刷新 / 异动扫描 / 指数信号) ───────────────────────────
-SCHEDULER_TASKS = ("price_refresh", "anomaly_scan", "index_signals_scan", "sentiment_scan")
+SCHEDULER_TASKS = ("price_refresh", "anomaly_scan", "index_signals_scan", "sentiment_scan", "leverage_scan")
 
 _scheduler_state = {
     "price_refresh": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
     "anomaly_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
     "index_signals_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
     "sentiment_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
+    "leverage_scan": {"last_run": None, "last_result": "", "last_error": "", "next_run_at": None, "running": False},
 }
 
 
@@ -75,6 +77,7 @@ app.include_router(analysis_routes.router)
 app.include_router(backtest_router)
 app.include_router(anomaly_router)
 app.include_router(index_signals_router)
+app.include_router(leverage_router)
 app.include_router(sentiment_router)
 app.include_router(articles_router)
 app.include_router(holdings_module.router)
@@ -396,6 +399,7 @@ _INTERVAL_KEYS = {
     "anomaly_scan": "anomaly_scan_interval_min",
     "index_signals_scan": "index_signals_scan_interval_min",
     "sentiment_scan": "sentiment_scan_interval_min",
+    "leverage_scan": "leverage_scan_interval_min",
 }
 
 
@@ -433,11 +437,17 @@ def _run_sentiment_scan_job() -> dict:
     return sentiment_scan()
 
 
+def _run_leverage_scan_job() -> dict:
+    from modules.leverage.core import run_scan as leverage_scan
+    return leverage_scan()
+
+
 _JOBS = {
     "price_refresh": _run_price_refresh_job,
     "anomaly_scan": _run_anomaly_scan_job,
     "index_signals_scan": _run_index_signals_scan_job,
     "sentiment_scan": _run_sentiment_scan_job,
+    "leverage_scan": _run_leverage_scan_job,
 }
 
 

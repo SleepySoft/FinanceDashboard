@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "data/_leverage_events.json — 杠杆政策/规则事件标注(手工维护)",
+  "type": "object",
+  "required": ["version", "events"],
+  "properties": {
+    "version": { "type": "integer" },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "title"],
+        "properties": {
+          "date": { "type": "string" },
+          "type": { "type": "string" },
+          "title": { "type": "string" },
+          "detail": { "type": "string" },
+          "level": { "type": "string", "enum": ["info", "watch", "alert"] }
+        }
+      }
+    }
+  }
+}

@@ -151,6 +151,10 @@ export default {
     list: () => api('/sentiment'),
     scan: () => api('/sentiment/scan', { method: 'POST' }),
   },
+  leverage: {
+    overview: () => api('/leverage/overview'),
+    scan: () => api('/leverage/scan', { method: 'POST' }),
+  },
   articles: {
     list: () => api('/articles'),
     content: (path) => api(`/articles/content?path=${encodeURIComponent(path)}`),

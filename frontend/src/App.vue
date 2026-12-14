@@ -23,6 +23,7 @@
         </router-link>
         <router-link to="/anomalies" class="nav-link">异动</router-link>
         <router-link to="/signals" class="nav-link">信号</router-link>
+        <router-link to="/leverage" class="nav-link">杠杆</router-link>
         <router-link to="/articles" class="nav-link">文章</router-link>
         <router-link to="/strategies" class="nav-link">策略</router-link>
         <router-link to="/backtest" class="nav-link">回测</router-link>

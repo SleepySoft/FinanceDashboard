@@ -13,6 +13,7 @@ import Reminders from './features/reminders/views/Reminders.vue'
 import StrategyLibrary from './features/backtest/views/StrategyLibrary.vue'
 import Backtest from './features/backtest/views/Backtest.vue'
 import IndexSignals from './features/index-signals/views/IndexSignals.vue'
+import Leverage from './features/leverage/views/Leverage.vue'
 import ArticleList from './features/articles/views/ArticleList.vue'
 import ArticleView from './features/articles/views/ArticleView.vue'
 import auth from './composables/useAuth.js'
@@ -24,6 +25,7 @@ const routes = [
   { path: '/holdings', component: Holdings },
   { path: '/anomalies', component: AnomalyBoard },
   { path: '/signals', component: IndexSignals },
+  { path: '/leverage', component: Leverage },
   { path: '/articles', component: ArticleList },
   { path: '/article', component: ArticleView },
   { path: '/strategies', component: StrategyLibrary },

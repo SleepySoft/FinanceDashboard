@@ -90,5 +90,6 @@
     }
   ],
   "index_signals_scan_interval_min": 240,
-  "sentiment_scan_interval_min": 240
+  "sentiment_scan_interval_min": 240,
+  "leverage_scan_interval_min": 240
 }

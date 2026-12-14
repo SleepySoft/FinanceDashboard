@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "data/_pledge_stocks.json — 个股质押比例快照(周频)",
+  "type": "object",
+  "required": ["version", "rows"],
+  "properties": {
+    "version": { "type": "integer" },
+    "date": { "type": "string" },
+    "source": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "name"],
+        "properties": {
+          "code": { "type": "string" },
+          "name": { "type": "string" },
+          "industry": { "type": "string" },
+          "pledge_ratio": { "type": ["number", "null"] },
+          "pledge_shares": { "type": ["number", "null"] },
+          "pledge_mv": { "type": ["number", "null"] },
+          "pledge_cnt": { "type": ["number", "null"] },
+          "unrestricted_shares": { "type": ["number", "null"] },
+          "restricted_shares": { "type": ["number", "null"] },
+          "chg_1y": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}

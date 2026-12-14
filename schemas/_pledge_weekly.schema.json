@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "data/_pledge_weekly.json — 股票质押市场概况周频序列",
+  "type": "object",
+  "required": ["version", "rows"],
+  "properties": {
+    "version": { "type": "integer" },
+    "source": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date"],
+        "properties": {
+          "date": { "type": "string" },
+          "total_ratio": { "type": ["number", "null"] },
+          "company_cnt": { "type": ["number", "null"] },
+          "pledge_cnt": { "type": ["number", "null"] },
+          "total_shares": { "type": ["number", "null"] },
+          "total_mv": { "type": ["number", "null"] },
+          "hs300": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}

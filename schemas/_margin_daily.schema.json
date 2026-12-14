@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "data/_margin_daily.json — 两融账户统计日频序列(全市场)",
+  "type": "object",
+  "required": ["version", "rows"],
+  "properties": {
+    "version": { "type": "integer" },
+    "source": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date"],
+        "properties": {
+          "date": { "type": "string" },
+          "rz_ye": { "type": ["number", "null"] },
+          "rq_ye": { "type": ["number", "null"] },
+          "rz_mr": { "type": ["number", "null"] },
+          "rq_mc": { "type": ["number", "null"] },
+          "inv_total": { "type": ["number", "null"] },
+          "inv_liab": { "type": ["number", "null"] },
+          "collateral_value": { "type": ["number", "null"] },
+          "guarantee_ratio": { "type": ["number", "null"] }
+        }
+      }
+    }
+  }
+}
