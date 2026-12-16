@@ -6,9 +6,23 @@
     "timing": "yellow",
     "risk": "yellow",
     "verdict": "green",
-    "unread": true
+    "unread": false,
+    "watchlist": false
   },
-  "status": "unassessed",
-  "notes": [],
-  "price_marks": []
+  "status": "neutral",
+  "notes": [
+    {
+      "time": "2026-11-29 02:47",
+      "content": "这特么居然是家房企。",
+      "price": 11.03
+    }
+  ],
+  "price_marks": [],
+  "holdings": {},
+  "record_prices": {
+    "notes": {
+      "2026-11-29 02:47": 11.03
+    },
+    "reports": {}
+  }
 }

@@ -9,13 +9,21 @@
     "verdict": "yellow",
     "unread": false
   },
-  "notes": [],
+  "notes": [
+    {
+      "time": "2026-11-29 02:46",
+      "content": "存储周期的景气和高溢价，成本相对还没有优势。",
+      "price": 36.93
+    }
+  ],
   "holdings": {},
   "price_marks": [],
   "record_prices": {
-    "notes": {},
+    "notes": {
+      "2026-11-29 02:46": 36.93
+    },
     "reports": {}
   },
-  "status": "unassessed",
+  "status": "neutral",
   "unread": true
 }

@@ -7,14 +7,22 @@
     "risk": "red",
     "verdict": "yellow",
     "watchlist": false,
-    "unread": true
+    "unread": false
   },
-  "status": "unassessed",
+  "status": "neutral",
   "price_marks": [],
-  "notes": [],
+  "notes": [
+    {
+      "time": "2026-11-29 02:54",
+      "content": "糖的唯一直接标的，若坐实糖价上涨预期即利好，如今估值有一半就基于此。",
+      "price": 11.58
+    }
+  ],
   "holdings": {},
   "record_prices": {
-    "notes": {},
+    "notes": {
+      "2026-11-29 02:54": 11.58
+    },
     "reports": {}
   }
 }

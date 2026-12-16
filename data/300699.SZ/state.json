@@ -1,7 +1,7 @@
 {
   "tags": {
     "watchlist": false,
-    "unread": true,
+    "unread": false,
     "overall": "red",
     "quality": "red",
     "valuation": "red",
@@ -10,6 +10,11 @@
     "verdict": "red"
   },
   "notes": [
+    {
+      "time": "2026-11-30 10:06",
+      "content": "Q3太差，不看了。",
+      "price": 20.34
+    },
     {
       "time": "2026-09-09 15:16",
       "content": "ROE下降但依然不低，毛利率高，好公司，当前价格也不高。",
@@ -20,9 +25,10 @@
   "price_marks": [],
   "record_prices": {
     "notes": {
-      "2026-09-09 15:16": 24.17
+      "2026-09-09 15:16": 24.17,
+      "2026-11-30 10:06": 20.34
     },
     "reports": {}
   },
-  "status": "bullish"
+  "status": "neutral"
 }

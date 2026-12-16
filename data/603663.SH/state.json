@@ -7,10 +7,22 @@
     "risk": "red",
     "verdict": "red",
     "watchlist": false,
-    "unread": true
+    "unread": false
   },
   "price_marks": [],
-  "notes": [],
+  "notes": [
+    {
+      "time": "2026-11-29 02:51",
+      "content": "氧化锆龙头。",
+      "price": 26.62
+    }
+  ],
   "holdings": {},
-  "status": "unassessed"
+  "status": "waiting",
+  "record_prices": {
+    "notes": {
+      "2026-11-29 02:51": 26.62
+    },
+    "reports": {}
+  }
 }

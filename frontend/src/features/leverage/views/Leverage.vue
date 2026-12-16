@@ -37,7 +37,7 @@
       <!-- ② 主图: 融资余额 + 担保比例 双轴 -->
       <div class="card">
         <h3>融资余额 × 平均维持担保比例
-          <span class="muted">{{ marginChartRange }} · 灰柱=融资余额(左轴) · 棕线=担保比例%(右轴) · 虚线=观察线/危险线 · 竖线=政策事件</span>
+          <span class="muted">{{ marginChartRange }} · 蓝柱=融资余额(左轴,万亿) · 棕线=担保比例%(右轴) · 虚线=观察线/危险线 · 竖线=政策事件</span>
         </h3>
         <div class="chart-range">
           <button v-for="r in [['2026', '2026年'], ['2025-06', '近18个月'], ['2024-01', '2024至今']]" :key="r[0]"
@@ -46,16 +46,25 @@
         <svg v-if="chartRows.length" class="dual-chart" :viewBox="`0 0 ${CW} ${CH}`" preserveAspectRatio="xMidYMid meet">
           <!-- 危险区底色 -->
           <rect :x="padL" :y="padT" :width="CW-padL-padR" :height="yRatio(240) - padT" fill="rgba(220,38,38,0.07)" />
+          <!-- 横向网格线 + 双轴刻度 -->
+          <g v-for="(t, i) in yTicks" :key="'y'+i">
+            <line :x1="padL" :x2="CW-padR" :y1="t.y" :y2="t.y" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            <text :x="padL-6" :y="t.y+3" class="axis-label" text-anchor="end">{{ t.leftLabel }}</text>
+            <text :x="CW-padR+6" :y="t.y+3" class="axis-label" text-anchor="start">{{ t.rightLabel }}</text>
+          </g>
+          <!-- 轴框 -->
+          <line :x1="padL" :x2="padL" :y1="padT" :y2="CH-padB" stroke="#334155" stroke-width="1" />
+          <line :x1="padL" :x2="CW-padR" :y1="CH-padB" :y2="CH-padB" stroke="#334155" stroke-width="1" />
           <!-- 观察线/危险线 -->
           <line :x1="padL" :x2="CW-padR" :y1="yRatio(250)" :y2="yRatio(250)" stroke="#d97706" stroke-dasharray="5 4" stroke-width="1" />
           <line :x1="padL" :x2="CW-padR" :y1="yRatio(240)" :y2="yRatio(240)" stroke="#dc2626" stroke-dasharray="5 4" stroke-width="1" />
-          <text :x="CW-padR+2" :y="yRatio(250)+3" class="axis-label warn">250</text>
-          <text :x="CW-padR+2" :y="yRatio(240)+3" class="axis-label danger">240</text>
+          <text :x="CW-padR-5" :y="yRatio(250)-3" class="axis-label warn" text-anchor="end">观察 250</text>
+          <text :x="CW-padR-5" :y="yRatio(240)+9" class="axis-label danger" text-anchor="end">危险 240</text>
           <!-- 融资余额柱(左轴) -->
           <g>
             <rect v-for="(r, i) in chartRows" :key="'b'+i"
                   :x="xPos(i) - barW/2" :y="yBar(r.rz_ye)" :width="barW" :height="Math.max(0, CH-padB - yBar(r.rz_ye))"
-                  fill="rgba(148,163,184,0.35)" />
+                  fill="rgba(96,165,250,0.45)" />
           </g>
           <!-- 担保比例线(右轴) -->
           <polyline :points="chartRows.map((r,i) => `${xPos(i)},${yRatio(r.guarantee_ratio)}`).join(' ')"
@@ -66,12 +75,10 @@
             <text :x="xDate(e.date)" :y="padT - 4" class="event-label" text-anchor="middle">{{ shortTitle(e.title) }}</text>
           </g>
           <!-- X 轴时间标签 -->
-          <text v-for="t in xTicks" :key="t.label" :x="t.x" :y="CH-4" class="axis-label" text-anchor="middle">{{ t.label }}</text>
+          <text v-for="t in xTicks" :key="t.label" :x="t.x" :y="CH-6" class="axis-label" text-anchor="middle">{{ t.label }}</text>
           <!-- 最新值标注 -->
           <circle :cx="xPos(chartRows.length-1)" :cy="yRatio(lastRow.guarantee_ratio)" r="3" fill="#b45309" />
           <text :x="xPos(chartRows.length-1)" :y="yRatio(lastRow.guarantee_ratio) - 6" class="latest-label" text-anchor="end">{{ lastRow.guarantee_ratio }}% ({{ lastRow.date }})</text>
-          <text :x="padL" :y="padT - 4" class="axis-label">右轴 {{ ratioMin }}-{{ ratioMax }}%</text>
-          <text :x="padL" :y="CH-padB+14" class="axis-label">左轴 0-{{ fmt(rzMax) }}亿</text>
         </svg>
       </div>
 
@@ -144,7 +151,7 @@ const chartSince = ref('2024-01')
 const showAllRisk = ref(false)
 const canWrite = auth.canWrite
 
-const CW = 960, CH = 320, padL = 8, padR = 40, padT = 22, padB = 26
+const CW = 960, CH = 320, padL = 56, padR = 54, padT = 24, padB = 30
 
 const pressure = computed(() => data.value?.margin?.pressure || {})
 const marginUpdatedAt = computed(() => data.value?.margin?.updated_at)
@@ -191,8 +198,26 @@ const xDate = (d) => {
   return xPos(lo)
 }
 const yRatio = (v) => padT + (1 - (v - ratioMin.value) / (ratioMax.value - ratioMin.value)) * (CH - padT - padB)
-const yBar = (v) => CH - padB - (v / rzMax.value) * (CH - padT - padB) * 0.92
+const yBar = (v) => CH - padB - (v / rzMax.value) * (CH - padT - padB)
 const barW = computed(() => Math.max(1.2, (CW - padL - padR) / chartRows.value.length * 0.6))
+
+// 双轴刻度: 5 条网格线, 左侧=融资余额(万亿), 右侧=担保比例%
+const yTicks = computed(() => {
+  const n = 5
+  const out = []
+  for (let k = 0; k < n; k++) {
+    const frac = k / (n - 1)
+    const y = CH - padB - frac * (CH - padT - padB)
+    const rzVal = rzMax.value * frac
+    const ratioVal = ratioMin.value + frac * (ratioMax.value - ratioMin.value)
+    out.push({
+      y,
+      leftLabel: rzVal >= 10000 ? (rzVal / 10000).toFixed(2) + '万亿' : Math.round(rzVal) + '亿',
+      rightLabel: Math.round(ratioVal) + '%',
+    })
+  }
+  return out
+})
 
 const xTicks = computed(() => {
   const rows = chartRows.value

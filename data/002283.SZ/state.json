@@ -2,7 +2,7 @@
   "tags": {
     "overall": "green",
     "watchlist": false,
-    "unread": true,
+    "unread": false,
     "quality": "green",
     "valuation": "green",
     "timing": "yellow",
@@ -15,7 +15,8 @@
       "label": "标记",
       "price": 8.39,
       "type": "mark",
-      "created_at": "2026-08-02T14:18:43.691759+00:00"
+      "created_at": "2026-08-02T14:18:43.691759+00:00",
+      "source": "manual"
     }
   ],
   "daily_briefs": [
@@ -92,6 +93,11 @@
   ],
   "notes": [
     {
+      "time": "2026-11-29 05:46",
+      "content": "非常好看，但依然是空头形态，逐步建仓。",
+      "price": 6.62
+    },
+    {
       "time": "2026-09-14 01:38",
       "content": "重卡曲轴连杆，典型重工业。当前价格不算贵，未来怎样不好说（电动化）。",
       "price": 8.02
@@ -101,7 +107,8 @@
   "holdings": {},
   "record_prices": {
     "notes": {
-      "2026-09-14 01:38": 8.02
+      "2026-09-14 01:38": 8.02,
+      "2026-11-29 05:46": 6.62
     },
     "reports": {}
   }

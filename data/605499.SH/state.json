@@ -7,7 +7,7 @@
     "timing": "yellow",
     "risk": "yellow",
     "verdict": "yellow",
-    "unread": true
+    "unread": false
   },
   "status": "bullish",
   "daily_briefs": [
@@ -106,5 +106,7 @@
   "record_prices": {
     "notes": {},
     "reports": {}
-  }
+  },
+  "notes": [],
+  "price_marks": []
 }

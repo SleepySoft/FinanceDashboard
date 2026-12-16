@@ -1,7 +1,7 @@
 {
   "tags": {
     "watchlist": false,
-    "unread": true,
+    "unread": false,
     "overall": "green",
     "quality": "green",
     "valuation": "yellow",
@@ -10,6 +10,11 @@
     "verdict": "green"
   },
   "notes": [
+    {
+      "time": "2026-11-29 05:45",
+      "content": "抗跌，业绩有，现金流恶化是阴霾。观察并伺机加仓。",
+      "price": 34.66
+    },
     {
       "time": "2026-09-09 15:10",
       "content": "军工上游，高ROE，军工茅台，当前估值算合理。",
@@ -23,12 +28,14 @@
       "label": "标记",
       "price": 34.6,
       "type": "mark",
-      "created_at": "2026-09-09T15:10:46.179741+00:00"
+      "created_at": "2026-09-09T15:10:46.179741+00:00",
+      "source": "manual"
     }
   ],
   "record_prices": {
     "notes": {
-      "2026-09-09 15:10": 34.6
+      "2026-09-09 15:10": 34.6,
+      "2026-11-29 05:45": 34.66
     },
     "reports": {}
   },
