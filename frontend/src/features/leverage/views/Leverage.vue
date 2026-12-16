@@ -97,8 +97,9 @@
               <span>保证金比例<b>{{ calcM }}%</b>
                 <button type="button" class="calc-chip" @click="calcM = 80">80%</button>
                 <button type="button" class="calc-chip" @click="calcM = 100">100%</button>
+                <button type="button" class="calc-chip" @click="calcM = 200">200%</button>
               </span>
-              <input type="range" v-model.number="calcM" min="50" max="100" step="5" />
+              <input type="range" v-model.number="calcM" min="30" max="300" step="5" />
             </label>
             <label class="calc-field">
               <span>平仓线<b>{{ calcR }}%</b></span>
@@ -115,7 +116,7 @@
               <div class="stat"><div class="stat-name">借的钱数(负债)</div><div class="stat-val">{{ calcB.toFixed(0) }}<span class="small">万</span></div><div class="stat-formula">融资买入金额,不追加就不变</div></div>
               <div class="stat"><div class="stat-name">你的钱数(净资产)</div><div class="stat-val" :class="calcE < 0 ? 'danger' : ''">{{ calcE.toFixed(0) }}<span class="small">万</span></div><div class="stat-formula">总钱数 − 借的钱</div></div>
               <div class="stat"><div class="stat-name">担保比例</div><div class="stat-val brown">{{ calcR0.toFixed(0) }}% → {{ calcRd.toFixed(1) }}%</div><div class="stat-formula">总钱数 ÷ 借的钱</div></div>
-              <div class="stat"><div class="stat-name">保证金比例</div><div class="stat-val green">{{ calcM }}% → {{ calcEA.toFixed(1) }}%</div><div class="stat-formula">开仓=自有÷融资买入额;持仓口径=你的钱÷总钱</div></div>
+              <div class="stat"><div class="stat-name">保证金比例(自有占比)</div><div class="stat-val green">{{ calcEA0.toFixed(1) }}% → {{ calcEA.toFixed(1) }}%</div><div class="stat-formula">开仓m={{ calcM }}% ↔ 自有占比=m/(100+m)</div></div>
               <div class="stat"><div class="stat-name">杠杆率</div><div class="stat-val blue">{{ calcLev0.toFixed(2) }}x → {{ calcLevText(calcLev) }}</div><div class="stat-formula">总钱数 ÷ 你的钱</div></div>
             </div>
             <div class="stat-grid calc-stats">
@@ -170,7 +171,7 @@
           <!-- X 轴刻度 -->
           <text v-for="t in cXTicks" :key="t.label" :x="t.x" :y="CCH2-8" class="axis-label" text-anchor="middle">{{ t.label }}</text>
         </svg>
-        <p class="calc-note muted">读数速查：自有占比 = 1 − 100 ÷ 担保比例；杠杆率 = 担保比例 ÷ (担保比例 − 100)；保证金比例(开仓)m 与初始自有占比互为 m ↔ m/(1+m)。图上担保比例(棕)和自有占比(绿)随跌幅线性下降，杠杆率(蓝)是双曲线向上翘——越接近本金归零杠杆越重，这就是"越亏越危险"的数学形状。触线之后三线的读法：担保比例跌破130%进入强平区，跌破100%进入穿仓区(倒欠券商)。</p>
+        <p class="calc-note muted">读数速查：自有占比 = 1 − 100 ÷ 担保比例；杠杆率 = 担保比例 ÷ (担保比例 − 100)；开仓保证金比例 m 换算自有占比 = m ÷ (100+m)。m 大于100%是部分杠杆：m=200% 即100万自有只买50万股票、借50万，自有占比66.7%；m=300% 借三分之一。m=30% 的初始担保比例正好130%，开完仓就站在强平线上，2015年配资盘的起始状态。图上担保比例(棕)和自有占比(绿)随跌幅线性下降，杠杆率(蓝)是双曲线向上翘——越接近本金归零杠杆越重，这就是"越亏越危险"的数学形状。触线之后三线的读法：担保比例跌破130%进入强平区，跌破100%进入穿仓区(倒欠券商)。</p>
       </div>
 
       <!-- ③ 质押总览 -->
@@ -341,6 +342,7 @@ const calcA = computed(() => calcA0.value * (1 - calcD.value / 100))  // 总钱�
 const calcE = computed(() => calcA.value - calcB.value)               // 你的钱(可负=穿仓)
 const calcR0 = computed(() => calcA0.value / calcB.value * 100)       // 初始担保比例
 const calcRd = computed(() => calcR0.value * (1 - calcD.value / 100)) // 当前担保比例
+const calcEA0 = computed(() => calcM.value / (calcM.value + 100) * 100)             // 开仓保证金比例m等价的初始自有占比
 const calcEA = computed(() => calcE.value > 0 ? calcE.value / calcA.value * 100 : 0) // 自有占比(保证金比例的持仓口径)
 const calcLev0 = computed(() => calcA0.value / calcE0.value)
 const calcLev = computed(() => calcE.value > 0 ? calcA.value / calcE.value : Infinity)
