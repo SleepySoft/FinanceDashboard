@@ -82,6 +82,83 @@
         </svg>
       </div>
 
+      <!-- ②.5 杠杆计算器 -->
+      <div class="card">
+        <h3>杠杆计算器
+          <span class="muted">保证金比例管开仓能借多少，担保比例管 ongoing 生死。拖滑块看账户曲线。左轴=担保比例%，右轴=本金剩余%</span>
+        </h3>
+        <div class="calc-grid">
+          <div class="calc-controls">
+            <label class="calc-field">
+              <span>自有资金<b>{{ calcE0 }} 万</b></span>
+              <input type="range" v-model.number="calcE0" min="10" max="500" step="10" />
+            </label>
+            <label class="calc-field">
+              <span>保证金比例<b>{{ calcM }}%</b>
+                <button type="button" class="calc-chip" @click="calcM = 80">80%</button>
+                <button type="button" class="calc-chip" @click="calcM = 100">100%</button>
+              </span>
+              <input type="range" v-model.number="calcM" min="50" max="100" step="5" />
+            </label>
+            <label class="calc-field">
+              <span>平仓线<b>{{ calcR }}%</b></span>
+              <input type="range" v-model.number="calcR" min="110" max="150" step="5" />
+            </label>
+            <label class="calc-field">
+              <span>买入后跌幅<b>{{ calcD }}%</b></span>
+              <input type="range" v-model.number="calcD" min="0" max="60" step="1" />
+            </label>
+          </div>
+          <div class="stat-grid calc-stats">
+            <div class="stat"><div class="stat-name">融资买入(负债)</div><div class="stat-val">{{ calcB.toFixed(0) }}<span class="small">万</span></div></div>
+            <div class="stat"><div class="stat-name">初始担保比例</div><div class="stat-val">{{ calcR0.toFixed(0) }}%</div></div>
+            <div class="stat"><div class="stat-name">当前担保比例</div><div class="stat-val" :class="calcRd <= calcR ? 'danger' : (calcRd <= 150 ? 'warn' : '')">{{ calcRd.toFixed(1) }}%</div></div>
+            <div class="stat"><div class="stat-name">跌幅放大倍数</div><div class="stat-val">{{ calcK.toFixed(2) }}<span class="small">x</span></div></div>
+            <div class="stat"><div class="stat-name">本金剩余</div><div class="stat-val" :class="calcRemain < 0 ? 'danger' : ''">{{ calcRemainText }}</div></div>
+            <div class="stat"><div class="stat-name">距平仓线</div><div class="stat-val" :class="calcDStar - calcD <= 0 ? 'danger' : 'warn'">{{ calcStatus }}</div></div>
+          </div>
+        </div>
+        <svg class="dual-chart" :viewBox="`0 0 ${CCW2} ${CCH2}`" preserveAspectRatio="xMidYMid meet">
+          <!-- 强平区/穿仓区底色 -->
+          <rect v-if="calcDStar <= 60" :x="cx(calcDStar)" :y="cpadT" :width="cx(60) - cx(calcDStar)" :height="CCH2 - cpadT - cpadB" fill="rgba(220,38,38,0.06)" />
+          <rect v-if="calcDZero <= 60" :x="cx(calcDZero)" :y="cpadT" :width="cx(60) - cx(calcDZero)" :height="CCH2 - cpadT - cpadB" fill="rgba(127,29,29,0.10)" />
+          <!-- 网格 + 双轴刻度 -->
+          <g v-for="(t, i) in cYTicks" :key="'cy'+i">
+            <line :x1="cpadL" :x2="CCW2-cpadR" :y1="t.y" :y2="t.y" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            <text :x="cpadL-6" :y="t.y+3" class="axis-label" text-anchor="end">{{ t.leftLabel }}</text>
+            <text :x="CCW2-cpadR+6" :y="t.y+3" class="axis-label" text-anchor="start">{{ t.rightLabel }}</text>
+          </g>
+          <!-- 轴框 -->
+          <line :x1="cpadL" :x2="cpadL" :y1="cpadT" :y2="CCH2-cpadB" stroke="#334155" stroke-width="1" />
+          <line :x1="cpadL" :x2="CCW2-cpadR" :y1="CCH2-cpadB" :y2="CCH2-cpadB" stroke="#334155" stroke-width="1" />
+          <!-- 平仓线 / 归零线 -->
+          <line :x1="cpadL" :x2="CCW2-cpadR" :y1="cyL(calcR)" :y2="cyL(calcR)" stroke="#dc2626" stroke-dasharray="5 4" stroke-width="1" />
+          <text :x="CCW2-cpadR-5" :y="cyL(calcR)-3" class="axis-label danger" text-anchor="end">平仓线 {{ calcR }}%</text>
+          <line :x1="cpadL" :x2="CCW2-cpadR" :y1="cyL(100)" :y2="cyL(100)" stroke="#475569" stroke-width="1" />
+          <text :x="cpadL+5" :y="cyL(100)-4" class="axis-label" text-anchor="start">100% 归零线(本金亏完)</text>
+          <!-- 担保比例线(左轴,棕) -->
+          <polyline :points="calcRatioLine" fill="none" stroke="#b45309" stroke-width="1.8" />
+          <!-- 本金剩余线(右轴,蓝) -->
+          <polyline :points="calcRemainLine" fill="none" stroke="#60a5fa" stroke-width="1.8" />
+          <!-- 触线点 / 归零点 -->
+          <g v-if="calcDStar <= 60 && calcDStar > 0">
+            <circle :cx="cx(calcDStar)" :cy="cyL(calcR)" r="3" fill="#dc2626" />
+            <text :x="cx(calcDStar)" :y="cyL(calcR) + 14" class="event-label" text-anchor="middle">强平触发 -{{ calcDStar.toFixed(1) }}%</text>
+          </g>
+          <g v-if="calcDZero <= 60 && calcDZero > 0">
+            <circle :cx="cx(calcDZero)" :cy="cyL(100)" r="3" fill="#94a3b8" />
+            <text :x="cx(calcDZero)" :y="cyL(100) - 6" class="event-label" text-anchor="middle">本金归零 -{{ calcDZero.toFixed(1) }}%</text>
+          </g>
+          <!-- 当前位置 -->
+          <line :x1="cx(calcD)" :x2="cx(calcD)" :y1="cpadT" :y2="CCH2-cpadB" stroke="#93c5fd" stroke-dasharray="2 3" stroke-width="1" />
+          <circle :cx="cx(calcD)" :cy="cyL(Math.max(calcRd, 100))" r="3.5" fill="#b45309" />
+          <circle v-if="calcRemain >= 0" :cx="cx(calcD)" :cy="cyR(calcRemain)" r="3.5" fill="#60a5fa" />
+          <!-- X 轴刻度 -->
+          <text v-for="t in cXTicks" :key="t.label" :x="t.x" :y="CCH2-8" class="axis-label" text-anchor="middle">{{ t.label }}</text>
+        </svg>
+        <p class="calc-note muted">速查：读数 → 资产/自有倍数 → 自有资金占比：130% = 4.3x(23%) · 180% = 2.25x(44%) · 200% = 2x(50%) · 224% = 1.8x(55%) · 267%中位 = 1.6x(63%)。自有资金占比 = 1 − 100 ÷ 读数。曲线是直线：杠杆世界里跌幅和担保比例、剩余本金都是线性关系——危险不在曲线形状，在你离两条线的距离。</p>
+      </div>
+
       <!-- ③ 质押总览 -->
       <div class="card" v-if="pledgeLatest">
         <h3>股票质押（周频）
@@ -238,6 +315,71 @@ const visibleEvents = computed(() => {
   return events.value.filter(e => e.date >= from && e.date <= to)
 })
 
+// 杠杆计算器
+const calcE0 = ref(100)
+const calcM = ref(80)
+const calcR = ref(130)
+const calcD = ref(0)
+const CCW2 = 960, CCH2 = 300, cpadL = 44, cpadR = 44, cpadT = 18, cpadB = 30
+const calcB = computed(() => calcE0.value / calcM.value * 100)      // 融资买入 = 保证金/保证金比例
+const calcR0 = computed(() => (calcE0.value + calcB.value) / calcB.value * 100) // 初始担保比例 = (100+m)%
+const calcRd = computed(() => calcR0.value * (1 - calcD.value / 100)) // 当前担保比例
+const calcAd = computed(() => (calcE0.value + calcB.value) * (1 - calcD.value / 100))
+const calcEd = computed(() => calcAd.value - calcB.value)            // 当前净资产(可负=穿仓)
+const calcK = computed(() => calcR0.value / (calcR0.value - 100))   // 跌幅放大倍数: 股票跌1%本金亏k%
+const calcRemain = computed(() => calcEd.value / calcE0.value * 100) // 本金剩余%
+const calcRemainText = computed(() => {
+  const v = calcRemain.value
+  return v < 0 ? '穿仓 ' + v.toFixed(0) + '%' : v.toFixed(0) + '%'
+})
+const calcDStar = computed(() => Math.max(0, (1 - calcR.value / calcR0.value) * 100)) // 触线跌幅
+const calcDZero = computed(() => (calcR0.value - 100) / calcR0.value * 100)          // 归零跌幅
+const calcStatus = computed(() => {
+  const gap = calcDStar.value - calcD.value
+  if (gap <= 0) return '已触线，强制平仓'
+  return '还差 ' + gap.toFixed(1) + '% 跌幅'
+})
+const cYMaxL = computed(() => Math.max(200, Math.ceil((calcR0.value + 10) / 20) * 20))
+const cx = (d) => cpadL + (Math.min(d, 60) / 60) * (CCW2 - cpadL - cpadR)
+const cyL = (v) => cpadT + (1 - (v - 100) / (cYMaxL.value - 100)) * (CCH2 - cpadT - cpadB)
+const cyR = (v) => cpadT + (1 - v / 100) * (CCH2 - cpadT - cpadB)
+const calcRatioLine = computed(() => {
+  const pts = []
+  for (let d = 0; d <= 60; d++) {
+    const v = calcR0.value * (1 - d / 100)
+    if (v < 100) break
+    pts.push(cx(d) + ',' + cyL(v))
+  }
+  return pts.join(' ')
+})
+const calcRemainLine = computed(() => {
+  const pts = []
+  for (let d = 0; d <= 60; d++) {
+    const v = (1 - calcK.value * d / 100) * 100
+    if (v < 0) break
+    pts.push(cx(d) + ',' + cyR(v))
+  }
+  return pts.join(' ')
+})
+const cYTicks = computed(() => {
+  const out = []
+  for (let k = 0; k < 5; k++) {
+    const frac = k / 4
+    const y = CCH2 - cpadB - frac * (CCH2 - cpadT - cpadB)
+    out.push({
+      y,
+      leftLabel: Math.round(100 + frac * (cYMaxL.value - 100)) + '%',
+      rightLabel: Math.round(frac * 100) + '%',
+    })
+  }
+  return out
+})
+const cXTicks = computed(() => {
+  const out = []
+  for (let d = 0; d <= 60; d += 10) out.push({ x: cx(d), label: '-' + d + '%' })
+  return out
+})
+
 function shortTitle(t) {
   return t.replace(/融资保证金比例\s*/, '保证金 ').replace(/\(.*\)/, '')
 }
@@ -350,6 +492,17 @@ button.ghost { background: none; border: 1px solid #334155; color: #94a3b8; bord
 .event-date { color: #64748b; font-family: ui-monospace, monospace; }
 .event-title { color: #e2e8f0; font-weight: 600; }
 .event-detail { color: #94a3b8; line-height: 1.5; }
+
+.calc-grid { display: grid; grid-template-columns: minmax(230px, 320px) 1fr; gap: 16px; margin-bottom: 10px; }
+.calc-controls { display: flex; flex-direction: column; gap: 12px; }
+.calc-field { display: block; font-size: 13px; color: #94a3b8; }
+.calc-field > span { display: flex; align-items: center; gap: 6px; }
+.calc-field b { color: #e2e8f0; min-width: 52px; }
+.calc-field input[type="range"] { width: 100%; accent-color: #2563eb; margin-top: 4px; }
+.calc-chip { background: none; border: 1px solid #334155; color: #94a3b8; border-radius: 10px; padding: 0 8px; font-size: 11px; cursor: pointer; }
+.calc-chip:hover { border-color: #2563eb; color: #93c5fd; }
+.calc-note { margin: 10px 0 0; font-size: 12px; line-height: 1.7; }
+@media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr; } }
 
 @media (max-width: 720px) {
   .event-item { grid-template-columns: 1fr; gap: 2px; }
