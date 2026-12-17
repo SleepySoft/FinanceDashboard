@@ -2,7 +2,7 @@
   "allow_anonymous_read": true,
   "session_ttl_hours": 168,
   "price_refresh_interval_min": 1,
-  "anomaly_scan_interval_min": 0,
+  "anomaly_scan_interval_min": 60,
   "pow_difficulty": 22,
   "pow_max_difficulty": 32,
   "comments_require_login": false,
@@ -87,6 +87,101 @@
     {
       "key": "last_sell",
       "label": "最后卖出"
+    }
+  ],
+  "price_level_types": [
+    {
+      "key": "support",
+      "label": "支撑位",
+      "family": "analysis"
+    },
+    {
+      "key": "resistance",
+      "label": "阻力位",
+      "family": "analysis"
+    },
+    {
+      "key": "chip_dense",
+      "label": "筹码密集区",
+      "family": "analysis"
+    },
+    {
+      "key": "fair_value",
+      "label": "合理估值",
+      "family": "analysis"
+    },
+    {
+      "key": "mark",
+      "label": "关注价",
+      "family": "analysis"
+    },
+    {
+      "key": "custom",
+      "label": "自定义",
+      "family": "analysis"
+    },
+    {
+      "key": "buy",
+      "label": "买入",
+      "family": "plan",
+      "side": "buy"
+    },
+    {
+      "key": "target_buy",
+      "label": "目标买入",
+      "family": "plan",
+      "side": "buy"
+    },
+    {
+      "key": "add",
+      "label": "加仓",
+      "family": "plan",
+      "side": "buy"
+    },
+    {
+      "key": "sell",
+      "label": "卖出",
+      "family": "plan",
+      "side": "sell"
+    },
+    {
+      "key": "reduce",
+      "label": "减仓",
+      "family": "plan",
+      "side": "sell"
+    },
+    {
+      "key": "take_profit",
+      "label": "止盈",
+      "family": "plan",
+      "side": "sell"
+    },
+    {
+      "key": "stop_loss",
+      "label": "止损",
+      "family": "plan",
+      "side": "sell"
+    },
+    {
+      "key": "exit",
+      "label": "清仓",
+      "family": "plan",
+      "side": "sell"
+    },
+    {
+      "key": "last_buy",
+      "label": "最后买入",
+      "family": "fact"
+    },
+    {
+      "key": "last_sell",
+      "label": "最后卖出",
+      "family": "fact"
+    },
+    {
+      "key": "average_cost",
+      "label": "持仓成本",
+      "family": "fact"
     }
   ],
   "index_signals_scan_interval_min": 240,
