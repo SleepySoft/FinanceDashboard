@@ -69,12 +69,12 @@ data/
 1. **No Authentication** — All API endpoints are public. User explicitly requested this.
    **已变更（2026-08-11）**：接入登录与权限控制，默认未登录完全锁定。
 2. **Two-speed Data** — Real-time prices via Sina API (backend direct); deep analysis via kimi_finance/Tushare (agent tool calls).
-3. **Separate Caches** — Fundamental (30 days) and Technical (7 days) have independent expiry and refresh buttons.
-4. **Agent-triggered Analysis** — User submits request → pool → agent claims → runs analysis → writes report. No automatic polling.
+3. **Separate Caches** — Fundamental (30 days) and Technical (7 days) have independent expiry.
+4. **Agent-triggered Analysis** — User asks agent directly → agent submits request → pool → agent claims → runs analysis → writes report. No automatic polling.
 5. **File-based Storage** — No database. Everything is JSON or Markdown files.
 6. **Unread Tag** — Agent `complete` 后 `tags.unread=true`，看板显示红色「未读」徽章；用户打开个股面板/详情页时前端自动 PATCH 清除。
 7. **后台定时任务（2026-08-16 新增）** — 后端内置 asyncio 调度器：价格刷新（默认每 5 分钟）与异动扫描（默认关闭），
-   间隔在「设置 → 自动更新」页配置，存于 `data/_config.json`，修改后下个周期生效，无需重启。
+   刷新间隔及异动开关在「设置 → 自动更新」页配置，存于 `data/_config.json`，修改后下个周期生效，无需重启。
 8. **数据文件防护（2026-08-19 新增）** — 原则：任何单个数据文件损坏都不能让接口 500。
    - 读取统一走 `main.py:_safe_json_load()`（解析失败/类型不符 → 返回默认值并打 `[data-guard]` 日志）；
    - 写入统一走 `_atomic_json_dump()`（临时文件 + `os.replace`，杜绝写盘半截留下坏 JSON；`auth.py:_save_json` 同样原子写）；
@@ -82,7 +82,7 @@ data/
    - `_scan_reports` 对文件名日期段做校验，非法日期 `created_at` 置空，`id` 直接用文件名主干；
   - 注册子系统同样隔离坏文件：异动与交易网站配置使用安全读取和原子写，回测策略元数据/记录使用项目相对路径、类型校验和原子写；
    - FastAPI 全局 `exception_handler` 把未处理异常转为结构化 500 JSON 并打印堆栈；
-  - 前端主页、请求池和持仓页加载失败显示错误横幅 + 重试按钮；股票面板对笔记、持仓、供应商等附属接口逐项降级，不再因单项失败白屏；
+  - 前端主页和持仓页加载失败显示错误横幅 + 重试按钮；股票面板对笔记、持仓、供应商等附属接口逐项降级，不再因单项失败白屏；
   - 回归测试脚本：`scripts/fault_injection_test.ps1`（仓库相对路径，注入坏 JSON、错误字段类型、非 UTF-8 notes 和异常报告名，验证接口仍 200 并自动恢复数据）；`frontend/tests/smoke.mjs` 同时模拟附属接口返回损坏 JSON。
   - 价格标记规范化（2026-09-17）：`_load_meta` 经 `_normalize_price_marks()` 兼容历史脏数据——缺 `id` 时按内容哈希生成确定性 id、`note` 字段映射为 `label`、`price` 转 float、无法修复的条目丢弃；`DELETE price-marks/{id}` 找不到标记返回 404 而非 KeyError 500；`PriceMarkReq.type` 放宽支持 `support`/`resistance`/`custom`。
 9. **记录价格快照（2026-09-03 新增）** — 新增笔记和 Agent 完成分析时，从 `_dashboard.json` 读取可用价格并写入股票 `state.json.record_prices`；时间线按固定列显示，旧记录或取价失败显示 `--`。报告键为文件名主干，笔记键为 `##` 时间戳。
@@ -107,6 +107,8 @@ data/
 21. **文件使用台账（2026-10-13）** — 运行时文件、动态加载文件、运维工具、研究材料和兼容保留文件统一记录在 `docs/what/file-usage-inventory.md`。不参与产品运行的研究脚本与产物放 `research/`，诊断脚本放 `scripts/diagnostics/`；后续清理必须先更新台账并核对动态加载和外部入口。
 22. **回测与分析完成边界（2026-10-13）** — 回测执行统一由 `backend/modules/backtest/service.py` 编排，`records.py` 独占 `_backtest_records.json`，缓存使用项目相对目录 `data/_backtest_cache/`。分析完成副作用由 `backend/modules/analysis/completion.py` 编排；股票元数据、报告价格快照、Agent 提醒和报告缓存全部成功后，任务才写为 `completed`，失败时保持原状态供重试。
 23. **薄内核 + 共享领域 + 功能模块（2026-10-13）** — 系统采用模块化单体：稳定且无业务语义的数据安全、权限、配置和调度能力进入薄 `core`；股票与行情作为跨页面共享领域；回测、分析、异动、持仓等保持模块自治。`core` 不得导入业务模块，每种数据文件只能有一个写入所有者。看板和股票详情最后迁移。完整规则见 `docs/what/kernel-and-feature-architecture.md`。
+
+24. **异动观察（2026-12-17）** — 新版主流程在 `backend/modules/anomaly/{market,events,observation}.py`，分别负责按日行情缓存、统计检测与原子发布。异动扫描优先读取环境变量，仅在 Tushare 返回 40101 时改用本机 `data/_secrets.json` 中不同的 Token 重试，不更改系统环境。日线缓存 `data/_anomaly_cache/YYYYMMDD.csv` 可重建，日频事件 `data/_anomaly_events/YYYY-MM-DD.json` 按版本 2 保存，旧评分 `data/_anomalies.json` 单独读取。使用完整市场截面计算行业指标，价格、成交额和同行超额分开呈现。事件研究只读取此前已完成的新版记录，允许零事件日。详见 `docs/what/stock-schema.md`。
 
 ## 登录与权限（2026-08-11 新增）
 
@@ -150,7 +152,7 @@ data/
 - 其他配置项（「设置」页可修改）：
   - `tushare_token`：Tushare Pro token（优先级：环境变量 `TUSHARE_TOKEN` → `data/_secrets.json` → 项目 `.env`），接口不回显明文
   - `price_refresh_interval_min`：价格自动刷新间隔（分钟，默认 5，0=关闭）
-  - `anomaly_scan_interval_min`：异动自动扫描间隔（分钟，默认 0=关闭，需先配置 Tushare token）
+  - `anomaly_scan_interval_min`：兼容旧配置，0 关闭，正值启用交易日北京时间 16:10 后的日频扫描，失败每 30 分钟重试。需先配置 Tushare token。
   - `stale_view_days`：浏览提醒阈值（天，默认 7，0=关闭；超过该天数未打开的股票卡片「👁 最后浏览」闪烁）
   - `status_categories`：股票分类标签（投资状态）有序列表 `[{key, label, desc}]`，「设置」页可改名/新增/删除/拖动排序，
     `desc` 为分类说明（可选，≤200 字），鼠标悬停在卡片徽章/分组标题/下拉选项上时悬浮显示；
@@ -189,6 +191,10 @@ data/
 | `/api/prices/refresh` | GET | Fetch live prices from Sina, update `_dashboard.json` |
 | `/api/scheduler/status` | GET | 定时任务运行状态（间隔、上次/下次运行、结果/错误） |
 | `/api/tushare/test` | POST | 测试 Tushare token 连通性（需登录，不保存） |
+| `/api/anomalies/dates` | GET | 新版与旧版记录日期，分别为 current 和 legacy |
+| `/api/anomalies/{date}` | GET | 日频事件，latest 包含零事件日，legacy=true 可读旧档案 |
+| `/api/anomalies/scan` | POST | 管理员扫描，可传 date 和 background=true |
+| `/api/anomalies/scan/status` | GET | 扫描进度、错误与结果摘要 |
 | `/api/requests` | GET/POST/DELETE | Request pool (pending analysis tasks) |
 | `/api/stocks` | GET | List all analyzed stocks |
 | `/api/stocks/{code}` | GET | Stock detail (meta + injected price) |
@@ -242,7 +248,7 @@ data/
 - **登录账号**：首次启动自动创建，见上文「登录与权限」。可用 `FD_ADMIN_USERNAME` / `FD_ADMIN_PASSWORD` / `FD_API_KEY` 环境变量初始化。
 - **Tushare Token:** 存于 `data/_secrets.json`（git 忽略）；备份见本机 `/root/.secrets/tushare_token.txt`
   - 配置位置：`data/_secrets.json` 的 `tushare_token`（优先级：环境变量 `TUSHARE_TOKEN` → `_secrets.json` → 项目 `.env`）
-  - 使用点：异动扫描（`backend/subsystems/anomaly/core.py` TushareClient）、回测数据源（`backend/subsystems/backtest/backtest/data_provider.py`）
+  - 使用点：异动扫描（`backend/modules/anomaly/market.py` Market）、回测数据源（`backend/subsystems/backtest/backtest/data_provider.py`）
   - Legacy: `/root/.openclaw/workspace/stock-analyst/.env`
 - **Sina API:** No auth needed. Used for real-time price snapshots.
 
@@ -324,12 +330,12 @@ validate.bat    # 等价于 backend\venv\Scripts\python.exe scripts\validate_dat
 ### Mobile State Persistence (2026-08-02)
 
 - 页面上下文同步到 URL query（`?view=` `?group=` `?watchlist=` `?holdings=`），详情页阅读位置同步到 `?open=<timeline key>`，手机切后台被浏览器刷新/分享链接后均可恢复。
-- 草稿与 UI 状态存 sessionStorage（key 前缀 `fd:`）：笔记/价格标记草稿、交易录入表单、折叠分组、展开条目、滚动位置、异动雷达日期与筛选、请求页表单。
+- 草稿与 UI 状态存 sessionStorage（key 前缀 `fd:`）：笔记/价格标记草稿、交易录入表单、折叠分组、展开条目、滚动位置、异动观察日期与筛选。
 - 统一封装在 `frontend/src/composables/useSession.js`（`usePersistentRef` / `usePersistentSet` / `useScrollRestore` / `readState` / `writeState` / `removeState`）。
 - 路由容器按 `$route.path` 加 key，避免切换股票时复用旧组件；`main.js` 在跨页跳转时回顶。
 
 ### Adding a New Stock for Analysis
-1. User submits via frontend (`/requests`) or tells agent directly
+1. User asks the agent directly. The website only displays the resulting reports.
 2. Agent calls `POST /api/requests` with code/name/sector/type
 3. Agent polls `GET /api/agent/tasks`（带 `X-API-Key`）, claims task
 4. Agent runs analysis (kimi_finance/Tushare)

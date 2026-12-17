@@ -119,8 +119,10 @@ def main():
                 print(f"OK   {os.path.relpath(path, ROOT)}")
 
     # ── 顶层文件：data/_*.json ──
-    for path in sorted(glob.glob(os.path.join(DATA_DIR, "_*.json"))):
-        name = os.path.basename(path)[:-5]  # 去掉 .json
+    top = glob.glob(os.path.join(DATA_DIR, "_*.json"))
+    events = glob.glob(os.path.join(DATA_DIR, "_anomaly_events", "*.json"))
+    for path in sorted(top + events):
+        name = "_anomaly_events" if path in events else os.path.basename(path)[:-5]
         schema = _load_schema(name)
         total += 1
         if schema is None:

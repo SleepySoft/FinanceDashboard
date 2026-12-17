@@ -1,23 +1,4 @@
-"""
-Anomaly Detection Module for FinanceDashboard
-===============================================
-
-原理：异动不是"波动"，而是"异常行为"。
-
-普通人的视角：今天涨了5%，算异动。
-我们的视角：涨5%是结果，要看它为什么涨——
-是放量突破？是板块共振？还是孤立事件？
-
-核心思想：多条件交叉验证，降低噪音，提高信噪比。
-
-信号分级：
-- weak（微弱）：单一条件触发，可能只是噪声
-- notable（显著）：2-3个条件同时满足，值得观察
-- strong（强烈）：多条件共振，或板块级别异动，高概率有叙事驱动
-
-数据源：Tushare Pro（日线数据 + 板块数据）
-"""
-
+"""旧版异动统计与兼容插件。日频扫描入口使用 observation 和 events。"""
 import os
 import json
 import math
@@ -975,96 +956,14 @@ def aggregate_weekly(date_str: str) -> Dict:
 
 # ─── Main Entry Point ────────────────────────────────
 
-def run_daily_scan(trade_date: Optional[str] = None, sample_size: Optional[int] = None, codes: Optional[List[str]] = None) -> Dict:
-    """
-    执行每日异动扫描（新版：基于插件编排器）。
+def run_daily_scan(trade_date=None, sample_size=None, codes=None):
+    """默认入口始终使用完整行业截面。局部调试请使用旧插件接口。"""
+    from .observation import run
+    if sample_size is not None or codes is not None:
+        raise ValueError("异动观察需要全市场日线，不支持抽样")
+    return run(trade_date)
 
-    这是主入口函数，建议通过cron在每日收盘后（15:30后）调用。
-    插件化架构：每个检测算法独立为插件，可插拔、可组合、可同时运行多个。
-
-    Args:
-        trade_date: 扫描日期（YYYY-MM-DD），None则自动判断
-        sample_size: 限制扫描数量（测试用）
-        codes: 指定扫描的股票代码列表，None则扫描全市场
-
-    Returns:
-        扫描结果摘要
-    """
-    from .orchestrator import AnomalyOrchestrator
-    from .registry import PluginRegistry
-
-    # 创建编排器（自动注册默认插件）
-    registry = PluginRegistry()
-    registry.register_defaults()
-
-    orch = AnomalyOrchestrator(registry=registry)
-
-    # 自动判断日期
-    if trade_date is None:
-        trade_date = orch._latest_trade_date()
-        trade_date = f"{trade_date[:4]}-{trade_date[4:6]}-{trade_date[6:]}"
-
-    trade_date_str = trade_date.replace("-", "")
-
-    # 数据可用性回退
-    df_test = orch.client.get_daily_all(trade_date_str)
-    if df_test is None or df_test.empty:
-        print(f"[AnomalyScan] No data for {trade_date}, falling back to latest available...")
-        for i in range(1, 6):
-            fallback = (datetime.strptime(trade_date, "%Y-%m-%d") - timedelta(days=i)).strftime("%Y%m%d")
-            df_test = orch.client.get_daily_all(fallback)
-            if df_test is not None and not df_test.empty:
-                trade_date = f"{fallback[:4]}-{fallback[4:6]}-{fallback[6:]}"
-                print(f"[AnomalyScan] Using fallback date: {trade_date}")
-                break
-
-    scope = f"{len(codes)} tracked stocks" if codes else "full market"
-    print(f"[AnomalyScan] Starting scan for {trade_date} ({scope})...")
-    print(f"[AnomalyScan] Active plugins: {[p.name for p in registry.stock_plugins]}")
-
-    result = orch.scan(trade_date=trade_date, sample_size=sample_size, codes=codes)
-
-    # 保存结果
-    add_daily_anomalies(trade_date, result.stock_anomalies, result.sector_anomalies)
-
-    # 生成本周汇总
-    weekly = aggregate_weekly(trade_date)
-
-    # 保存周汇总
-    data = load_anomalies()
-    week_key = weekly["week_start"]
-    data["weekly"][week_key] = weekly
-    save_anomalies(data)
-
-    summary = {
-        "date": trade_date,
-        "stocks_found": len(result.stock_anomalies),
-        "sectors_found": len(result.sector_anomalies),
-        "strong_signals": len([s for s in result.stock_anomalies if s.level == "strong"]),
-        "notable_signals": len([s for s in result.stock_anomalies if s.level == "notable"]),
-        "plugins_used": [p.name for p in registry.stock_plugins],
-        "weekly_summary": {
-            "week": f"{weekly['week_start']} ~ {weekly['week_end']}",
-            "total_this_week": weekly["total_stock_anomalies"],
-            "top_sectors": [s["sector"] for s in weekly["top_sectors"][:5]]
-        }
-    }
-
-    print(f"[AnomalyScan] Done. Found {len(result.stock_anomalies)} stock anomalies, {len(result.sector_anomalies)} sector anomalies.")
-
-    return summary
-
-
-# ─── CLI ─────────────────────────────────────────────
 
 if __name__ == "__main__":
-    import sys
-    
-    # 简单CLI支持
     if len(sys.argv) > 1 and sys.argv[1] == "scan":
-        date = sys.argv[2] if len(sys.argv) > 2 else None
-        sample = int(sys.argv[3]) if len(sys.argv) > 3 else None
-        result = run_daily_scan(date, sample_size=sample)
-        print(json.dumps(result, ensure_ascii=False, indent=2))
-    else:
-        print("Usage: python anomaly.py scan [YYYY-MM-DD] [sample_size]")
+        print(json.dumps(run_daily_scan(sys.argv[2] if len(sys.argv) > 2 else None), ensure_ascii=False))

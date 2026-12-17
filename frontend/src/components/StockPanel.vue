@@ -82,21 +82,13 @@
 
     <!-- 统一时间线 -->
     <div class="card" style="padding: 0; overflow: visible">
-      <div class="analysis-header" style="padding: 14px 16px">
+      <div class="analysis-header">
         <div class="analysis-title">
           <span class="analysis-icon">📋</span>
           <div>
             <h3>记录时间线</h3>
             <p class="analysis-status">笔记 · 报告 · 标记</p>
           </div>
-        </div>
-        <div class="header-right">
-          <button v-if="!readonly" class="primary" @click.stop="analyze('fundamental')" :disabled="analyzing.fundamental">
-            {{ analyzing.fundamental ? '分析中...' : '基本面' }}
-          </button>
-          <button v-if="!readonly" class="primary" @click.stop="analyze('technical')" :disabled="analyzing.technical" style="margin-left: 6px">
-            {{ analyzing.technical ? '分析中...' : '技术面' }}
-          </button>
         </div>
       </div>
 
@@ -334,7 +326,6 @@ const isStandalone = !props.embedded
 
 const meta = ref({ cache: { fundamental: {}, technical: {} }, price_marks: [], reports: [] })
 const notes = ref([])
-const analyzing = ref({ fundamental: false, technical: false })
 const loadError = ref('')
 
 const fundamentalContent = ref('')
@@ -550,18 +541,6 @@ const technicalReports = computed(() =>
     .filter(r => r.type === 'technical' || r.type === 'full')
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
 )
-
-const fundamentalStatus = computed(() => {
-  const c = meta.value.cache?.fundamental
-  if (!c?.last) return '未分析'
-  return c.expired ? `已过期（${fmtDate(c.last)}）` : `有效（${fmtDate(c.last)}）`
-})
-
-const technicalStatus = computed(() => {
-  const c = meta.value.cache?.technical
-  if (!c?.last) return '未分析'
-  return c.expired ? `已过期（${fmtDate(c.last)}）` : `有效（${fmtDate(c.last)}）`
-})
 
 const verdictLabel = computed(() => {
   const v = meta.value.dimensions?.verdict || meta.value.overall
@@ -809,25 +788,6 @@ async function toggleWatchlist() {
   await api.stocks.updateTags(props.code, { watchlist: newVal })
 }
 
-async function analyze(type) {
-  analyzing.value[type] = true
-  try {
-    const task = await api.requests.submit(props.code, meta.value.name, meta.value.sector, '', type)
-    const poll = setInterval(async () => {
-      const tasks = await api.agent.tasks()
-      const t = tasks.find(x => x.id === task.id)
-      if (!t || t.status === 'completed' || t.status === 'failed') {
-        clearInterval(poll)
-        analyzing.value[type] = false
-        await load()
-      }
-    }, 3000)
-  } catch (e) {
-    analyzing.value[type] = false
-    alert('提交分析请求失败: ' + e.message)
-  }
-}
-
 async function refreshPriceLevelSources() {
   try {
     meta.value = await api.stocks.get(props.code)
@@ -886,12 +846,6 @@ function renderMarkdown(md) {
     })
     .replace(/(<tr>.*<\/tr>\n?)+/g, '<table style="border-collapse:collapse;margin:10px 0;width:100%">$&</table>')
     .replace(/\n/g, '<br>')
-}
-
-function fmtDate(iso) {
-  if (!iso) return '-'
-  const d = new Date(iso)
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
 }
 
 function fmtDateTime(iso) {
@@ -1071,8 +1025,7 @@ onMounted(handleCodeChange)
 /* Analysis */
 .analysis-grid { display: flex; flex-direction: column; gap: 12px; }
 .analysis-card h3 { font-size: 16px; margin-bottom: 2px; }
-.analysis-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding-bottom: 14px; transition: background 0.15s; }
-.analysis-header:hover { background: #1e293b; }
+.analysis-header { padding: 14px 16px; }
 .analysis-title { display: flex; align-items: center; gap: 12px; pointer-events: none; }
 .analysis-icon { font-size: 24px; }
 .analysis-status { font-size: 12px; color: #64748b; margin-top: 2px; }
@@ -1080,7 +1033,6 @@ onMounted(handleCodeChange)
 .analysis-content { min-height: 40px; }
 .empty { color: #475569; font-size: 13px; padding: 12px 0; text-align: center; }
 
-.header-right { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
 .collapse-btn { font-size: 14px; color: #64748b; cursor: pointer; padding: 4px; min-width: 20px; text-align: center; }
 .collapse-btn:hover { color: #e2e8f0; }
 
@@ -1333,9 +1285,7 @@ onMounted(handleCodeChange)
   .header-main { gap: 6px; }
   .header-name { font-size: 15px; }
   .actions { flex-wrap: wrap; }
-  .analysis-header { flex-direction: column; gap: 8px; align-items: stretch; padding-bottom: 12px; }
-  .analysis-header button { width: 100%; }
-  .header-right { width: 100%; justify-content: space-between; }
+  .analysis-header { padding-bottom: 12px; }
 
   .report-badge-row { gap: 6px; }
   .report-body { font-size: 13px; }

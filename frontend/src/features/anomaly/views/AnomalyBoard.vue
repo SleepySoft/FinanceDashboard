@@ -1,676 +1,376 @@
 <template>
-  <div class="anomaly-board">
-    <!-- Header -->
-    <div class="nav">
-      <router-link to="/" class="logo">← 返回看板</router-link>
-    </div>
-
-    <h1 class="page-title">异动雷达</h1>
-    <p class="page-subtitle">异动不是波动，是异常行为。宁缺毋滥。</p>
-
-    <!-- Controls -->
-    <div class="controls card">
-      <div class="control-row">
-        <label>日期：</label>
-        <select v-model="selectedDate" @change="loadDate">
-          <option v-for="d in dates" :key="d" :value="d">{{ d }}</option>
+  <div class="board">
+    <header>
+      <div>
+        <h1>异动观察</h1>
+        <p>收盘日线 · 全市场扫描 · 同行业对照</p>
+      </div>
+      <div class="tools">
+        <select aria-label="扫描记录" v-model="chosen" @change="loadDay">
+          <option v-if="!chosen" value="">暂无记录</option>
+          <optgroup v-for="group in archives" :key="group.key" :label="group.label">
+            <option v-for="day in group.days" :key="day" :value="group.key + day">
+              {{ day }}{{ group.key === 'old:' ? ' · 旧版' : '' }}
+            </option>
+          </optgroup>
         </select>
-        <button v-if="canWrite" class="primary" @click="scanNow" :disabled="scanning">
-          {{ scanning ? '扫描中...' : '手动扫描' }}
-        </button>
-        <button class="ghost" @click="loadLatest">最新</button>
+        <button @click="refresh(true)">最新记录</button>
+        <button v-if="canWrite" class="primary" :disabled="busy" @click="scan()">扫描最新</button>
       </div>
-      <div v-if="scanResult" class="scan-result">
-        <span :class="scanResult.ok ? 'ok' : 'err'">{{ scanResult.msg }}</span>
-      </div>
+    </header>
+    <div v-if="canWrite" class="manual">
+      <details>
+        <summary>按日期扫描</summary>
+        <input type="date" v-model="target" aria-label="指定交易日" />
+        <button :disabled="busy || !target" @click="scan(target)">扫描该日</button>
+        <small>北京时间 16:10 后可用。首次需下载 121 个交易日，离开本页仍会继续。</small>
+      </details>
+      <span v-if="busy || notice" role="status">{{ busy ? progress || '准备扫描…' : notice }}</span>
     </div>
-
-    <!-- Weekly Summary -->
-    <div class="weekly-summary card" v-if="weekly">
-      <h3>
-        本周统计
-        <span class="week-range">{{ weekly.week_start }} ~ {{ weekly.week_end }}</span>
-      </h3>
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-value">{{ weekly.total_stock_anomalies }}</div>
-          <div class="stat-label">个股异动</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">{{ weekly.total_sector_anomalies }}</div>
-          <div class="stat-label">板块异动</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">{{ weekly.top_sectors?.length || 0 }}</div>
-          <div class="stat-label">活跃板块</div>
-        </div>
+    <div v-if="error" class="alert" role="alert">{{ error }} <button @click="refresh()">重新加载</button></div>
+    <p v-if="unavailable.length" class="alert">{{ unavailable.join('、') }}数据不可用，个人筛选和数量可能不完整。</p>
+    <p v-if="loading || initializing" class="empty">读取扫描记录…</p>
+    <section v-else-if="!record" class="panel empty">暂无扫描记录。{{ canWrite ? '点击「扫描最新」生成第一份观察。' : '等待管理员完成首次扫描。' }}</section>
+    <template v-else>
+      <div v-if="legacy" class="alert">
+        旧版档案 · {{ record.date }} · 仅展示历史入选记录与当时信号。旧评分和板块均值不参与新统计。
       </div>
-      <div v-if="weekly.top_sectors?.length" class="top-sectors">
-        <div class="subsection-title">活跃板块 TOP5</div>
-        <div class="sector-tags">
-          <span
-            v-for="s in weekly.top_sectors.slice(0, 5)"
-            :key="s.sector"
-            class="sector-tag"
-            @click="filterBySector(s.sector)"
-          >
-            {{ s.sector }} ({{ s.count }}次)
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sector Anomalies -->
-    <div class="sector-section card" v-if="sectors.length">
-      <h3>
-        板块异动
-        <span class="count-badge">{{ sectors.length }}</span>
-      </h3>
-      <div class="sector-list">
-        <div
-          v-for="s in sectors"
-          :key="s.sector"
-          class="sector-item"
-          :class="`level-${s.level}`"
-        >
-          <div class="sector-header">
-            <span class="sector-name">{{ s.sector }}</span>
-            <span class="sector-score">{{ s.score }}分</span>
-            <span class="tag" :class="`tag-${s.level}`">{{ levelText(s.level) }}</span>
-          </div>
-          <div class="sector-stats">
-            <span>{{ s.anomaly_count }}只个股异动</span>
-            <span>板块平均{{ s.avg_change_pct > 0 ? '涨' : '跌' }}{{ Math.abs(s.avg_change_pct).toFixed(1) }}%</span>
-            <span v-if="s.top_gainer">领涨: {{ s.top_gainer.name }} +{{ s.top_gainer.change_pct?.toFixed(1) }}%</span>
-          </div>
-          <div class="sector-signals">
-            <span v-for="(sig, i) in s.signals" :key="i" class="signal-chip">
-              {{ sig.desc }}
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stock Anomalies -->
-    <div class="stock-section card" v-if="stocks.length">
-      <h3>
-        个股异动
-        <span class="count-badge">{{ stocks.length }}</span>
-        <span v-if="filteredStocks.length !== stocks.length" class="filter-hint">
-          (已筛选 {{ filteredStocks.length }} 只)
-        </span>
-      </h3>
-
-      <!-- Filters -->
-      <div class="filters">
-        <button
-          class="filter-btn"
-          :class="{ active: levelFilter === 'all' }"
-          @click="levelFilter = 'all'"
-        >全部</button>
-        <button
-          class="filter-btn"
-          :class="{ active: levelFilter === 'strong' }"
-          @click="levelFilter = 'strong'"
-        >强烈</button>
-        <button
-          class="filter-btn"
-          :class="{ active: levelFilter === 'notable' }"
-          @click="levelFilter = 'notable'"
-        >显著</button>
-        <button
-          v-if="sectorFilter"
-          class="filter-btn active sector-filter"
-          @click="sectorFilter = ''"
-        >板块: {{ sectorFilter }} ×</button>
-      </div>
-
-      <!-- Stock Cards -->
-      <div class="stock-list">
-        <div
-          v-for="stock in filteredStocks"
-          :key="stock.code"
-          class="stock-card"
-          :class="{ 'sector-anomaly': stock.sector_anomaly }"
-        >
-          <div class="stock-header">
-            <div class="stock-info">
-              <span class="stock-name" @click="openStock(stock.code)">{{ stock.name }}</span>
-              <span class="stock-code">{{ stock.code }}</span>
-              <span v-if="stock.sector" class="stock-sector">{{ stock.sector }}</span>
-              <span v-if="stock.sector_anomaly" class="sector-sync">板块共振</span>
-            </div>
-            <div class="stock-score">
-              <span class="score-num">{{ stock.score }}</span>
-              <span class="tag" :class="`tag-${stock.level}`">{{ levelText(stock.level) }}</span>
-            </div>
-          </div>
-
-          <div class="stock-metrics">
-            <span :class="stock.change_pct > 0 ? 'up' : 'down'">
-              {{ stock.change_pct > 0 ? '+' : '' }}{{ stock.change_pct?.toFixed(2) }}%
-            </span>
-            <span>振幅 {{ stock.amplitude?.toFixed(1) }}%</span>
-            <span>量比 {{ stock.vol_ratio?.toFixed(1) }}x</span>
-            <span v-if="stock.breakout_type !== 'none'" class="breakout">
-              突破{{ stock.breakout_type === 'high' ? '高' : '低' }}点
-            </span>
-          </div>
-
-          <div class="stock-signals">
-            <span v-for="(sig, i) in stock.signals" :key="i" class="signal-chip">
-              {{ sig.desc }}
-            </span>
-          </div>
-
-          <div class="stock-actions">
-            <button class="ghost small" @click="openStock(stock.code)">查看详情</button>
-            <button v-if="canWrite" class="primary small" @click="addToDashboard(stock.code)" :disabled="adding[stock.code]">
-              {{ adding[stock.code] ? '已添加' : '加入看板' }}
+      <template v-else>
+        <section class="panel counts">
+          <div v-for="[label, value] in counts" :key="label"><span>{{ label }}</span><b>{{ value }}</b></div>
+        </section>
+        <details class="method">
+          <summary>判断依据 · {{ record.start }} 至 {{ record.date }} · Tushare 日线</summary>
+          <p>行情覆盖为当日有效日线数。pp 表示百分点。比较前 120 个交易日，至少需要 100 个有效样本。分位是历史中严格低于当日的比例。稳健 Z =（当日值 − 历史中位数）÷（1.4826 × 中位绝对偏差）。</p>
+          <p>异常涨跌、独立强弱需绝对值分位 ≥ 99%、|Z| ≥ 3.5 且幅度 ≥ 2 个百分点。独立强弱使用个股涨跌减去至少 5 家其他同行的中位涨跌。同行可比数要求超额 Z 可计算。波动扩张需振幅分位 ≥ 99% 且 Z ≥ 3.5。</p>
+          <p>异常放量按成交额分位 ≥ 99% 且至少为历史中位数的 2 倍识别。收盘越过此前 20 根日线的高低点为放量突破或跌破，其余涨跌不超过 1% 为放量滞涨。K 线按观察日价格调整。</p>
+          <p>行业共振使用全部当日有效同行，至少 10 家，方向一致率 ≥ 75%，行业中位涨跌绝对值 ≥ 1% 且分位 ≥ 97.5%。行业采用扫描时的股票名录，历史补扫可能有偏差。</p>
+        </details>
+        <section v-if="record.sectors.length" class="sectors">
+          <h2>行业共振 <small>同向家数 / 有效家数 · 中位涨跌</small></h2>
+          <div class="tools">
+            <button v-for="s in record.sectors" :key="s.sector" :aria-pressed="sector === s.sector"
+              @click="sector = sector === s.sector ? '' : s.sector">
+              {{ s.sector }} · {{ s.aligned }}/{{ s.count }} · <span :class="tone(s.median)">{{ signed(s.median) }}</span>
             </button>
           </div>
+        </section>
+      </template>
+
+      <section class="panel">
+        <div class="filters">
+          <div class="tools">
+            <button v-for="(label, key) in scopes" :key="key" :aria-pressed="scope === key" @click="scope = key">{{ label }}</button>
+          </div>
+          <div class="tools">
+            <select v-if="!legacy" v-model="tag" aria-label="事件类型">
+              <option value="">全部事件</option>
+              <option v-for="t in tags" :key="t">{{ t }}</option>
+            </select>
+            <select v-model="sector" aria-label="行业">
+              <option value="">全部行业</option>
+              <option v-for="s in sectors" :key="s">{{ s }}</option>
+            </select>
+            <input v-model.trim="query" type="search" placeholder="名称 / 代码" aria-label="搜索股票" />
+          </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Empty State -->
-    <div v-if="!loading && !stocks.length && !sectors.length" class="empty-state card">
-      <div class="empty-icon">📡</div>
-      <div class="empty-title">暂无异动信号</div>
-      <div class="empty-desc">当前日期未发现满足条件的异动。这很正常——宁缺毋滥。</div>
-      <button v-if="canWrite" class="primary" @click="scanNow" :disabled="scanning">
-        {{ scanning ? '扫描中...' : '重新扫描' }}
-      </button>
-    </div>
-
-    <!-- Loading -->
-    <div v-if="loading" class="loading card">
-      <div class="spinner"></div>
-      <span>加载中...</span>
-    </div>
+        <div class="sort">
+          <span>个股记录 · {{ filtered.length }} 只</span>
+          <select v-model="sort" aria-label="排序">
+            <option value="mine">持仓和关注优先</option>
+            <option v-if="!legacy" value="excess">行业超额绝对值</option>
+            <option value="change_pct">涨跌幅绝对值</option>
+            <option v-if="!legacy" value="amount_ratio">成交额倍数</option>
+          </select>
+        </div>
+        <div v-if="filtered.length" class="line headings">
+          <span>股票 / 行业</span><span>{{ legacy ? '历史信号' : '事件' }}</span><span>涨跌幅</span>
+          <span>{{ legacy ? '振幅' : '行业超额' }}</span><span>{{ legacy ? '旧量比' : '成交额分位' }}</span>
+        </div>
+        <article v-for="stock in filtered.slice(0, limit)" :key="stock.code">
+          <button class="line stock" :aria-expanded="expanded === stock.code" @click="expanded = expanded === stock.code ? '' : stock.code">
+            <span class="identity"><strong>{{ stock.name }}</strong>
+              <em v-if="held.has(stock.code)">持仓</em><em v-else-if="watched.has(stock.code)">关注</em>
+              <small>{{ stock.code }} · {{ stock.sector || '行业未知' }}</small>
+            </span>
+            <span class="tags">
+              <span v-for="t in labels(stock)" :key="t" :class="['chip', tagTone(t)]">{{ t }}</span>
+            </span>
+            <span :class="tone(stock.change_pct)">{{ signed(stock.change_pct) }}</span>
+            <span :class="legacy ? '' : tone(stock.excess)"><small>{{ legacy ? '振幅' : '超额' }}</small>{{ legacy ? fmt(stock.amplitude, '%') : signed(stock.excess, ' pp') }}</span>
+            <span><small>{{ legacy ? '量比' : '额分位' }}</small>{{ legacy ? fmt(stock.vol_ratio, '×') : fmt(stock.metrics.amount.percentile, '%', 1) }}</span>
+          </button>
+          <div v-if="expanded === stock.code" class="detail">
+            <EventEvidence v-if="!legacy" :stock="stock" @jump="jump($event, stock.code)" />
+            <div class="tools">
+              <router-link v-if="tracked.has(stock.code)" :to="'/stock/' + stock.code">查看个股 →</router-link>
+              <button v-else-if="canWrite" :disabled="!!adding" @click="add(stock.code)">加入看板</button>
+              <span v-else>尚未加入看板</span>
+              <span v-if="!legacy">成交额为中位数的 {{ fmt(stock.amount_ratio, ' 倍') }}</span>
+            </div>
+          </div>
+        </article>
+        <div class="empty" v-if="!filtered.length">
+          {{ record.stocks.length ? '没有符合筛选的股票' : '本次扫描未发现个股事件' }}
+          <button v-if="record.stocks.length" @click="reset">清除筛选</button>
+        </div>
+        <button v-if="limit < filtered.length" class="more" @click="limit += 60">显示更多</button>
+      </section>
+      <details v-if="!legacy" class="panel study">
+        <summary>历史事件表现 · 前 120 个交易日内有 {{ record.study_days }} 日扫描记录</summary>
+        <p>按事件次日起的个股累计收益减去每日同行中位收益的累计值，单位为百分点。括号内为正超额占比和有效样本数。窗口不完整的样本跳过。同股重复事件可能重叠，结果仅供描述。</p>
+        <div v-if="record.study?.length" class="scroll">
+          <table>
+            <thead><tr><th>事件</th><th v-for="n in periods" :key="n">{{ n }} 日平均超额</th></tr></thead>
+            <tbody><tr v-for="row in record.study" :key="row.tag">
+              <td>{{ row.tag }}</td><td v-for="n in periods" :key="n">{{ outcome(row, n) }}</td>
+            </tr></tbody>
+          </table>
+        </div>
+        <p v-else>暂无已走完观察期的同版本样本。</p>
+      </details>
+    </template>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import api from '../../../api.js'
-import { usePersistentRef, useScrollRestore } from '../../../composables/useSession.js'
 import auth from '../../../composables/useAuth.js'
+import { usePersistentRef, useScrollRestore } from '../../../composables/useSession.js'
+import EventEvidence from '../EventEvidence.vue'
 
-const router = useRouter()
 const canWrite = auth.canWrite
-
-const dates = ref([])
-const selectedDate = usePersistentRef('anomaly:date', '')
-const stocks = ref([])
-const sectors = ref([])
-const weekly = ref(null)
-const loading = ref(false)
-const scanning = ref(false)
-const scanResult = ref(null)
-const levelFilter = usePersistentRef('anomaly:level', 'all')
-const sectorFilter = usePersistentRef('anomaly:sector', '')
-const adding = ref({})
-const { restore: restoreScroll } = useScrollRestore('anomaly:scroll')
-let restoredScroll = false
-
-const filteredStocks = computed(() => {
-  let result = stocks.value
-  if (levelFilter.value !== 'all') {
-    result = result.filter(s => s.level === levelFilter.value)
-  }
-  if (sectorFilter.value) {
-    result = result.filter(s => s.sector === sectorFilter.value)
-  }
-  return result
+const persist = (key, initial = '') => usePersistentRef('observation:' + key, initial)
+const chosen = persist('date')
+const scope = persist('scope', 'all')
+const sort = persist('sort', 'mine')
+const tag = persist('tag')
+const sector = persist('sector')
+const query = persist('query')
+const expanded = persist('expanded')
+const limit = persist('limit', 60)
+const { restore } = useScrollRestore('anomaly:scroll')
+const scopes = { all: '全市场', tracked: '看板', held: '持仓', watched: '关注' }
+const periods = [1, 5, 20]
+const archives = ref([])
+const record = ref(null)
+const target = ref('')
+const pending = persist('pending', false)
+const tracked = ref(new Set())
+const watched = ref(new Set())
+const held = ref(new Set())
+const adding = ref('')
+const initializing = ref(true)
+const loading = ref(true)
+const error = ref('')
+const progress = ref('')
+const busy = ref(false)
+const notice = ref('')
+const unavailable = ref([])
+const legacy = computed(() => record.value?.version === 1)
+const stocks = computed(() => record.value?.stocks || [])
+const tags = computed(() => [...new Set(stocks.value.flatMap(s => s.tags || []))])
+const sectors = computed(() => [...new Set([...stocks.value.map(s => s.sector),
+  ...(record.value?.sectors || []).map(s => s.sector)].filter(Boolean))].sort((a,b) => a.localeCompare(b, 'zh')))
+const counts = computed(() => [
+  ['行情覆盖', record.value.total], ['历史有效', record.value.valid], ['同行可比', record.value.comparable],
+  ['异动股票', stocks.value.length], ['持仓 / 关注', stocks.value.filter(s => held.value.has(s.code) || watched.value.has(s.code)).length],
+])
+const priority = s => held.value.has(s.code) ? 2 : watched.value.has(s.code) ? 1 : 0
+const filtered = computed(() => {
+  const group = { tracked, held, watched }[scope.value]?.value
+  const key = sort.value === 'mine' ? (legacy.value ? 'change_pct' : 'excess') : sort.value
+  return stocks.value.filter(s => (!group || group.has(s.code))
+    && (!tag.value || legacy.value || s.tags.includes(tag.value))
+    && (!sector.value || sector.value === s.sector)
+    && (s.name + s.code).toLowerCase().includes(query.value.toLowerCase()))
+    .sort((a, b) => (sort.value === 'mine' && priority(b) - priority(a)) ||
+      Math.abs(b[key] ?? 0) - Math.abs(a[key] ?? 0))
 })
-
-function levelText(level) {
-  const map = { weak: '微弱', notable: '显著', strong: '强烈' }
-  return map[level] || level
+watch([scope, tag, sector, query, sort], () => { limit.value = 60 })
+const labels = s => legacy.value ? (s.signals || []).map(sig => sig.desc) : s.tags
+const tone = n => n > 0 ? 'up' : n < 0 ? 'down' : ''
+const tagTone = t => /走强|上涨|突破/.test(t) ? 'up' : /走弱|下跌|跌破/.test(t) ? 'down' : ''
+const fmt = (n, unit, d = 2) => Number.isFinite(n) ? n.toFixed(d) + unit : '—'
+const signed = (n, unit = '%') => (n > 0 ? '+' : '') + fmt(n, unit)
+function outcome(row, n) {
+  const p = row.periods.find(item => item.days === n)
+  return p ? signed(p.mean, '') + ' (' + fmt(p.positive, '%', 0) + ' · ' + p.n + ')' : '—'
 }
-
-async function loadDates() {
-  try {
-    const res = await api.anomalies.listDates()
-    dates.value = res.dates || []
-    // 恢复的日期可能已不在列表中（如数据被清理），回退到最新日期
-    if (selectedDate.value && !dates.value.includes(selectedDate.value)) {
-      selectedDate.value = dates.value[0] || ''
-    }
-    if (dates.value.length && !selectedDate.value) {
-      selectedDate.value = dates.value[0]
-    }
-    await loadDate()
-  } catch (e) {
-    console.error('Failed to load dates:', e)
-  }
+function reset() {
+  scope.value = 'all'
+  tag.value = sector.value = query.value = ''
 }
-
-async function loadDate() {
-  if (!selectedDate.value) return
+let request = 0
+async function loadDay() {
+  const id = ++request
   loading.value = true
+  error.value = ''
   try {
-    const data = await api.anomalies.getByDate(selectedDate.value)
-    stocks.value = data.stocks || []
-    sectors.value = data.sectors || []
-    // 同时加载本周统计
-    const w = await api.anomalies.getWeekly(selectedDate.value)
-    weekly.value = w
+    const day = chosen.value.split(':')[1]
+    const data = day ? await api.anomalies.getByDate(day, chosen.value.startsWith('old:')) : null
+    if (id !== request) return
+    record.value = data
+    if (!tags.value.includes(tag.value)) tag.value = ''
+    if (!sectors.value.includes(sector.value)) sector.value = ''
+    if (legacy.value && !['mine', 'change_pct'].includes(sort.value)) sort.value = 'mine'
   } catch (e) {
-    console.error('Failed to load anomalies:', e)
-    stocks.value = []
-    sectors.value = []
+    if (id === request) { error.value = e.message; record.value = null }
   } finally {
-    loading.value = false
+    if (id === request) loading.value = false
   }
 }
-
-async function loadLatest() {
-  loading.value = true
+async function refresh(latest = false, day = '') {
   try {
-    const data = await api.anomalies.getLatest()
-    if (data.date) {
-      selectedDate.value = data.date
-      stocks.value = data.stocks || []
-      sectors.value = data.sectors || []
-      const w = await api.anomalies.getWeekly(data.date)
-      weekly.value = w
-    }
-  } catch (e) {
-    console.error('Failed to load latest:', e)
-  } finally {
-    loading.value = false
-  }
+    const data = await api.anomalies.listDates()
+    archives.value = [
+      { label: '日频观察', key: 'day:', days: data.current },
+      { label: '旧版档案', key: 'old:', days: data.legacy },
+    ].filter(g => g.days.length)
+    const options = archives.value.flatMap(g => g.days.map(d => g.key + d))
+    if (day) chosen.value = 'day:' + day
+    if (latest || !options.includes(chosen.value)) chosen.value = options[0] || ''
+    await loadDay()
+  } catch (e) { loading.value = false; error.value = e.message }
 }
-
-async function scanNow() {
-  scanning.value = true
-  scanResult.value = null
+async function jump(day, code) {
+  reset()
+  chosen.value = 'day:' + day
+  query.value = code
+  await loadDay()
+}
+async function add(code) {
+  adding.value = code
   try {
-    const res = await api.anomalies.scan(selectedDate.value)
-    scanResult.value = { ok: true, msg: `扫描完成：发现 ${res.stocks_found} 只个股异动，${res.sectors_found} 个板块异动` }
-    // 刷新当前日期数据
-    await loadDates()
-    await loadDate()
-  } catch (e) {
-    scanResult.value = { ok: false, msg: `扫描失败: ${e.message}` }
-  } finally {
-    scanning.value = false
+    await api.anomalies.addToDashboard(code, chosen.value.slice(4), legacy.value)
+    tracked.value.add(code)
+  } catch (e) { error.value = e.message }
+  finally { adding.value = '' }
+}
+let timer
+let disposed = false
+async function status(initial = false) {
+  if (disposed) return
+  const state = await api.anomalies.status()
+  if (disposed) return
+  progress.value = state.message
+  busy.value = state.running
+  if (state.running) {
+    timer = setTimeout(() => status().catch(fail), 2500)
+  } else if (state.error) {
+    pending.value = false
+    error.value = state.error
+  } else if (state.result && (!initial || pending.value)) {
+    pending.value = false
+    notice.value = state.result.date + ' · 扫描完成'
+    reset()
+    await refresh(false, state.result.date)
   }
 }
-
-function filterBySector(sector) {
-  sectorFilter.value = sector
-}
-
-function openStock(code) {
-  router.push(`/stock/${code}`)
-}
-
-async function addToDashboard(code) {
-  adding.value[code] = true
+function fail(e) { error.value = e.message; busy.value = false }
+async function scan(day) {
+  error.value = notice.value = progress.value = ''
+  busy.value = true
   try {
-    const res = await api.anomalies.addToDashboard(code)
-    if (res.status === 'ok' || res.status === 'exists') {
-      adding.value[code] = true
-      setTimeout(() => {
-        adding.value[code] = false
-      }, 2000)
-    }
-  } catch (e) {
-    console.error('Failed to add to dashboard:', e)
-    adding.value[code] = false
-  }
+    clearTimeout(timer)
+    pending.value = true
+    await api.anomalies.scan(day)
+    await status()
+  } catch (e) { fail(e) }
 }
-
 onMounted(async () => {
-  await loadDates()
-  if (!restoredScroll) {
-    restoredScroll = true
-    nextTick(() => restoreScroll())
-  }
+  await Promise.all([refresh(), api.dashboard.get().then(data => {
+    tracked.value = new Set(data.stocks.map(s => s.code))
+    watched.value = new Set(data.stocks.filter(s => s.watchlist).map(s => s.code))
+  }).catch(() => { unavailable.value.push('看板') }),
+  api.holdings.list().then(data => {
+    held.value = new Set(data.filter(h => h.quantity > 0).map(h => h.code))
+  }).catch(() => { unavailable.value.push('持仓') })])
+  initializing.value = false
+  if (!disposed && !busy.value && canWrite.value) await status(true).catch(fail)
+  await nextTick()
+  restore()
 })
+onUnmounted(() => { disposed = true; clearTimeout(timer) })
 </script>
-
 <style scoped>
-.page-title {
-  font-size: 22px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-.page-subtitle {
-  font-size: 13px;
-  color: #64748b;
-  margin-bottom: 16px;
-}
-
-.controls {
-  padding: 16px 20px;
-}
-.control-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.control-row label {
-  font-size: 13px;
-  color: #94a3b8;
-}
-.control-row select {
-  min-width: 120px;
-}
-.scan-result {
-  margin-top: 10px;
-  font-size: 13px;
-}
-.scan-result .ok { color: #34d399; }
-.scan-result .err { color: #f87171; }
-
-/* Weekly Summary */
-.week-range {
-  font-size: 12px;
-  color: #64748b;
-  font-weight: 400;
-  margin-left: 8px;
-}
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 12px 0;
-}
-.stat-item {
-  text-align: center;
-  padding: 12px;
-  background: #0f172a;
-  border-radius: 8px;
-}
-.stat-value {
-  font-size: 24px;
-  font-weight: 700;
-  color: #60a5fa;
-}
-.stat-label {
-  font-size: 12px;
-  color: #64748b;
-  margin-top: 4px;
-}
-.top-sectors {
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #334155;
-}
-.subsection-title {
-  font-size: 12px;
-  color: #94a3b8;
-  margin-bottom: 8px;
-}
-.sector-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.sector-tag {
-  padding: 4px 10px;
-  background: #1e293b;
-  border: 1px solid #475569;
-  border-radius: 4px;
-  font-size: 12px;
-  color: #e2e8f0;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.sector-tag:hover {
-  background: #334155;
-  border-color: #60a5fa;
-}
-
-/* Sector List */
-.sector-item {
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  background: #0f172a;
-  border-radius: 8px;
-  border-left: 3px solid #475569;
-}
-.sector-item.level-notable { border-left-color: #fbbf24; }
-.sector-item.level-strong { border-left-color: #f87171; }
-.sector-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-  flex-wrap: wrap;
-}
-.sector-name {
-  font-weight: 600;
-  font-size: 14px;
-}
-.sector-score {
-  font-size: 13px;
-  color: #94a3b8;
-}
-.sector-stats {
-  font-size: 12px;
-  color: #64748b;
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
-}
-
-/* Filters */
-.filters {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-.filter-btn {
-  padding: 4px 12px;
-  font-size: 12px;
-  background: #0f172a;
-  border: 1px solid #475569;
-  color: #94a3b8;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.filter-btn:hover, .filter-btn.active {
-  background: #1e293b;
-  border-color: #60a5fa;
-  color: #e2e8f0;
-}
-.filter-btn.sector-filter {
-  border-color: #34d399;
-  color: #34d399;
-}
-
-/* Stock Cards */
-.stock-card {
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  background: #0f172a;
-  border-radius: 8px;
-  border: 1px solid #1e293b;
-  transition: border-color 0.15s;
-}
-.stock-card:hover {
-  border-color: #334155;
-}
-.stock-card.sector-anomaly {
-  border-color: #334155;
-  background: linear-gradient(135deg, #0f172a 0%, #1a1f2e 100%);
-}
-.stock-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.stock-info {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.stock-name {
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  color: #60a5fa;
-}
-.stock-name:hover {
-  text-decoration: underline;
-}
-.stock-code {
-  font-size: 12px;
-  color: #64748b;
-  font-family: monospace;
-}
-.stock-sector {
-  font-size: 11px;
-  padding: 1px 6px;
-  background: #1e293b;
-  border-radius: 3px;
-  color: #94a3b8;
-}
-.sector-sync {
-  font-size: 11px;
-  padding: 1px 6px;
-  background: #064e3b;
-  color: #34d399;
-  border-radius: 3px;
-}
-.stock-score {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.score-num {
-  font-size: 18px;
-  font-weight: 700;
-  color: #fbbf24;
-}
-.stock-metrics {
-  display: flex;
-  gap: 16px;
-  font-size: 13px;
-  margin-bottom: 8px;
-  flex-wrap: wrap;
-}
-.stock-metrics .up { color: #f87171; }
-.stock-metrics .down { color: #34d399; }
-.stock-metrics .breakout {
-  color: #fbbf24;
-  font-weight: 500;
-}
-.stock-signals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-.signal-chip {
-  font-size: 11px;
-  padding: 2px 8px;
-  background: #1e293b;
-  border-radius: 3px;
-  color: #94a3b8;
-}
-.stock-actions {
-  display: flex;
-  gap: 8px;
-}
-button.small {
-  padding: 4px 10px;
-  font-size: 12px;
-}
-
-/* Tags */
-.tag-weak { background: #334155; color: #94a3b8; }
-.tag-notable { background: #713f12; color: #fbbf24; }
-.tag-strong { background: #7f1d1d; color: #f87171; }
-
-/* Empty State */
-.empty-state {
-  text-align: center;
-  padding: 40px 20px;
-}
-.empty-icon {
-  font-size: 48px;
-  margin-bottom: 12px;
-}
-.empty-title {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-.empty-desc {
-  font-size: 13px;
-  color: #64748b;
-  margin-bottom: 16px;
-}
-
-/* Loading */
-.loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 30px;
-}
-.spinner {
-  width: 20px;
-  height: 20px;
-  border: 2px solid #334155;
-  border-top-color: #60a5fa;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* Count badge */
-.count-badge {
-  font-size: 12px;
-  padding: 1px 8px;
-  background: #1e293b;
-  border-radius: 10px;
-  color: #94a3b8;
-  font-weight: 400;
-  margin-left: 6px;
-}
-.filter-hint {
-  font-size: 12px;
-  color: #64748b;
-  margin-left: 6px;
-}
-
-/* Mobile */
-@media (max-width: 640px) {
-  .stats-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .stat-item {
-    padding: 8px;
-  }
-  .stat-value {
-    font-size: 18px;
-  }
-  .stock-header {
-    flex-direction: column;
-  }
-  .stock-metrics {
-    gap: 10px;
-  }
+.board { --edge:#26364c; --muted:#99abc2; font-size:13px; font-variant-numeric:tabular-nums; padding:10px 0 36px; }
+header,.tools,.filters,.sort,.manual { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+header,.filters,.sort,.manual { justify-content:space-between; }
+h1 { font-size:23px; letter-spacing:.05em; }
+h2 { font-size:15px; margin-bottom:10px; }
+p,small,.manual,.method,.sort,.detail { color:var(--muted); }
+p { margin-top:6px; line-height:1.7; }
+small { font-size:12px; font-weight:400; }
+h2 small { margin-left:8px; }
+button:not(.primary),select,input { color:#c5d4e8; background:#101b2d; border:1px solid #33455d; padding:7px 11px; font-size:13px; }
+button:not(.primary):hover,button[aria-pressed=true] { border-color:#4074ad; color:#9dccff; background:#193452; }
+button.primary { background:#2868c4; }
+input[type=search] { width:142px; }
+.manual,.method { margin:10px 0; font-size:12px; }
+summary { color:#99bce3; cursor:pointer; padding:5px 0; }
+.manual small { margin-left:8px; }
+.alert { border:1px solid #634b2c; color:#f6c777; background:#292219; padding:10px 14px; border-radius:8px; line-height:1.6; margin-top:12px; }
+.panel { background:#111c2e; border:1px solid var(--edge); border-radius:12px; margin-top:14px; }
+.counts { display:grid; grid-template-columns:repeat(5,1fr); padding:16px 0; }
+.counts div { padding:0 18px; display:grid; gap:6px; color:var(--muted); }
+.counts div + div { border-left:1px solid var(--edge); }
+.counts b { font-size:23px; color:#e3ecfa; }
+.counts div:nth-last-child(-n+2) b { color:#86c3ff; }
+.sectors { margin:18px 0; }
+.filters { padding:14px 16px 8px; }
+.sort { padding:0 16px 8px; font-size:12px; }
+.sort select { color:#a3bad6; border:none; background:#111c2e; }
+.line { display:grid; grid-template-columns: minmax(148px,1.25fr) 2.5fr .85fr 1fr 1fr; gap:10px; align-items:center; text-align:right; }
+.line > :nth-child(-n+2) { text-align:left; }
+.headings { color:var(--muted); background:#0d1728; padding:9px 16px; font-size:12px; }
+article { border-top:1px solid var(--edge); }
+button.stock { width:100%; border:0; border-radius:0; padding:13px 16px; color:#dce8f8; background:transparent; }
+button.stock:hover,button.stock[aria-expanded=true] { background:#182b43; }
+.stock strong { font-size:14px; }
+.stock small { color:var(--muted); }
+.identity small { display:block; margin-top:5px; }
+.stock > span:not(.identity) small { display:none; }
+em { font-style:normal; font-size:11px; margin-left:6px; color:#f5cb7e; }
+.tags { display:flex; flex-wrap:wrap; gap:5px; }
+.chip { font-size:12px; color:#9cc9ff; background:#203554; padding:4px 7px; border-radius:5px; }
+.up { color:#ff9494; }
+.down { color:#55dbb0; }
+.chip.up { background:#402836; }
+.chip.down { background:#123835; }
+.detail { padding:16px; background:#0e192a; border-top:1px solid var(--edge); }
+.detail .tools { justify-content:space-between; margin-top:12px; }
+a { color:#92c3ff; text-decoration:none; }
+.empty { padding:35px 12px; text-align:center; color:var(--muted); }
+.more { display:block; margin:14px auto; }
+.study { padding:12px 16px; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; white-space:nowrap; }
+th,td { padding:10px 6px; text-align:right; border-bottom:1px solid var(--edge); }
+th:first-child,td:first-child { text-align:left; }
+@media(max-width:720px) {
+  header { gap:12px; }
+  h1 { font-size:20px; }
+  .board { padding-top:0; }
+  .tools { gap:5px; }
+  .tools button,.tools select,.tools input { padding:8px; font-size:12px; min-width:0; }
+  .counts { padding:12px 0; }
+  .counts div { padding:0 2px; text-align:center; font-size:11px; }
+  .counts b { font-size:17px; }
+  .filters,.sort,.detail { padding:10px; }
+  .filters .tools { width:100%; }
+  .filters .tools > * { flex:auto; }
+  .filters input[type=search] { width:94px; }
+  .sort { padding-top:0; }
+  .headings { display:none; }
+  button.stock { padding:12px 10px; grid-template-columns:1fr 1fr 1fr; gap:10px 4px; font-size:12px; }
+  .identity { grid-column:1 / 4; }
+  .identity small { float:right; margin:2px 0; font-size:11px; }
+  .tags { grid-column:1 / 4; }
+  .stock > span:not(.identity) small { display:inline; margin-right:3px; font-size:10px; }
+  .stock > :nth-child(3) { text-align:left; }
+  .stock > :nth-child(4) { text-align:center; }
+  .manual small { display:block; margin:6px 0; }
 }
 </style>

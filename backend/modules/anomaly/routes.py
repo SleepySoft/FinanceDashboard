@@ -3,142 +3,80 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 from dataclasses import asdict
-from datetime import datetime, timezone
+import re
 import os
-import json
 
 from .core import (
-    run_daily_scan, load_anomalies, save_anomalies,
-    get_all_dates, get_daily_anomalies, aggregate_weekly,
-    AnomalyDetector, TushareClient,
-    ANOMALY_FILE, REPORTS_DIR,
+    load_anomalies,
+    aggregate_weekly,
+    REPORTS_DIR,
 )
 
+from . import observation
+from .market import ScanError
+
 router = APIRouter(prefix="/api/anomalies", tags=["anomaly"])
+
+
+_init_stock = None
+
+
+def configure(*, init_stock):
+    global _init_stock
+    _init_stock = init_stock
 
 
 class AnomalyScanReq(BaseModel):
     date: Optional[str] = None
     sample_size: Optional[int] = None
-    min_score: Optional[int] = 60
+    background: bool = False
 
 
 @router.get("/dates")
-def list_anomaly_dates():
-    """获取所有有异动记录的日期"""
-    dates = get_all_dates()
-    return {"dates": dates, "count": len(dates)}
-
-
 @router.get("")
-def list_anomaly_dates_compat():
-    dates = get_all_dates()
-    return {"dates": dates, "count": len(dates)}
+def list_anomaly_dates():
+    current = observation.dates()
+    legacy = sorted(load_anomalies()["daily"], reverse=True)
+    dates = sorted(set(current + legacy), reverse=True)
+    return {"dates": dates, "count": len(dates), "current": current, "legacy": legacy}
 
 
-@router.get("/{date}")
-def get_anomalies_by_date(date: str):
-    """获取指定日期的异动详情。支持特殊值 'latest'"""
-    if date == "latest":
-        if not os.path.exists(ANOMALY_FILE):
-            return {"date": None, "stocks": [], "sectors": []}
-        data = load_anomalies()
-        daily = data.get("daily", {})
-        for d in sorted(daily.keys(), reverse=True):
-            record = daily[d]
-            stocks = record.get("stocks", [])
-            sectors = record.get("sectors", [])
-            if stocks or sectors:
-                return {"date": d, "stocks": stocks, "sectors": sectors}
-        return {"date": None, "stocks": [], "sectors": []}
-
-    data = get_daily_anomalies(date)
-    return data
+@router.get("/scan/status")
+def scan_status():
+    return dict(observation.STATUS)
 
 
 @router.get("/weekly/{date}")
 def get_weekly_anomalies(date: str):
-    """获取指定日期所在周的异动汇总"""
-    weekly = aggregate_weekly(date)
-    return weekly
+    """旧评分档案的周汇总。"""
+    return aggregate_weekly(date)
 
 
 @router.post("/scan")
 def trigger_anomaly_scan(req: AnomalyScanReq = AnomalyScanReq()):
-    """手动触发异动扫描"""
+    if req.sample_size is not None:
+        raise HTTPException(422, "行业比较需要全市场数据")
     try:
-        result = run_daily_scan(
-            trade_date=req.date,
-            sample_size=req.sample_size
-        )
-        return result
-    except Exception as e:
-        raise HTTPException(500, f"Scan failed: {str(e)}")
-
-
-@router.get("/latest")
-def get_latest_anomalies():
-    """获取最新有数据的异动"""
-    if not os.path.exists(ANOMALY_FILE):
-        return {"date": None, "stocks": [], "sectors": []}
-    data = load_anomalies()
-    daily = data.get("daily", {})
-    dates = sorted(daily.keys(), reverse=True)
-    for d in dates:
-        record = daily[d]
-        stocks = record.get("stocks", [])
-        sectors = record.get("sectors", [])
-        if stocks or sectors:
-            return {"date": d, "stocks": stocks, "sectors": sectors}
-    return {"date": None, "stocks": [], "sectors": []}
+        return observation.run(req.date, background=req.background)
+    except ScanError as exc:
+        raise HTTPException(409 if observation.STATUS["running"] else 503, str(exc)) from None
 
 
 @router.post("/{code}/add-to-dashboard")
-def add_anomaly_to_dashboard(code: str):
-    """将异动股票加入主看板（创建stock目录）"""
+def add_anomaly_to_dashboard(code: str, date: str = "latest", legacy: bool = False):
+    """从已核对的扫描快照加入看板，无需再次请求数据源。"""
     code = code.upper().strip()
-
-    # 项目数据目录
-    stock_dir = os.path.join(REPORTS_DIR, code)
-    meta_file = os.path.join(stock_dir, "meta.json")
-
-    # 检查是否已存在
-    if os.path.exists(meta_file):
-        return {"status": "exists", "message": f"{code} already in dashboard"}
-
-    # 获取股票信息
-    client = TushareClient()
-    df = client.get_stock_basic()
-    name = code
-    sector = ""
-    if df is not None:
-        row = df[df["ts_code"] == code]
-        if not row.empty:
-            name = row.iloc[0].get("name", code)
-            sector = row.iloc[0].get("industry", "")
-
-    # 创建目录和 meta.json
-    os.makedirs(stock_dir, exist_ok=True)
-    os.makedirs(os.path.join(stock_dir, "reports"), exist_ok=True)
-    meta = {
-        "code": code,
-        "name": name,
-        "sector": sector,
-        "added_at": datetime.now(timezone.utc).isoformat(),
-        "status": "tracking",
-    }
-    tmp = meta_file + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(meta, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, meta_file)
-
-    return {
-        "status": "ok",
-        "code": code,
-        "name": name,
-        "sector": sector,
-        "message": f"Added {name}({code}) to dashboard"
-    }
+    if not re.fullmatch(r"\d{6}\.(SH|SZ|BJ)", code):
+        raise HTTPException(422, "无效股票代码")
+    if os.path.exists(os.path.join(REPORTS_DIR, code, "meta.json")):
+        return {"status": "exists", "code": code}
+    snapshot = get_anomalies_by_date(date, legacy)
+    stock = next((s for s in snapshot["stocks"] if s.get("code") == code), None)
+    if not stock:
+        raise HTTPException(404, "扫描记录中没有该股票")
+    name, sector = stock.get("name") or code, stock.get("sector") or ""
+    _init_stock(code, name, sector)
+    return {"status": "ok", "code": code, "name": name, "sector": sector}
 
 
 # ═══════════════════════════════════════════════════════
@@ -225,3 +163,28 @@ def trigger_scan_with_plugins(req: dict):
         "stock_count": len(result.stock_anomalies),
         "sector_count": len(result.sector_anomalies),
     }
+
+@router.get("/{date}")
+def get_anomalies_by_date(date: str, legacy: bool = False):
+    """最新结果包含零事件日。同一天的旧评分可通过 legacy=true 读取。"""
+    if date == "latest":
+        available = list_anomaly_dates()
+        days = available["legacy"] if legacy else (available["current"] or available["legacy"])
+        if not days:
+            return {"date": None, "stocks": [], "sectors": []}
+        date = days[0]
+    if not legacy and date in observation.dates():
+        result = observation.read(date)
+        if result is None:
+            raise HTTPException(503, "当日异动文件损坏，请重新扫描")
+        return result
+    old = load_anomalies()["daily"].get(date)
+    if not isinstance(old, dict):
+        raise HTTPException(404, "该日没有扫描记录")
+    stocks = old.get("stocks")
+    if not isinstance(stocks, list) or not isinstance(old.get("sectors", []), list):
+        raise HTTPException(503, "旧版异动记录损坏")
+    return {"stocks": [s for s in stocks if isinstance(s, dict) and s.get("code")
+                       and isinstance(s.get("signals", []), list)],
+            "sectors": [s for s in old.get("sectors") or [] if isinstance(s, dict)],
+            "date": date, "version": 1}

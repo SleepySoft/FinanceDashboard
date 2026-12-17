@@ -24,6 +24,18 @@
 - 诊断入口：`scripts/diagnostics/`；不参与正常启动。
 - 研究入口：`research/`；不参与应用运行和数据校验。
 
+## 2026-12-17 异动观察
+
+- `backend/modules/anomaly/market.py` 调用 Tushare，按日缓存完整截面到 `data/_anomaly_cache/`（CSV，忽略提交）。
+- `events.py` 计算事件，`observation.py` 独占 `data/_anomaly_events/*.json` 的发布，`routes.py` 提供查询和后台扫描。
+- 旧 `_anomalies.json`、`core.py` 及插件接口为查询历史和显式调用保留。新版页面、手工扫描和自动扫描不依赖评分。
+- `frontend/src/features/anomaly/views/AnomalyBoard.vue` 展示记录，`EventEvidence.vue` 展示价格、成交额和统计证据。
+
+## 2026-12-17 分析入口
+
+- 移除前端 `features/analysis/views/AnalysisRequests.vue` 和个股手动触发分析的按钮。旧链接 `#/requests` 返回看板。
+- Agent 继续通过后端 `/api/requests` 和 `/api/agent/tasks` 管理任务。报告仍在个股时间线阅读。
+
 ## 2026-10-13 已处理
 
 ### 删除

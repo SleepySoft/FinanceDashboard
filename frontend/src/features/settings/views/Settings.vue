@@ -199,7 +199,7 @@
       <div class="card" v-if="isAdmin">
         <h3>Tushare 数据源配置</h3>
         <p class="settings-hint">
-          异动扫描与回测使用 Tushare Pro 数据。Token 仅保存在本机 <code>data/_config.json</code>，接口不会回显明文。
+          异动扫描与回测使用 Tushare Pro 数据。Token 仅保存在本机 <code>data/_secrets.json</code>，接口不会回显明文。
         </p>
         <div class="info-row">
           <span class="info-label">当前状态</span>
@@ -229,15 +229,15 @@
       <div class="card" v-if="isAdmin">
         <h3>自动更新（定时任务）</h3>
         <p class="settings-hint">
-          价格刷新默认每 5 分钟自动执行；异动扫描会调用 Tushare 全市场数据，需先配置 Token，默认关闭。
+          价格刷新默认每 5 分钟自动执行；异动观察在交易日北京时间 16:10 后扫描一次，失败后每 30 分钟重试。需配置 Tushare Token。
         </p>
         <div class="form-row">
           <label>价格刷新间隔（分钟，0=关闭）</label>
           <input v-model.number="priceInterval" type="number" min="0" max="1440" />
         </div>
         <div class="form-row">
-          <label>异动扫描间隔（分钟，0=关闭）</label>
-          <input v-model.number="anomalyInterval" type="number" min="0" max="1440" />
+          <label>异动观察 · 收盘后扫描</label>
+          <input v-model="anomalyEnabled" type="checkbox" aria-label="启用收盘后异动观察" />
         </div>
         <div class="form-row">
           <label>浏览提醒（天，0=关闭）</label>
@@ -246,10 +246,11 @@
         <p class="settings-hint">超过该天数没打开过的股票，看板卡片上的「👁 最后浏览」会闪烁提醒。</p>
         <p v-if="schedMsg" :class="['config-msg', schedError ? 'err' : 'ok']">{{ schedMsg }}</p>
         <div class="info-row" v-for="(task, name) in schedulerTasks" :key="name">
-          <span class="info-label">{{ name === 'price_refresh' ? '价格刷新' : '异动扫描' }}</span>
+          <span class="info-label">{{ taskLabels[name] || name }}</span>
           <span class="info-value">
             <template v-if="task.enabled">
               上次 {{ task.last_run || '—' }} · 下次 {{ task.next_run || '—' }}
+              <span v-if="name === 'anomaly_scan' && task.last_error">{{ task.last_error }}</span>
             </template>
             <template v-else>未启用</template>
           </span>
@@ -650,7 +651,8 @@ async function testTushare() {
 
 // 自动更新（定时任务）
 const priceInterval = ref(auth.config.value.price_refresh_interval_min ?? 5)
-const anomalyInterval = ref(auth.config.value.anomaly_scan_interval_min ?? 0)
+const taskLabels = { price_refresh: '价格刷新', anomaly_scan: '异动观察', index_signals_scan: '指数信号', sentiment_scan: '市场情绪', leverage_scan: '杠杆监测' }
+const anomalyEnabled = ref(auth.config.value.anomaly_scan_interval_min > 0)
 const staleViewDays = ref(auth.config.value.stale_view_days ?? 7)
 const schedulerTasks = ref({})
 const schedMsg = ref('')
@@ -677,11 +679,11 @@ async function saveScheduler() {
   try {
     const cfg = await auth.updateConfig({
       price_refresh_interval_min: Number(priceInterval.value) || 0,
-      anomaly_scan_interval_min: Number(anomalyInterval.value) || 0,
+      anomaly_scan_interval_min: anomalyEnabled.value ? 1440 : 0,
       stale_view_days: Number(staleViewDays.value) || 0,
     })
     priceInterval.value = cfg.price_refresh_interval_min
-    anomalyInterval.value = cfg.anomaly_scan_interval_min
+    anomalyEnabled.value = cfg.anomaly_scan_interval_min > 0
     staleViewDays.value = cfg.stale_view_days
     schedMsg.value = '定时设置已保存，将在下个周期生效'
     await loadSchedulerStatus()

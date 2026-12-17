@@ -112,7 +112,8 @@ class AnomalyOrchestrator:
             change_pct=today.get("pct_chg", 0),
             amplitude=(today.get("high", 0) - today.get("low", 0)) / today.get("pre_close", 1) * 100 if today.get("pre_close") else 0,
             volume=today.get("vol", 0),
-            vol_ratio=1.0,  # 会在后续从 daily_basic 补充
+            vol_ratio=float(today["vol"] / df.iloc[-6:-1]["vol"].mean())
+            if len(df) >= 6 and df.iloc[-6:-1]["vol"].mean() > 0 else None,
             signals=all_signals,
             breakout_type=breakout_type,
             breakout_level=round(breakout_level, 2) if breakout_level else 0,
@@ -253,7 +254,7 @@ class AnomalyOrchestrator:
                     "name": anomaly.name,
                     "change_pct": anomaly.change_pct,
                     "score": anomaly.score,
-                    "vol_ratio": anomaly.vol_ratio,
+                    "vol_ratio": anomaly.vol_ratio or 0,
                 })
 
         # 板块检测

@@ -21,7 +21,8 @@ import auth
 from providers import router as providers_router
 from modules.analysis import completion as analysis_completion, routes as analysis_routes
 from modules.backtest.routes import router as backtest_router
-from modules.anomaly.routes import router as anomaly_router
+from modules.anomaly import routes as anomaly_routes
+from modules.anomaly import observation
 from modules.index_signals.routes import router as index_signals_router
 from modules.leverage.routes import router as leverage_router
 from modules.sentiment.routes import router as sentiment_router
@@ -53,13 +54,17 @@ _scheduler_state = {
 async def lifespan(app: FastAPI):
     """应用启动时拉起后台定时任务,关闭时优雅取消。"""
     task = asyncio.create_task(_scheduler_loop())
+    anomaly_task = asyncio.create_task(_anomaly_loop())
     print("[scheduler] 后台定时任务已启动")
     try:
         yield
     finally:
         task.cancel()
+        anomaly_task.cancel()
         with suppress(asyncio.CancelledError):
             await task
+        with suppress(asyncio.CancelledError):
+            await anomaly_task
         print("[scheduler] 后台定时任务已停止")
 
 
@@ -75,7 +80,7 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(analysis_routes.router)
 app.include_router(backtest_router)
-app.include_router(anomaly_router)
+app.include_router(anomaly_routes.router)
 app.include_router(index_signals_router)
 app.include_router(leverage_router)
 app.include_router(sentiment_router)
@@ -422,9 +427,34 @@ def _run_price_refresh_job() -> dict:
     return {"updated": len(prices), "message": f"已更新 {len(prices)} 只股票价格"}
 
 
-def _run_anomaly_scan_job() -> dict:
-    from modules.anomaly.core import run_daily_scan
-    return run_daily_scan(trade_date=None)
+async def _anomaly_loop():
+    """独立调度，首次下载历史数据不阻塞行情刷新。正间隔兼容为启用。"""
+    state = _scheduler_state["anomaly_scan"]
+    next_check = None
+    while True:
+        try:
+            now = datetime.now(observation.SHANGHAI)
+            if not auth.load_config().get("anomaly_scan_interval_min"):
+                next_check = None
+            else:
+                cutoff = now.replace(hour=16, minute=10, second=0, microsecond=0)
+                if now < cutoff:
+                    next_check = cutoff
+                elif not next_check or next_check <= now:
+                    state["running"] = True
+                    try:
+                        result = await asyncio.to_thread(observation.run, scheduled=True)
+                        state.update(last_result=_summarize_result(result), last_error="")
+                        next_check = cutoff + timedelta(days=1)
+                    except Exception as exc:
+                        state.update(last_error=str(exc), last_result="")
+                        next_check = now + timedelta(minutes=30)
+                    finally:
+                        state.update(running=False, last_run=now.isoformat(timespec="seconds"))
+            state["next_run_at"] = next_check.isoformat(timespec="seconds") if next_check else None
+        except Exception as exc:
+            state["last_error"] = type(exc).__name__
+        await asyncio.sleep(30)
 
 
 def _run_index_signals_scan_job() -> dict:
@@ -444,7 +474,6 @@ def _run_leverage_scan_job() -> dict:
 
 _JOBS = {
     "price_refresh": _run_price_refresh_job,
-    "anomaly_scan": _run_anomaly_scan_job,
     "index_signals_scan": _run_index_signals_scan_job,
     "sentiment_scan": _run_sentiment_scan_job,
     "leverage_scan": _run_leverage_scan_job,
@@ -457,7 +486,7 @@ async def _scheduler_loop():
         try:
             cfg = auth.load_config()
             now = time.monotonic()
-            for name in SCHEDULER_TASKS:
+            for name in _JOBS:
                 interval = int(cfg.get(_INTERVAL_KEYS[name]) or 0)
                 state = _scheduler_state[name]
                 if interval <= 0:
@@ -867,6 +896,7 @@ def _init_stock(code: str, name: str = "", sector: str = "") -> dict:
 
 
 holdings_module.configure(init_stock=_init_stock)
+anomaly_routes.configure(init_stock=_init_stock)
 
 # ─── Models ───────────────────────────────────────────
 

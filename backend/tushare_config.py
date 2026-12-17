@@ -37,6 +37,14 @@ def _token_from_dotenv() -> str:
     return ""
 
 
+def rotated_local_token(rejected: str) -> str:
+    """仅当环境凭据已被服务端判定无效时，允许重试本项目的新密钥。"""
+    if not rejected or rejected != os.environ.get("TUSHARE_TOKEN", "").strip():
+        return ""
+    local = _token_from_file(SECRETS_FILE)
+    return local if local != rejected else ""
+
+
 def get_tushare_token() -> str:
     token = os.environ.get("TUSHARE_TOKEN", "").strip()
     if token:

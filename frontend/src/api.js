@@ -112,11 +112,12 @@ export default {
   },
   anomalies: {
     listDates: () => api('/anomalies/dates'),
-    getByDate: (date) => api(`/anomalies/${date}`),
+    getByDate: (date, legacy = false) => api(`/anomalies/${date}?legacy=${legacy}`),
     getWeekly: (date) => api(`/anomalies/weekly/${date}`),
     getLatest: () => api('/anomalies/latest'),
-    scan: (date, sampleSize, minScore) => api('/anomalies/scan', { method: 'POST', body: { date, sample_size: sampleSize, min_score: minScore } }),
-    addToDashboard: (code) => api(`/anomalies/${code}/add-to-dashboard`, { method: 'POST' }),
+    scan: (date) => api('/anomalies/scan', { method: 'POST', body: { date, background: true } }),
+    status: () => api('/anomalies/scan/status'),
+    addToDashboard: (code, date, legacy) => api(`/anomalies/${code}/add-to-dashboard?date=${date}&legacy=${legacy}`, { method: 'POST' }),
   },
   providers: {
     list: () => api('/providers'),

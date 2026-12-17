@@ -48,8 +48,8 @@ import api from './api.js'
 import { ref, watch, onMounted, onUnmounted } from 'vue'
 
 const navigation = [
-  { label: '日常', links: [['/', '看板'], ['/holdings', '持仓'], ['/requests', '待分析'], ['/reminders', '提醒']] },
-  { label: '市场', links: [['/anomalies', '异动雷达'], ['/signals', '指数信号'], ['/leverage', '杠杆监测']] },
+  { label: '日常', links: [['/', '看板'], ['/holdings', '持仓'], ['/reminders', '提醒']] },
+  { label: '市场', links: [['/anomalies', '异动观察'], ['/signals', '指数信号'], ['/leverage', '杠杆监测']] },
   { label: '研究', links: [['/articles', '文章'], ['/strategies', '策略库'], ['/backtest', '回测']] },
 ]
 

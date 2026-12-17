@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "data/_anomaly_events/YYYY-MM-DD.json 日频事件快照",
+  "type": "object",
+  "required": ["version","date","start","scanned_at","total","valid","comparable","stocks","sectors","study","study_days"],
+  "properties": {
+    "version": {"enum":[2]},
+    "date":{"type":"string","pattern":"^\\d{4}-\\d{2}-\\d{2}$"},
+    "start":{"type":"string"}, "scanned_at":{"type":"string"},
+    "total":{"type":"integer"}, "valid":{"type":"integer"}, "comparable":{"type":"integer"},
+    "stocks":{"type":"array","items":{
+      "type":"object","required":["code","name","sector","change_pct","tags","metrics","bars","amount_ratio","excess","peer","high20","low20"],
+      "properties":{
+        "code":{"type":"string"}, "name":{"type":"string"}, "sector":{"type":"string"},
+        "change_pct":{"type":"number"}, "amount_ratio":{"type":"number"},
+        "excess":{"type":["number","null"]}, "peer":{"type":["number","null"]},
+        "tags":{"type":"array","items":{"enum":["独立走强","独立走弱","异常上涨","异常下跌","异常放量","放量突破","放量跌破","放量滞涨","波动扩张"]}},
+        "metrics":{"type":"object","required":["price","excess","amount","range"],"additionalProperties":{
+          "type":"object","required":["value","median","scale","z","percentile","n"]
+        }},
+        "bars":{"type":"array","items":{"type":"array"}},
+        "recent":{"type":"array","items":{"type":"object","required":["date","tags"]}}
+      }
+    }},
+    "sectors":{"type":"array","items":{"type":"object","required":["sector","count","aligned","median","percentile"]}},
+    "study_days":{"type":"integer"},
+    "study":{"type":"array","items":{"type":"object","required":["tag","periods"]}}
+  }
+}

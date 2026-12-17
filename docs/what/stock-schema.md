@@ -269,3 +269,21 @@ def _normalize_dimensions(meta: dict) -> dict:
 ```
 
 **Never** modify this function to read from top-level `dimensions`. Instead, migrate data to `tags`.
+
+## 异动观察日文件（version 2）
+
+`data/_anomaly_events/YYYY-MM-DD.json` 由 `backend/modules/anomaly/observation.py` 按交易日原子替换，使用 `schemas/_anomaly_events.schema.json` 校验。旧版 `_anomalies.json` 保留独立日期列表，旧分数与新版统计不可混合。失败不覆盖上一次成功结果，成功且零事件的交易日照常保存。
+
+| 字段 | 口径 |
+|---|---|
+| date / start / scanned_at | 观察日、基准窗口首日、生成时间（北京时间） |
+| total / valid / comparable | 当日有效日线数、至少有 100 个有效历史样本的股票数、能计算同行超额稳健 Z 的股票数 |
+| stocks | 每股一行。tags 为命中事件，change_pct 为涨跌幅（%），peer 为不含自身的行业中位涨跌，excess 为两者之差（百分点），amount_ratio 为成交额相对历史中位数的倍数 |
+| metrics | price、excess、amount、range 分别记录涨跌、超额、成交额（亿元）、振幅。value、median、scale、z、percentile、n 分别为当日值、中位数、1.4826 × MAD、稳健 Z、严格小于当日值的历史比例（%）及历史样本量。涨跌和超额取绝对值排分位，Z 保留方向。无效值为 null |
+| high20 / low20 / bars | 前 20 根有效日线高低点，最近 60 个交易日内的有效日线数组，每项为日期、开、高、低、收、成交额（亿元）。采用每日除权昨收与收盘价串联回推至观察日的价格口径 |
+| sectors | 行业有效家数 count、同向家数 aligned、中位涨跌 median 与历史绝对分位 percentile，使用所有有效同行 |
+| recent / study / study_days | 个股近三次同类事件、按标签和 1/5/20 日聚合的表现、此前 120 个交易日内有新版快照的天数。次日起累计收益减去同期每日同行中位涨跌的复合收益，缺少任何一天则跳过该期限。重复样本可能重叠，不含交易成本。补扫旧日后，重扫较新日期才会刷新其统计 |
+
+首次扫描向 Tushare 按交易日分页取 121 日行情，缓存到 `data/_anomaly_cache/YYYYMMDD.csv`，观察日强制刷新。单日行情须覆盖扫描时在市名录中已上市股票数量的至少 95%，当日代码与名录匹配率至少 95%。停牌缺失不补零。行业以查询时的在市股票名录为准，历史回看存在成分变化和幸存者偏差。
+
+阈值是便于验证的初始设定。价格和同行超额需绝对分位 ≥ 99%、|Z| ≥ 3.5、绝对幅度 ≥ 2 个百分点；超额比较至少有 5 家其他同行。振幅需分位 ≥ 99% 且 Z ≥ 3.5。成交额达到历史中位数 2 倍且分位 ≥ 99% 时触发放量，可叠加突破、跌破或区间内涨跌不超过 1% 的滞涨。行业至少 10 家参与、同向比例 ≥ 75%、中位涨跌绝对值 ≥ 1% 且其历史分位 ≥ 97.5% 时显示共振。

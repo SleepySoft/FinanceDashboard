@@ -8,7 +8,7 @@ import auth from './composables/useAuth.js'
 const routes = [
   { path: '/', component: Dashboard },
   { path: '/stock/:code', component: () => import('./features/stock-detail/views/StockDetail.vue'), meta: { section: '/' } },
-  { path: '/requests', component: () => import('./features/analysis/views/AnalysisRequests.vue') },
+  { path: '/requests', redirect: '/' }, // 兼容旧书签
   { path: '/holdings', component: () => import('./features/holdings/views/Holdings.vue') },
   { path: '/anomalies', component: () => import('./features/anomaly/views/AnomalyBoard.vue') },
   { path: '/signals', component: () => import('./features/index-signals/views/IndexSignals.vue') },

@@ -6,8 +6,8 @@
 
 | 分组 | 入口 | 使用场景 |
 |------|------|----------|
-| 日常 | 看板、持仓、待分析、提醒 | 找股票、核对持仓、提交分析和跟踪事项 |
-| 市场 | 异动雷达、指数信号、杠杆监测 | 查看市场异动、指数征兆、两融和质押 |
+| 日常 | 看板、持仓、提醒 | 找股票、核对持仓和跟踪事项 |
+| 市场 | 异动观察、指数信号、杠杆监测 | 查看市场异动、指数征兆、两融和质押 |
 | 研究 | 文章、策略库、回测 | 阅读研究、挑选策略和验证假设 |
 | 账户 | 消息、设置、登录或退出 | 按登录状态展示 |
 
@@ -27,9 +27,9 @@
 |------|----------|----------|----------|
 | 看板 | `features/dashboard/views/Dashboard.vue` | `main.py` 的 dashboard/price/cache 能力及股票共享服务 | 成熟核心页，整页保留，最后做内部整理 |
 | 股票详情 | `features/stock-detail/views/StockDetail.vue` | `main.py` 股票/报告/笔记接口及 `ladder.py`、`price_levels.py`、`views.py` | 成熟核心页，共享 `StockPanel`，不提前拆散 |
-| 分析请求 | `features/analysis/views/AnalysisRequests.vue` | `modules/analysis/` | 请求队列、领取、完成、失败及股票侧完成编排形成独立工作流 |
+| 分析任务 | 由 Agent 提交，个股时间线展示报告 | `modules/analysis/` | 请求队列、领取、完成、失败及股票侧完成编排形成独立工作流 |
 | 回测 | `features/backtest/views/` | `modules/backtest/` | 页面、执行服务、记录仓库、策略注册、数据源和引擎集中在同一模块 |
-| 异动 | `features/anomaly/views/AnomalyBoard.vue` | `modules/anomaly/` | 扫描与页面接口集中管理 |
+| 异动 | `features/anomaly/views/AnomalyBoard.vue` | `modules/anomaly/` | 日线缓存、检测、事件研究与接口按模块管理，旧评分仅供查阅 |
 | 市场情绪 | `components/SentimentPanel.vue` | `modules/sentiment/` | 首页摘要和可展开图表 |
 | 杠杆监测 | `features/leverage/views/Leverage.vue` | `modules/leverage/` | 两融、质押和计算器 |
 | 文章 | `features/articles/views/` | `modules/articles/` | 目录与文章阅读共用导航入口 |

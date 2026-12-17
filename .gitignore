@@ -36,6 +36,8 @@ data/_users.json
 data/_sessions.json
 data/_secrets.json
 data/_backtest_cache/
+data/_anomaly_cache/
+data/_anomaly_events/*.tmp
 
 # Agent 访问密钥（本机文件，勿提交）
 agent_token.txt

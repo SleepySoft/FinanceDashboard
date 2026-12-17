@@ -138,6 +138,9 @@ async function assertStockModal(page, canWrite) {
   await page.locator('.modal-content .pl-card h3', { hasText: '价格水位' }).waitFor()
   await page.locator('.modal-content .reminder-card h3', { hasText: '提醒' }).waitFor()
 
+  if (await page.locator('.modal-content .analysis-header button').count()) {
+    throw new Error('个股时间线仍有分析提交入口')
+  }
   const editAreaCount = await page.locator('.modal-content .timeline-note-input').count()
   if ((editAreaCount > 0) !== canWrite) {
     throw new Error(canWrite ? '登录后股票弹窗仍为只读' : '匿名只读模式暴露了编辑控件')
@@ -186,6 +189,49 @@ async function assertRemindersPage(page) {
   if (summaryCount !== 5) throw new Error(`全局提醒汇总卡数量异常: ${summaryCount}`)
   await page.getByRole('button', { name: '列表', exact: true }).click()
   log('全局提醒时间轴与列表入口通过')
+}
+
+async function assertAnomalies(page, canWrite) {
+  // 无需 Tushare 或改写本地扫描档案，覆盖空结果、日线证据、筛选与旧版切换。
+  const latest = '2026-01-06'
+  const day = '2026-01-05'
+  const metric = { value: 1, median: 0.5, percentile: 100, z: 4, n: 120 }
+  const stock = {
+    name: '测试股票', code: '000001.SZ', sector: '银行', tags: ['异常放量', '放量滞涨'],
+    change_pct: 0.4, peer: 0.2, excess: 0.2, amount_ratio: 2,
+    metrics: { price: metric, excess: metric, amount: metric, range: metric },
+    bars: [['20260105', 10, 11, 9, 10, 1]],
+  }
+  await page.route('**/api/anomalies/**', route => {
+    const url = new URL(route.request().url())
+    const date = url.pathname.split('/').at(-1)
+    if (date === 'dates') return route.fulfill({ json: { current: [latest, day], legacy: [day] } })
+    if (date === 'status') return route.fulfill({ json: { running: false } })
+    const legacy = url.searchParams.get('legacy') === 'true'
+    return route.fulfill({ json: {
+      version: legacy ? 1 : 2, date, start: '2025-07-01', total: 10, valid: 10, comparable: 10,
+      stocks: date === latest ? [] : [stock], sectors: [], study_days: 0, study: [],
+    } })
+  })
+  await page.locator('.topbar-nav a[href="#/anomalies"]').click()
+  await page.getByText('本次扫描未发现个股事件').waitFor({ timeout: 10000 })
+  if (await page.getByRole('button', { name: '扫描最新' }).isVisible() !== canWrite) {
+    throw new Error('异动扫描权限错误')
+  }
+  const archive = page.getByLabel('扫描记录', { exact: true })
+  await archive.selectOption('day:' + day)
+  await page.getByLabel('事件类型').selectOption('放量滞涨')
+  await page.locator('.board button.stock').click()
+  await page.locator('.evidence svg').waitFor()
+  await page.setViewportSize({ width: 320, height: 760 })
+  if (await page.locator('.board').evaluate(el => el.scrollWidth > el.clientWidth + 1)) {
+    throw new Error('异动事件超出手机屏幕')
+  }
+  await archive.selectOption('old:' + day)
+  await page.locator('.board .alert', { hasText: '旧版档案' }).waitFor()
+  await page.getByRole('button', { name: '最新记录' }).click()
+  await page.getByText('本次扫描未发现个股事件').waitFor()
+  log('异动观察权限、空结果、事件证据、移动端和历史切换通过')
 }
 
 async function main() {
@@ -255,7 +301,7 @@ async function main() {
         }
         return node.hash
       }))
-      const paths = ['/', '/holdings', '/requests', '/reminders', '/signals', '/anomalies', '/leverage', '/articles', '/strategies', '/backtest']
+      const paths = ['/', '/holdings', '/reminders', '/signals', '/anomalies', '/leverage', '/articles', '/strategies', '/backtest']
       if (links.length !== paths.length || paths.some(path => !links.includes('#' + path))) {
         throw new Error('导航入口重复或缺失')
       }
@@ -266,6 +312,11 @@ async function main() {
     await page.setViewportSize({ width: 1280, height: 844 })
     await assertStockModal(page, canWrite)
     await assertRemindersPage(page)
+    await page.goto(`${FRONTEND_URL}/#/requests`)
+    await page.locator('.dashboard').waitFor({ timeout: 10000 })
+    if (page.url().includes('#/requests')) throw new Error('旧分析链接未跳回看板')
+
+    await assertAnomalies(page, canWrite)
 
     if (pageErrors.length > 0) {
       throw new Error(`页面存在 JS 错误:\n${pageErrors.join('\n')}`)
