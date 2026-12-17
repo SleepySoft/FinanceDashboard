@@ -74,7 +74,7 @@ FinanceDashboard/
 首次访问时后端会自动创建管理员账号：
 
 ```bash
-# 可选：指定初始账号/密码（不设置则默认 admin / SleepySoft@299792458）
+# 可选：指定初始账号/密码（不设置则首次启动随机生成并打印到日志）
 export FD_ADMIN_USERNAME=admin
 export FD_ADMIN_PASSWORD='你的密码'
 ```

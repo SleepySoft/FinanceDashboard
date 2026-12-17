@@ -11,8 +11,8 @@ FinanceDashboard 认证模块
 
 首次运行：自动创建管理员账号。
   - 用户名取环境变量 FD_ADMIN_USERNAME（默认 admin）
-  - 密码取环境变量 FD_ADMIN_PASSWORD；未设置则使用默认密码
-    SleepySoft@299792458（登录后建议在「设置」中尽快修改）
+  - 密码取环境变量 FD_ADMIN_PASSWORD；未设置则首次启动随机生成
+    并打印到启动日志（登录后建议在「设置」中尽快修改）
   - Agent 访问密钥：未设置 FD_API_KEY 且 _config.json 无 api_key 时，
     首次访问自动生成并保存到 data/_config.json（打印到启动日志）。
 """
@@ -44,7 +44,9 @@ GUEST_COOKIE = "fd_guest"
 API_KEY_HEADER = "x-api-key"
 PBKDF2_ITERATIONS = 200_000
 MIN_PASSWORD_LEN = 6
-DEFAULT_ADMIN_PASSWORD = "SleepySoft@299792458"
+def _initial_admin_password() -> str:
+    """未配置 FD_ADMIN_PASSWORD 时生成随机初始密码（打印到启动日志，只出现一次）。"""
+    return secrets.token_urlsafe(12)
 
 DEFAULT_CONFIG = {
     "allow_anonymous_read": False,
@@ -182,7 +184,7 @@ def _ensure_admin_user() -> dict:
         return users
 
     username = os.environ.get("FD_ADMIN_USERNAME", "admin").strip() or "admin"
-    password = os.environ.get("FD_ADMIN_PASSWORD", "") or DEFAULT_ADMIN_PASSWORD
+    password = os.environ.get("FD_ADMIN_PASSWORD", "") or _initial_admin_password()
 
     salt = _new_salt()
     user = {

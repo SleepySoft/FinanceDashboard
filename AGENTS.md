@@ -140,7 +140,7 @@ data/
 - 首次运行：访问 `/api/auth/config` 时自动创建管理员账号。
   - 用户名：环境变量 `FD_ADMIN_USERNAME`（默认 `admin`）
   - 密码：环境变量 `FD_ADMIN_PASSWORD`；未设置则使用默认密码
-    `SleepySoft@299792458`（与 SSH 密码一致，登录后建议尽快在「设置」中修改）
+    取自环境变量 `FD_ADMIN_PASSWORD`；未设置则首次启动随机生成并打印到日志
 - 未登录权限配置（`data/_config.json`，可在前端「设置」页修改）：
   - `allow_anonymous_read: false`（默认）= 完全锁定，未登录看不到任何数据
   - `allow_anonymous_read: true` = 未登录只读，可浏览但所有写操作返回 401
@@ -240,7 +240,7 @@ data/
 ## External Credentials
 
 - **登录账号**：首次启动自动创建，见上文「登录与权限」。可用 `FD_ADMIN_USERNAME` / `FD_ADMIN_PASSWORD` / `FD_API_KEY` 环境变量初始化。
-- **Tushare Token:** `e637c3252c1aadecdc8a215a59abd44959e70efa5bfe1b36d83447fa`
+- **Tushare Token:** 存于 `data/_secrets.json`（git 忽略）；备份见本机 `/root/.secrets/tushare_token.txt`
   - 配置位置：`data/_secrets.json` 的 `tushare_token`（优先级：环境变量 `TUSHARE_TOKEN` → `_secrets.json` → 项目 `.env`）
   - 使用点：异动扫描（`backend/subsystems/anomaly/core.py` TushareClient）、回测数据源（`backend/subsystems/backtest/backtest/data_provider.py`）
   - Legacy: `/root/.openclaw/workspace/stock-analyst/.env`
@@ -355,7 +355,7 @@ validate.bat    # 等价于 backend\venv\Scripts\python.exe scripts\validate_dat
 
 - Root login: **enabled** (user explicitly requested)
 - Key auth: available at `~/.ssh/id_rsa.pub`
-- Password: `SleepySoft@299792458` (same as Ubuntu)
+- Password: 见本机 `/root/.secrets/`（不进版本库）
 
 ## Known Issues
 

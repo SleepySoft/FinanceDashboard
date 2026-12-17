@@ -18,7 +18,11 @@ const BACKEND_DIR = path.resolve(FRONTEND_DIR, '..', 'backend')
 const FRONTEND_URL = process.env.SMOKE_FRONTEND_URL || 'http://localhost:5173'
 const BACKEND_URL = process.env.SMOKE_BACKEND_URL || 'http://localhost:8010'
 const SMOKE_USERNAME = process.env.SMOKE_USERNAME || 'admin'
-const SMOKE_PASSWORD = process.env.SMOKE_PASSWORD || 'SleepySoft@299792458'
+const SMOKE_PASSWORD = process.env.SMOKE_PASSWORD || ''
+if (!SMOKE_PASSWORD) {
+  console.error('请设置环境变量 SMOKE_PASSWORD（测试账号密码，不入库）')
+  process.exit(1)
+}
 
 const children = []
 

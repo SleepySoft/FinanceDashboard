@@ -22,8 +22,24 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # FinanceDas
 OUT_DIR = os.path.join(BASE, "screens")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-TOKEN = os.environ.get("TUSHARE_TOKEN", "").strip() \
-        or "e637c3252c1aadecdc8a215a59abd44959e70efa5bfe1b36d83447fa"
+def _load_token():
+    token = os.environ.get("TUSHARE_TOKEN", "").strip()
+    if token:
+        return token
+    import json
+    secrets_file = os.path.join(BASE, "data", "_secrets.json")
+    if os.path.exists(secrets_file):
+        try:
+            with open(secrets_file, encoding="utf-8") as f:
+                return (json.load(f).get("tushare_token") or "").strip()
+        except Exception:
+            return ""
+    return ""
+
+
+TOKEN = _load_token()
+if not TOKEN:
+    sys.exit("缺少 Tushare token：请设置环境变量 TUSHARE_TOKEN 或写入 data/_secrets.json")
 
 FINANCE_INDUSTRY_KEYWORDS = ["银行", "保险", "证券", "多元金融"]
 FIELDS = "ts_code,end_date,f_ann_date,roe,roe_dt,grossprofit_margin,debt_to_assets,ocfps,eps"
