@@ -4274,17 +4274,29 @@
     },
     {
       "date": "2026-12-16",
-      "zt": 28,
-      "zb": 17,
-      "dt": 13,
+      "zt": 32,
+      "zb": 21,
+      "dt": 25,
       "max_streak": 3,
-      "prev_zt_perf": 1.35,
+      "prev_zt_perf": 0.44,
       "prev_zt_n": 40,
-      "zt_fund": 68.69,
+      "zt_fund": 24.47,
+      "lhb_net": 3.98,
+      "lhb_count": 60
+    },
+    {
+      "date": "2026-12-17",
+      "zt": 37,
+      "zb": 23,
+      "dt": 6,
+      "max_streak": 4,
+      "prev_zt_perf": 3.29,
+      "prev_zt_n": 32,
+      "zt_fund": 59.41,
       "lhb_net": null,
       "lhb_count": null
     }
   ],
-  "last_scan": "2026-12-16T04:45:58.782230+00:00",
+  "last_scan": "2026-12-17T04:45:53.679333+00:00",
   "version": 1
 }
