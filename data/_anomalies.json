@@ -2241,7 +2241,7 @@
           ],
           "breakout_type": "none",
           "breakout_level": 0,
-          "sector": NaN,
+          "sector": null,
           "sector_anomaly": false,
           "created_at": "2026-07-23T07:35:17.063819+00:00"
         },
@@ -138888,6 +138888,13 @@
       "stock_count": 355,
       "sector_count": 39,
       "scanned_at": "2026-08-11T07:35:17.900826+00:00"
+    },
+    "2026-12-16": {
+      "stocks": [],
+      "sectors": [],
+      "stock_count": 0,
+      "sector_count": 0,
+      "scanned_at": "2026-12-17T07:34:22.847310+00:00"
     }
   },
   "weekly": {
@@ -139292,6 +139299,20 @@
         "2026-08-10": {
           "stock_count": 355,
           "sector_count": 39
+        }
+      }
+    },
+    "2026-12-14": {
+      "week_start": "2026-12-14",
+      "week_end": "2026-12-20",
+      "total_stock_anomalies": 0,
+      "total_sector_anomalies": 0,
+      "top_sectors": [],
+      "top_stocks": [],
+      "daily_breakdown": {
+        "2026-12-16": {
+          "stock_count": 0,
+          "sector_count": 0
         }
       }
     }
