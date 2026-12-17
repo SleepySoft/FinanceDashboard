@@ -2,38 +2,25 @@ import { createApp } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import Dashboard from './features/dashboard/views/Dashboard.vue'
-import StockDetail from './features/stock-detail/views/StockDetail.vue'
-import AnalysisRequests from './features/analysis/views/AnalysisRequests.vue'
-import Holdings from './features/holdings/views/Holdings.vue'
-import AnomalyBoard from './features/anomaly/views/AnomalyBoard.vue'
 import Login from './features/auth/views/Login.vue'
-import Settings from './features/settings/views/Settings.vue'
-import Messages from './features/messages/views/Messages.vue'
-import Reminders from './features/reminders/views/Reminders.vue'
-import StrategyLibrary from './features/backtest/views/StrategyLibrary.vue'
-import Backtest from './features/backtest/views/Backtest.vue'
-import IndexSignals from './features/index-signals/views/IndexSignals.vue'
-import Leverage from './features/leverage/views/Leverage.vue'
-import ArticleList from './features/articles/views/ArticleList.vue'
-import ArticleView from './features/articles/views/ArticleView.vue'
 import auth from './composables/useAuth.js'
 
 const routes = [
   { path: '/', component: Dashboard },
-  { path: '/stock/:code', component: StockDetail },
-  { path: '/requests', component: AnalysisRequests },
-  { path: '/holdings', component: Holdings },
-  { path: '/anomalies', component: AnomalyBoard },
-  { path: '/signals', component: IndexSignals },
-  { path: '/leverage', component: Leverage },
-  { path: '/articles', component: ArticleList },
-  { path: '/article', component: ArticleView },
-  { path: '/strategies', component: StrategyLibrary },
-  { path: '/backtest', component: Backtest },
+  { path: '/stock/:code', component: () => import('./features/stock-detail/views/StockDetail.vue'), meta: { section: '/' } },
+  { path: '/requests', component: () => import('./features/analysis/views/AnalysisRequests.vue') },
+  { path: '/holdings', component: () => import('./features/holdings/views/Holdings.vue') },
+  { path: '/anomalies', component: () => import('./features/anomaly/views/AnomalyBoard.vue') },
+  { path: '/signals', component: () => import('./features/index-signals/views/IndexSignals.vue') },
+  { path: '/leverage', component: () => import('./features/leverage/views/Leverage.vue') },
+  { path: '/articles', component: () => import('./features/articles/views/ArticleList.vue') },
+  { path: '/article', component: () => import('./features/articles/views/ArticleView.vue'), meta: { section: '/articles' } },
+  { path: '/strategies', component: () => import('./features/backtest/views/StrategyLibrary.vue') },
+  { path: '/backtest', component: () => import('./features/backtest/views/Backtest.vue') },
   { path: '/login', component: Login },
-  { path: '/settings', component: Settings },
-  { path: '/messages', component: Messages },
-  { path: '/reminders', component: Reminders },
+  { path: '/settings', component: () => import('./features/settings/views/Settings.vue') },
+  { path: '/messages', component: () => import('./features/messages/views/Messages.vue') },
+  { path: '/reminders', component: () => import('./features/reminders/views/Reminders.vue') },
 ]
 
 const router = createRouter({

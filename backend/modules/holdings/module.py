@@ -5,6 +5,7 @@
 股票基础目录初始化由应用装配时注入，避免反向依赖 main.py。
 """
 import json
+import math
 import os
 import uuid
 from collections import deque
@@ -455,14 +456,17 @@ def list_holdings():
         h_path = os.path.join(REPORTS_DIR, entry, "holdings.json")
         if os.path.exists(h_path):
             h = _safe_json_load(h_path, None)
-            if not isinstance(h, dict):
-                print(f"[data-guard] /api/holdings 跳过 {entry}: holdings.json 损坏")
+            summary = h.get("summary") if isinstance(h, dict) else None
+            if not isinstance(summary, dict):
+                print(f"[data-guard] /api/holdings 跳过 {entry}: holdings.json 缺少有效汇总")
                 continue
-            results.append({
-                "code": entry,
-                "quantity": h.get("summary", {}).get("total_quantity", 0),
-                "avg_cost": h.get("summary", {}).get("avg_cost", 0),
-                "realized_pnl": h.get("summary", {}).get("realized_pnl", 0),
-            })
+            values = {
+                "quantity": summary.get("total_quantity", 0),
+                "avg_cost": summary.get("avg_cost", 0),
+                "realized_pnl": summary.get("realized_pnl", 0),
+            }
+            if not all(type(v) in (int, float) and math.isfinite(v) for v in values.values()):
+                print(f"[data-guard] /api/holdings 跳过 {entry}: 汇总数值异常")
+                continue
+            results.append({"code": entry, **values})
     return results
-

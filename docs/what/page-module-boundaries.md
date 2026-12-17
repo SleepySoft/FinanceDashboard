@@ -1,6 +1,17 @@
 # 页面模块边界
 
-本文件记录页面级重构后的稳定边界。当前阶段只调整代码归属，不改变路由、API、数据格式或交互行为；后续再在各自模块内部整理子功能。
+## 首页与全站入口
+
+股票看板仍是首页。全站导航由 `frontend/src/App.vue` 的 `navigation` 维护，宽屏横排，窄屏每组一行。新增页面时同步核对路由、所属分组和 `frontend/tests/smoke.mjs` 的导航检查。
+
+| 分组 | 入口 | 使用场景 |
+|------|------|----------|
+| 日常 | 看板、持仓、待分析、提醒 | 找股票、核对持仓、提交分析和跟踪事项 |
+| 市场 | 异动雷达、指数信号、杠杆监测 | 查看市场异动、指数征兆、两融和质押 |
+| 研究 | 文章、策略库、回测 | 阅读研究、挑选策略和验证假设 |
+| 账户 | 消息、设置、登录或退出 | 按登录状态展示 |
+
+个股详情从看板或持仓进入，产业图谱仍嵌在个股面板。市场情绪以带日期的摘要放在看板，展开偏好保存在本机。行情缓存时间取 `last_update`，仅代表缓存写入时间，各股报价可能更早。看板和持仓共用 `features/holdings/summary.js`，已实现盈亏含清仓，任一在持股票缺报价时暂停展示组合市值及浮动盈亏。
 
 ## 总体规则
 
@@ -19,6 +30,9 @@
 | 分析请求 | `features/analysis/views/AnalysisRequests.vue` | `modules/analysis/` | 请求队列、领取、完成、失败及股票侧完成编排形成独立工作流 |
 | 回测 | `features/backtest/views/` | `modules/backtest/` | 页面、执行服务、记录仓库、策略注册、数据源和引擎集中在同一模块 |
 | 异动 | `features/anomaly/views/AnomalyBoard.vue` | `modules/anomaly/` | 扫描与页面接口集中管理 |
+| 市场情绪 | `components/SentimentPanel.vue` | `modules/sentiment/` | 首页摘要和可展开图表 |
+| 杠杆监测 | `features/leverage/views/Leverage.vue` | `modules/leverage/` | 两融、质押和计算器 |
+| 文章 | `features/articles/views/` | `modules/articles/` | 目录与文章阅读共用导航入口 |
 | 指数征兆 | `features/index-signals/views/IndexSignals.vue` | `modules/index_signals/` | 数据源、检测器、缓存、扫描与路由集中管理 |
 | 持仓 | `features/holdings/views/Holdings.vue` | `modules/holdings/` | `holdings.json` 读写、成交重建和 API 保持聚合 |
 | 提醒 | `features/reminders/views/Reminders.vue` | `modules/reminders/` | 个股提醒与全局聚合属于同一领域模块 |

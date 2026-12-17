@@ -27,6 +27,19 @@ class HoldingsTests(unittest.TestCase):
         self.data_patcher.stop()
         self.tmp.cleanup()
 
+    def test_bad_summary_does_not_hide_other_stocks(self):
+        for code, content in [
+            ("bad", '{"summary": null}'),
+            ("string", '{"summary": {"avg_cost": "bad"}}'),
+            ("ok", '{"summary": {"total_quantity": 10, "avg_cost": 2, "realized_pnl": -4}}'),
+        ]:
+            folder = self.data_dir / code
+            folder.mkdir()
+            (folder / "holdings.json").write_text(content, encoding="utf-8")
+        self.assertEqual(holdings.list_holdings(), [
+            {"code": "ok", "quantity": 10, "avg_cost": 2, "realized_pnl": -4}
+        ])
+
     def test_trade_rebuild_preserves_cross_day_matching(self):
         buy = holdings.TradeIn(
             date="2026-10-10", time="10:00:00", type="buy", price=10, quantity=100

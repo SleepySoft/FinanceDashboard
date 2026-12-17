@@ -18,7 +18,6 @@
           <input v-model="searchQuery" type="search" placeholder="搜索名称 / 代码" />
           <button v-if="searchQuery" class="search-clear" @click="searchQuery = ''" title="清除搜索">×</button>
         </div>
-        <router-link to="/anomalies" class="anomaly-link">📡 异动雷达</router-link>
         <div class="group-tabs" v-if="viewMode === 'grouped'">
           <button
             v-for="gm in groupModes"
@@ -47,29 +46,33 @@
           <input type="checkbox" v-model="filterHoldings" />
           只看持仓
         </label>
-        <button v-if="canWrite" class="ghost" @click="refreshPrices" :disabled="loading">
-          {{ loading ? '...' : '🔄' }}
+        <button v-if="canWrite" class="ghost" title="刷新行情" aria-label="刷新行情" @click="refreshPrices" :disabled="loading">
+          {{ loading ? '刷新中' : '刷新' }}
         </button>
       </div>
+      <span v-if="!loading || lastRefresh" class="quote-time">行情缓存 {{ lastRefresh || '时间未知' }}</span>
     </div>
 
     <!-- Holdings Summary Bar -->
     <div v-if="holdingsSummary.count > 0" class="holdings-summary-bar">
       <span class="hs-label">📊 持仓</span>
       <span class="hs-item">{{ holdingsSummary.count }} 只</span>
-      <span class="hs-item">市值 ¥{{ holdingsSummary.marketValue.toLocaleString('zh-CN', {minimumFractionDigits: 0, maximumFractionDigits: 0}) }}</span>
-      <span class="hs-item">成本 ¥{{ holdingsSummary.cost.toLocaleString('zh-CN', {minimumFractionDigits: 0, maximumFractionDigits: 0}) }}</span>
-      <span :class="['hs-item', 'hs-pnl', holdingsSummary.pnl >= 0 ? 'up' : 'down']">
-        浮动 {{ holdingsSummary.pnl >= 0 ? '+' : '' }}¥{{ holdingsSummary.pnl.toLocaleString('zh-CN', {minimumFractionDigits: 0, maximumFractionDigits: 0}) }}
-        ({{ holdingsSummary.pnlPct >= 0 ? '+' : '' }}{{ holdingsSummary.pnlPct.toFixed(2) }}%)
+      <span class="hs-item">成本 ¥{{ holdingsSummary.cost.toLocaleString('zh-CN', { maximumFractionDigits: 0 }) }}</span>
+      <span v-if="holdingsSummary.missing" class="hs-warning">
+        {{ holdingsSummary.missing }} 只缺少报价，市值、浮动及合计暂不可用
       </span>
-      <span class="hs-item" style="color: #94a3b8;">|</span>
-      <span class="hs-item t-profit">
-        已落袋 +¥{{ holdingsSummary.realized.toLocaleString('zh-CN', {minimumFractionDigits: 0, maximumFractionDigits: 0}) }}
+      <template v-else>
+        <span class="hs-item">市值 ¥{{ holdingsSummary.marketValue.toLocaleString('zh-CN', { maximumFractionDigits: 0 }) }}</span>
+        <span :class="['hs-item', priceClass(holdingsSummary.pnl)]">
+          浮动 {{ signedMoney(holdingsSummary.pnl) }}
+          ({{ holdingsSummary.pnlPct > 0 ? '+' : '' }}{{ holdingsSummary.pnlPct.toFixed(2) }}%)
+        </span>
+      </template>
+      <span :class="['hs-item', priceClass(holdingsSummary.realized)]">
+        已实现（含清仓）{{ signedMoney(holdingsSummary.realized) }}
       </span>
-      <span class="hs-item" style="color: #94a3b8;">|</span>
-      <span :class="['hs-item', (holdingsSummary.pnl + holdingsSummary.realized) >= 0 ? 'up' : 'down']">
-        合计 {{ (holdingsSummary.pnl + holdingsSummary.realized) >= 0 ? '+' : '' }}¥{{ (holdingsSummary.pnl + holdingsSummary.realized).toLocaleString('zh-CN', {minimumFractionDigits: 0, maximumFractionDigits: 0}) }}
+      <span v-if="!holdingsSummary.missing" :class="['hs-item', priceClass(holdingsSummary.pnl + holdingsSummary.realized)]">
+        合计 {{ signedMoney(holdingsSummary.pnl + holdingsSummary.realized) }}
       </span>
       <router-link to="/holdings" class="hs-link">📦 持仓管理 →</router-link>
     </div>
@@ -190,9 +193,9 @@
                     {{ holdingsMap[s.code].avg_cost < s.last_price ? '+' : '' }}{{ ((s.last_price - holdingsMap[s.code].avg_cost) * holdingsMap[s.code].quantity).toFixed(0) }}
                   </span>
                 </div>
-                <div v-if="holdingsMap[s.code].realized_pnl > 0" class="holdings-row">
-                  <span class="holdings-label">已落袋</span>
-                  <span class="holdings-value t-profit">+{{ holdingsMap[s.code].realized_pnl.toFixed(0) }}</span>
+                <div v-if="holdingsMap[s.code].realized_pnl" class="holdings-row">
+                  <span class="holdings-label">已实现</span>
+                  <span :class="['holdings-value', priceClass(holdingsMap[s.code].realized_pnl)]">{{ signedMoney(holdingsMap[s.code].realized_pnl) }}</span>
                 </div>
                 <div v-if="holdingsMap[s.code].last_buy_price != null" class="holdings-row">
                   <span class="holdings-label">最后买</span>
@@ -315,9 +318,9 @@
                     {{ holdingsMap[s.code].avg_cost < s.last_price ? '+' : '' }}{{ ((s.last_price - holdingsMap[s.code].avg_cost) * holdingsMap[s.code].quantity).toFixed(0) }}
                   </span>
                 </div>
-                <div v-if="holdingsMap[s.code].realized_pnl > 0" class="holdings-row">
-                  <span class="holdings-label">已落袋</span>
-                  <span class="holdings-value t-profit">+{{ holdingsMap[s.code].realized_pnl.toFixed(0) }}</span>
+                <div v-if="holdingsMap[s.code].realized_pnl" class="holdings-row">
+                  <span class="holdings-label">已实现</span>
+                  <span :class="['holdings-value', priceClass(holdingsMap[s.code].realized_pnl)]">{{ signedMoney(holdingsMap[s.code].realized_pnl) }}</span>
                 </div>
                 <div v-if="holdingsMap[s.code].last_buy_price != null" class="holdings-row">
                   <span class="holdings-label">最后买</span>
@@ -440,9 +443,9 @@
                     {{ holdingsMap[s.code].avg_cost < s.last_price ? '+' : '' }}{{ ((s.last_price - holdingsMap[s.code].avg_cost) * holdingsMap[s.code].quantity).toFixed(0) }}
                   </span>
                 </div>
-                <div v-if="holdingsMap[s.code].realized_pnl > 0" class="holdings-row">
-                  <span class="holdings-label">已落袋</span>
-                  <span class="holdings-value t-profit">+{{ holdingsMap[s.code].realized_pnl.toFixed(0) }}</span>
+                <div v-if="holdingsMap[s.code].realized_pnl" class="holdings-row">
+                  <span class="holdings-label">已实现</span>
+                  <span :class="['holdings-value', priceClass(holdingsMap[s.code].realized_pnl)]">{{ signedMoney(holdingsMap[s.code].realized_pnl) }}</span>
                 </div>
                 <div v-if="holdingsMap[s.code].last_buy_price != null" class="holdings-row">
                   <span class="holdings-label">最后买</span>
@@ -686,6 +689,7 @@ import { ref, computed, onMounted, onUnmounted, watch, shallowRef, nextTick } fr
 import { useRoute, useRouter } from 'vue-router'
 import api from '../../../api.js'
 import StockModal from '../../../components/StockModal.vue'
+import { signedMoney, summarizeHoldings } from '../../holdings/summary.js'
 import SentimentPanel from '../../../components/SentimentPanel.vue'
 import { usePersistentSet, readState, writeState, removeState, useScrollRestore } from '../../../composables/useSession.js'
 import auth from '../../../composables/useAuth.js'
@@ -1009,7 +1013,11 @@ async function load() {
     console.log('[Dashboard] data.stocks type:', typeof data.stocks, 'isArray:', Array.isArray(data.stocks), 'length:', data.stocks?.length)
     stockOrder.value = Array.isArray(data.stock_order) ? data.stock_order : []
     stocks.value = orderedStocks(data.stocks, stockOrder.value)
-    lastRefresh.value = data.price_data_time || data.last_update
+    // price_data_time 是请求时间，last_update 才是行情缓存写入时间。
+    const updated = data.last_update && new Date(data.last_update)
+    lastRefresh.value = updated && Number.isFinite(updated.getTime())
+      ? updated.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', dateStyle: 'short', timeStyle: 'short', hour12: false })
+      : null
     const requestedStock = typeof route.query.stock === 'string' ? route.query.stock : ''
     if (requestedStock) {
       const stock = stocks.value.find(s => s.code === requestedStock)
@@ -1164,30 +1172,10 @@ const filteredStocks = computed(() => {
 })
 
 // ── Holdings Summary ──
-const holdingsSummary = computed(() => {
-  let count = 0
-  let marketValue = 0
-  let cost = 0
-  let realized = 0
-  for (const s of stocks.value) {
-    const h = holdingsMap.value[s.code]
-    if (!h) continue
-    realized += h.realized_pnl || 0
-    if (h.quantity <= 0) continue
-    count++
-    const price = s.last_price || 0
-    marketValue += h.quantity * price
-    cost += h.quantity * h.avg_cost
-  }
-  const pnl = marketValue - cost
-  const pnlPct = cost > 0 ? (pnl / cost) * 100 : 0
-  return { count, marketValue, cost, pnl, pnlPct, realized }
-})
-
-const sectors = computed(() => {
-  const set = new Set(stocks.value.map(s => s.sector).filter(Boolean))
-  return Array.from(set).sort()
-})
+const holdingsSummary = computed(() => summarizeHoldings(
+  Object.values(holdingsMap.value),
+  Object.fromEntries(stocks.value.map(stock => [stock.code, stock])),
+))
 
 // ── Status groups ──
 const statusGroups = computed(() => {
@@ -1248,11 +1236,6 @@ function isCheap(s) {
   const v = s.dimensions?.valuation || s.tags?.valuation || 'none'
   return v === 'green'
 }
-function isExpensive(s) {
-  const v = s.dimensions?.valuation || s.tags?.valuation || 'none'
-  return v === 'red'
-}
-
 const matrixQ1 = computed(() => filteredStocks.value.filter(s => isAssessed(s) && isGoodQuality(s) && isCheap(s)))
 const matrixQ2 = computed(() => filteredStocks.value.filter(s => isAssessed(s) && isGoodQuality(s) && !isCheap(s)))
 const matrixQ3 = computed(() => filteredStocks.value.filter(s => isAssessed(s) && !isGoodQuality(s) && isCheap(s)))
@@ -1394,6 +1377,7 @@ onUnmounted(stopAutoRefresh)
 <style scoped>
 .dash-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
 
+.quote-time { font-size: 12px; color: #94a3b8; margin-left: auto; }
 .view-tabs { display: flex; gap: 2px; background: #0f172a; padding: 3px; border-radius: 6px; flex-shrink: 0; }
 .view-tabs.mini .tab { padding: 3px 10px; border-radius: 4px; font-size: 12px; }
 .tab { padding: 6px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; background: transparent; color: #94a3b8; border: none; }
@@ -1404,21 +1388,6 @@ onUnmounted(stopAutoRefresh)
 .btn-holdings:hover { background: #2563eb; color: white; }
 .hs-link { margin-left: auto; padding: 3px 10px; border-radius: 5px; background: #1e293b; color: #60a5fa; font-size: 12px; font-weight: 500; text-decoration: none; transition: background 0.15s; white-space: nowrap; }
 .hs-link:hover { background: #334155; color: #93c5fd; }
-
-.anomaly-link {
-  font-size: 12px;
-  color: #fbbf24;
-  text-decoration: none;
-  padding: 4px 10px;
-  background: #1e293b;
-  border-radius: 4px;
-  margin-right: 8px;
-  transition: background 0.15s;
-  white-space: nowrap;
-}
-.anomaly-link:hover {
-  background: #334155;
-}
 
 .group-tabs { display: flex; gap: 2px; background: #0f172a; padding: 2px; border-radius: 5px; flex-shrink: 0; }
 .group-tab { padding: 3px 8px; border-radius: 4px; font-size: 11px; cursor: pointer; background: transparent; color: #94a3b8; border: 1px solid #334155; white-space: nowrap; }
@@ -1585,13 +1554,10 @@ onUnmounted(stopAutoRefresh)
 .holdings-section { margin-top: 8px; padding: 8px 0; border-top: 1px dashed #334155; }
 .holdings-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
 .holdings-label { color: #64748b; min-width: 32px; }
-.holdings-value { color: #e2e8f0; }
-.holdings-value.t-profit { color: #22c55e; }
+.holdings-value:not(.up, .down) { color: #e2e8f0; }
 .holdings-value.price-tag { cursor: pointer; color: #60a5fa; text-decoration: underline; text-decoration-style: dotted; }
 .holdings-value.price-tag:hover { color: #93c5fd; }
 .holdings-pnl { font-size: 11px; margin-left: auto; }
-.holdings-pnl.up { color: #22c55e; }
-.holdings-pnl.down { color: #ef4444; }
 
 .trade-btn {
   margin-left: auto;
@@ -1740,11 +1706,11 @@ onUnmounted(stopAutoRefresh)
 /* Mobile */
 @media (max-width: 768px) {
   .dash-header { gap: 6px; }
-  .toolbar-inline { gap: 4px; width: 100%; justify-content: flex-end; }
+  .toolbar-inline { order: 1; gap: 4px; width: 100%; justify-content: flex-start; }
   .view-tabs.mini .tab { padding: 3px 8px; font-size: 11px; }
   .group-tab { padding: 2px 6px; font-size: 10px; }
   .filter-check { font-size: 11px; }
-  .search-box { flex: 1; width: 100%; min-width: 0; order: -1; }
+  .search-box { flex: 1 0 100%; min-width: 0; order: -1; }
   .search-box input { width: 100%; font-size: 16px; }
   .stock-grid { grid-template-columns: 1fr; gap: 10px; }
   .stock-card { padding: 14px; }
@@ -1778,9 +1744,9 @@ onUnmounted(stopAutoRefresh)
   flex-wrap: wrap;
 }
 .holdings-summary-bar .hs-label { font-weight: 600; color: #60a5fa; }
-.holdings-summary-bar .hs-item { color: #94a3b8; white-space: nowrap; }
-.holdings-summary-bar .hs-pnl { font-weight: 600; }
-.holdings-summary-bar .t-profit { color: #fbbf24; font-weight: 600; }
+.holdings-summary-bar .hs-item { white-space: nowrap; }
+.hs-warning { color: #fbbf24; }
+@media (max-width: 768px) { .holdings-summary-bar { gap: 6px 12px; font-size: 12px; } }
 
 /* ── Status badge & dropdown ── */
 .status-badge {

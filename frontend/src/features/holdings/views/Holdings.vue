@@ -17,7 +17,8 @@
       </div>
       <div class="hp-summary-item">
         <span class="hp-label">总市值</span>
-        <span class="hp-value">¥{{ summary.marketValue.toLocaleString('zh-CN', {maximumFractionDigits:0}) }}</span>
+        <span v-if="summary.missing" class="hp-value">{{ summary.missing }} 只缺少报价</span>
+        <span v-else class="hp-value">¥{{ summary.marketValue.toLocaleString('zh-CN', {maximumFractionDigits:0}) }}</span>
       </div>
       <div class="hp-summary-item">
         <span class="hp-label">总成本</span>
@@ -25,14 +26,15 @@
       </div>
       <div class="hp-summary-item">
         <span class="hp-label">浮动盈亏</span>
-        <span :class="['hp-value', 'hp-pnl', summary.pnl >= 0 ? 'up' : 'down']">
-          {{ summary.pnl >= 0 ? '+' : '' }}¥{{ summary.pnl.toLocaleString('zh-CN', {maximumFractionDigits:0}) }}
+        <span v-if="summary.missing" class="hp-value">--</span>
+        <span v-else :class="['hp-value', 'hp-pnl', summary.pnl >= 0 ? 'up' : 'down']">
+          {{ signedMoney(summary.pnl) }}
           ({{ summary.pnlPct >= 0 ? '+' : '' }}{{ summary.pnlPct.toFixed(1) }}%)
         </span>
       </div>
-      <div v-if="summary.realized > 0" class="hp-summary-item">
-        <span class="hp-label">已落袋利润</span>
-        <span class="hp-value t-profit">+¥{{ summary.realized.toLocaleString('zh-CN', {maximumFractionDigits:0}) }}</span>
+      <div v-if="summary.realized" class="hp-summary-item">
+        <span class="hp-label">已实现盈亏（含清仓）</span>
+        <span class="hp-value" :class="priceClass(summary.realized)">{{ signedMoney(summary.realized) }}</span>
       </div>
     </div>
 
@@ -56,11 +58,12 @@
             <span v-if="item.change_pct != null" class="hi-change" :class="priceClass(item.change_pct)">
               {{ item.change_pct > 0 ? '+' : '' }}{{ item.change_pct.toFixed(2) }}%
             </span>
-            <span :class="['hi-pnl', item.pnl >= 0 ? 'up' : 'down']">
-              {{ item.pnl >= 0 ? '+' : '' }}¥{{ item.pnl.toFixed(0) }}
+            <span v-if="item.pnl == null" class="hi-pnl">缺少报价</span>
+            <span v-else :class="['hi-pnl', item.pnl >= 0 ? 'up' : 'down']">
+              {{ signedMoney(item.pnl) }}
             </span>
-            <span v-if="item.realized_pnl > 0" class="hi-realized t-profit">
-              已落袋 +{{ item.realized_pnl.toFixed(0) }}
+            <span v-if="item.realized_pnl" class="hi-realized" :class="priceClass(item.realized_pnl)">
+              已实现 {{ signedMoney(item.realized_pnl) }}
             </span>
           </div>
           <span class="hi-toggle">{{ expanded.has(item.code) ? '▾' : '▸' }}</span>
@@ -82,17 +85,18 @@
               </div>
               <div class="hi-detail-row">
                 <span class="hi-dlabel">市值</span>
-                <span class="hi-dvalue">¥{{ (item.quantity * (item.last_price || 0)).toFixed(0) }}</span>
+                <span class="hi-dvalue">{{ item.last_price == null ? '--' : '¥' + (item.quantity * item.last_price).toFixed(0) }}</span>
               </div>
               <div class="hi-detail-row">
                 <span class="hi-dlabel">浮动盈亏</span>
-                <span :class="['hi-dvalue', item.pnl >= 0 ? 'up' : 'down']">
-                  {{ item.pnl >= 0 ? '+' : '' }}¥{{ item.pnl.toFixed(0) }} ({{ item.pnlPct >= 0 ? '+' : '' }}{{ item.pnlPct.toFixed(1) }}%)
+                <span v-if="item.pnl == null" class="hi-dvalue">--</span>
+                <span v-else :class="['hi-dvalue', item.pnl >= 0 ? 'up' : 'down']">
+                  {{ signedMoney(item.pnl) }} ({{ item.pnlPct >= 0 ? '+' : '' }}{{ item.pnlPct.toFixed(1) }}%)
                 </span>
               </div>
-              <div v-if="item.realized_pnl > 0" class="hi-detail-row">
-                <span class="hi-dlabel">已落袋利润</span>
-                <span class="hi-dvalue t-profit">+¥{{ item.realized_pnl.toFixed(0) }}</span>
+              <div v-if="item.realized_pnl" class="hi-detail-row">
+                <span class="hi-dlabel">已实现盈亏</span>
+                <span class="hi-dvalue" :class="priceClass(item.realized_pnl)">{{ signedMoney(item.realized_pnl) }}</span>
               </div>
             </div>
             <div class="hi-detail-col">
@@ -133,6 +137,7 @@
 
 <script setup>
 import { ref, computed, onMounted, nextTick } from 'vue'
+import { signedMoney, summarizeHoldings, validQuote } from '../summary.js'
 import api from '../../../api.js'
 import { usePersistentSet, useScrollRestore } from '../../../composables/useSession.js'
 
@@ -149,11 +154,10 @@ const holdingsList = computed(() => {
     .filter(h => h.quantity > 0)
     .map(h => {
       const s = stocksMap.value[h.code] || {}
-      const price = s.last_price || 0
+      const price = validQuote(s.last_price) ? s.last_price : null
       const cost = h.quantity * h.avg_cost
-      const mkt = h.quantity * price
-      const pnl = mkt - cost
-      const pnlPct = cost > 0 ? (pnl / cost) * 100 : 0
+      const pnl = price == null ? null : h.quantity * price - cost
+      const pnlPct = pnl == null ? null : cost > 0 ? (pnl / cost) * 100 : 0
       return {
         code: h.code,
         name: s.name || h.code,
@@ -171,21 +175,7 @@ const holdingsList = computed(() => {
     .sort((a, b) => Math.abs(b.pnl) - Math.abs(a.pnl))
 })
 
-const summary = computed(() => {
-  let count = 0
-  let marketValue = 0
-  let cost = 0
-  let realized = 0
-  for (const item of holdingsList.value) {
-    count++
-    marketValue += item.quantity * (item.last_price || 0)
-    cost += item.quantity * item.avg_cost
-    realized += item.realized_pnl
-  }
-  const pnl = marketValue - cost
-  const pnlPct = cost > 0 ? (pnl / cost) * 100 : 0
-  return { count, marketValue, cost, pnl, pnlPct, realized }
-})
+const summary = computed(() => summarizeHoldings(holdingsRaw.value, stocksMap.value))
 
 function priceClass(pct) {
   if (pct == null) return ''
@@ -223,11 +213,14 @@ async function load() {
     }
     const enriched = []
     for (const h of hlist) {
-      if (h.quantity <= 0) continue
+      if (h.quantity <= 0) {
+        enriched.push(h)
+        continue
+      }
       try {
         const tradesRes = await api.holdings.getTrades(h.code)
         enriched.push({ ...h, trades: tradesRes.trades || [] })
-      } catch (e) {
+      } catch {
         enriched.push({ ...h, trades: [] })
       }
     }
@@ -295,7 +288,6 @@ onMounted(load)
 
 .up { color: #f87171; }
 .down { color: #34d399; }
-.t-profit { color: #fbbf24; }
 .empty { color: #475569; font-size: 13px; text-align: center; padding: 20px 0; }
 
 @media (max-width: 640px) {

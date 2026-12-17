@@ -242,6 +242,24 @@ async function main() {
       await assertDashboard(page, data)
     }
 
+    for (const width of [1280, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 })
+      const links = await page.locator('.topbar-nav a').evaluateAll(nodes => nodes.map(node => {
+        const rect = node.getBoundingClientRect()
+        if (rect.left < 0 || rect.right > globalThis.innerWidth || rect.height < 24) {
+          throw new Error('导航入口不可见 ' + node.textContent)
+        }
+        return node.hash
+      }))
+      const paths = ['/', '/holdings', '/requests', '/reminders', '/signals', '/anomalies', '/leverage', '/articles', '/strategies', '/backtest']
+      if (links.length !== paths.length || paths.some(path => !links.includes('#' + path))) {
+        throw new Error('导航入口重复或缺失')
+      }
+    }
+    if (await page.locator('.sentiment-panel .scan-btn').isVisible() !== canWrite) {
+      throw new Error('情绪采集权限显示异常')
+    }
+    await page.setViewportSize({ width: 1280, height: 844 })
     await assertStockModal(page, canWrite)
     await assertRemindersPage(page)
 

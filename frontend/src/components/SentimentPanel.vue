@@ -1,10 +1,9 @@
 <template>
   <div class="sentiment-panel" :class="{ collapsed: collapsed }">
     <div class="panel-head" @click="toggleCollapsed">
-      <span class="arrow">{{ collapsed ? '▸' : '▾' }}</span>
-      <h3>市场情绪温度计</h3>
+      <button class="panel-toggle" :aria-expanded="!collapsed">{{ collapsed ? '▸' : '▾' }} 市场情绪</button>
       <span class="latest-tag" v-if="latest">
-        昨：涨停 {{ latest.zt ?? '–' }} · 跌停 {{ latest.dt ?? '–' }}
+        {{ latest.date }} · 涨停 {{ latest.zt ?? '–' }} · 跌停 {{ latest.dt ?? '–' }}
         · 最高 {{ latest.max_streak ?? '–' }} 连板
         <template v-if="latest.prev_zt_perf != null">
           · 昨涨停今均 {{ fmtSigned(latest.prev_zt_perf) }}%
@@ -14,17 +13,17 @@
         </template>
       </span>
       <span class="spacer"></span>
-      <button class="scan-btn" :disabled="scanning" @click.stop="runScan">
+      <button v-if="canWrite" class="scan-btn" :disabled="scanning" @click.stop="runScan">
         {{ scanning ? '采集中…' : '采集' }}
       </button>
-      <span class="win-btns" @click.stop>
+      <span v-if="!collapsed" class="win-btns" @click.stop>
         <button v-for="w in windows" :key="w.n" :class="{ on: win === w.n }" @click="win = w.n">
           {{ w.label }}
         </button>
       </span>
     </div>
 
-    <div class="panel-body" v-show="!collapsed">
+    <div class="panel-body" v-if="!collapsed">
       <div class="legend" @click.stop>
         <label v-for="s in visibleSeries" :key="s.key" :style="{ '--c': s.color }">
           <input type="checkbox" v-model="enabled" :value="s.key" />
@@ -73,6 +72,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import api from '../api.js'
+import auth from '../composables/useAuth.js'
+
+const canWrite = auth.canWrite
 
 const W = 860, H = 260, PAD = { l: 34, r: 10, t: 10, b: 20 }
 const K_BAND = 2.6
@@ -88,7 +90,7 @@ const ALL_SERIES = [
 ]
 const windows = [{ n: 60, label: '60日' }, { n: 120, label: '120日' }, { n: 99999, label: '全部' }]
 
-const collapsed = ref(localStorage.getItem('fd_sentiment_collapsed') === '1')
+const collapsed = ref(localStorage.getItem('fd_sentiment_collapsed') !== '0')
 const loading = ref(true)
 const scanning = ref(false)
 const raw = ref([])
@@ -135,7 +137,7 @@ function zAt(idx, key) {
 const visibleSeries = computed(() => {
   const list = ALL_SERIES.filter(s => stats.value[s.key] && rows.value.some(r => r[s.key] != null))
   if (showComposite.value && hasComposite.value) {
-    list.push({ key: '_composite', label: '综合', color: '#20242b', composite: true })
+    list.push({ key: '_composite', label: '综合', color: '#e2e8f0', composite: true })
   }
   return list
 })
@@ -244,6 +246,7 @@ function onMove(e) {
 function fmtSigned(v) { return (v > 0 ? '+' : '') + Number(v).toFixed(2) }
 
 function toggleCollapsed() {
+  hover.value = null
   collapsed.value = !collapsed.value
   localStorage.setItem('fd_sentiment_collapsed', collapsed.value ? '1' : '0')
 }
@@ -276,32 +279,31 @@ onMounted(load)
 </script>
 
 <style scoped>
-.sentiment-panel { background: #fff; border: 1px solid #e4e7ec; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; }
+.sentiment-panel { background: #151e2e; border: 1px solid #334155; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; }
 .panel-head { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; flex-wrap: wrap; }
-.panel-head h3 { font-size: 14px; margin: 0; color: #20242b; }
-.arrow { color: #6b7280; width: 12px; }
-.latest-tag { font-size: 12px; color: #6b7280; }
+.panel-toggle { background: transparent; padding: 4px 0; font-size: 14px; font-weight: 600; color: #e2e8f0; }
+.latest-tag { font-size: 12px; color: #a6b7ce; }
 .spacer { flex: 1; }
-.scan-btn { font-size: 12px; padding: 2px 10px; border: 1px solid #d0d5dd; border-radius: 6px; background: #fff; cursor: pointer; color: #374151; }
+.scan-btn { font-size: 12px; padding: 2px 10px; border: 1px solid #475569; border-radius: 6px; background: #151e2e; cursor: pointer; color: #cbd5e1; }
 .scan-btn:disabled { opacity: 0.5; cursor: default; }
-.win-btns button { font-size: 12px; padding: 2px 8px; border: 1px solid #d0d5dd; border-left-width: 0; background: #fff; cursor: pointer; color: #6b7280; }
+.win-btns button { font-size: 12px; padding: 2px 8px; border: 1px solid #475569; border-left-width: 0; background: #151e2e; cursor: pointer; color: #a6b7ce; }
 .win-btns button:first-child { border-left-width: 1px; border-radius: 6px 0 0 6px; }
 .win-btns button:last-child { border-radius: 0 6px 6px 0; }
-.win-btns button.on { background: #20242b; color: #fff; border-color: #20242b; }
+.win-btns button.on { background: #e2e8f0; color: #151e2e; border-color: #e2e8f0; }
 .panel-body { margin-top: 6px; position: relative; }
-.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #374151; margin-bottom: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #cbd5e1; margin-bottom: 4px; }
 .legend label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
-.legend input { accent-color: var(--c, #20242b); margin: 0; }
+.legend input { accent-color: var(--c, #e2e8f0); margin: 0; }
 .legend .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: inline-block; }
 .composite-toggle { font-weight: 600; }
 .chart { width: 100%; height: auto; display: block; }
-.grid { stroke: #eef0f3; stroke-width: 1; }
-.grid.v { stroke: #f5f6f8; }
+.grid { stroke: #334155; stroke-width: 1; }
+.grid.v { stroke: #24324a; }
 .zero { stroke: #c4c9d1; stroke-width: 1; stroke-dasharray: 4 3; }
 .tick { font-size: 9px; fill: #9ca3af; }
 .cross { stroke: #9ca3af; stroke-width: 1; stroke-dasharray: 3 2; }
-.tooltip { position: absolute; top: 26px; background: rgba(255,255,255,0.96); border: 1px solid #e4e7ec; border-radius: 6px; padding: 6px 9px; font-size: 12px; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); z-index: 5; }
-.tt-date { font-weight: 600; color: #20242b; margin-bottom: 2px; }
+.tooltip { position: absolute; top: 26px; background: rgba(15,23,42,0.96); border: 1px solid #334155; border-radius: 6px; padding: 6px 9px; font-size: 12px; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); z-index: 5; }
+.tt-date { font-weight: 600; color: #e2e8f0; margin-bottom: 2px; }
 .hint { color: #9ca3af; font-size: 12px; padding: 18px 0; text-align: center; }
 .hint.small { padding: 4px 0 0; font-size: 11px; }
 </style>
