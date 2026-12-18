@@ -67,6 +67,51 @@ class IndexSignalsRedesignTests(unittest.TestCase):
                 self.assertEqual(str(strict["time"].iloc[-1].date()), "2026-12-17")
                 self.assertNotIn(888, strict["close"].to_list())
 
+    def test_before_cutoff_scans_missing_previous_session_but_never_settles_with_today(self):
+        prior = "2026-12-17"
+        pair = {c: core.INDICES[c] for c in CODES[:2]}
+        prices = frame()
+        old = signal(str(prices["time"].iloc[-7].date()))
+        not_due = signal(str(prices["time"].iloc[-6].date()))
+        data = {"signals": [old, not_due]}
+
+        def discover(index_frame, code):
+            self.assertEqual(str(index_frame["time"].iloc[-1].date()), prior)
+            return [signal(prior, code=code), signal(DAY, code=code)]
+
+        with patch.object(core, "INDICES", pair), \
+                patch.object(core, "_china_now", return_value=BEFORE_CLOSE.astimezone(core.CHINA)), \
+                patch.object(core, "fetch_index_daily", return_value=prices) as fetch, \
+                patch.object(core, "load_signals_data", return_value=data), \
+                patch.object(core, "save_signals_data") as save, \
+                patch.object(core, "DETECTORS", [("shrinking_rally", discover)]):
+            result = routes.scan_now()
+            self.assertTrue(result["ok"])
+            self.assertEqual((result["status"], result["expected_date"]), ("success", prior))
+            self.assertEqual(result["new_signals"], 2)
+            self.assertIsNotNone(old["outcome"].get("fwd5"))
+            self.assertIsNone(not_due["outcome"].get("fwd5"))
+            view = routes.get_signals()
+            self.assertEqual(view["market"]["date"], prior)
+            self.assertEqual({s["source"] for s in view["latest_signals"]}, {"retrospective"})
+            self.assertNotIn(DAY, [s["date"] for s in view["signals"]])
+
+            repeat = routes.scan_now()
+            self.assertEqual(repeat["status"], "up_to_date")
+            self.assertEqual(fetch.call_count, 2)
+            self.assertEqual(save.call_count, 1)
+            self.assertEqual(data["scan_summary"]["status"], "success")
+
+            data["scan_summary"]["detectors_complete"] = False
+            retry = routes.scan_now()
+            self.assertEqual(retry["status"], "success")
+            self.assertEqual(fetch.call_count, 4)
+
+    def test_monday_before_cutoff_targets_friday(self):
+        monday = datetime(2026, 12, 21, 15, 59, tzinfo=core.CHINA)
+        self.assertEqual(core._expected_date(monday), "2026-12-18")
+        self.assertEqual(core._expected_date(monday.replace(hour=16, minute=10)), "2026-12-21")
+
     def test_final_refresh_can_settle_horizon_using_final_not_provisional_close(self):
         prices = frame(count=22, start=100, finish=119)
         trigger_day = str(prices["time"].iloc[-6].date())

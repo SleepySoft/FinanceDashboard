@@ -468,8 +468,19 @@ def _run_scan(now):
     stamp = now.isoformat()
     summary = {"attempted_at": stamp, "expected_date": expected, "errors": [],
                "available": 0, "new_signals": None, "settled": 0, "detectors_complete": False}
-    if now.weekday() < 5 and now.time() < FINAL_AFTER:
-        return {**summary, "ok": False, "status": "deferred", "message": "北京时间 16:10 后才扫描当日日线"}
+    data = load_signals_data()
+    prev_summary = data.get("scan_summary") or {}
+    # The cutoff chooses a closed session; it does not block scanning older data.
+    # Only skip an already-confirmed, fully scanned prior session, never a partial one.
+    if (expected != now.date().isoformat()
+            and prev_summary.get("expected_date") == expected
+            and prev_summary.get("status") == "success"
+            and prev_summary.get("detectors_complete") is True):
+        market, _ = market_snapshot(data.get("indices", {}), now=now)
+        if market["status"] == "ready":
+            return {**summary, "ok": True, "status": "up_to_date", "available": market["available"],
+                    "detectors_complete": True, "total": len(data["signals"]),
+                    "message": f"{expected} 已完整扫描，无需重复补扫"}
 
     frames = {}
     errors = summary["errors"]
@@ -484,8 +495,6 @@ def _run_scan(now):
             frames[code] = enrich(raw)
         except Exception as exc:
             errors.append(f"{code}: {type(exc).__name__}")
-    data = load_signals_data()
-    prev_summary = data.get("scan_summary") or {}
     previous_keys = prev_summary.get("latest_signal_keys", []) if prev_summary.get("expected_date") == expected else []
     if not frames:
         summary.update(ok=False, status="failed", message="本次指数数据全部刷新失败，保留上次可用快照",

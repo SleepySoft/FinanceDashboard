@@ -42,6 +42,6 @@ def get_signals():
 
 @router.post("/scan")
 def scan_now():
-    # Busy, deferred and unavailable are structured outcomes, not a successful
+    # Busy, unchanged and unavailable are structured outcomes, not a new
     # zero-signal scan. Preserve the detailed summary in the JSON response.
     return core.run_scan()

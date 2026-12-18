@@ -27,7 +27,7 @@
         <summary>按日期扫描</summary>
         <input type="date" v-model="target" aria-label="指定交易日" />
         <button :disabled="busy || !target" @click="scan(target)">扫描该日</button>
-        <small>北京时间 16:10 后可用。首次需下载 121 个交易日，离开本页仍会继续。</small>
+        <small>今天的日线须北京时间 16:10 后扫描，往期日线随时可扫。首次需下载 121 个交易日，离开本页仍会继续。</small>
       </details>
       <span v-if="busy || notice" role="status">{{ busy ? progress || '准备扫描…' : notice }}</span>
     </div>
@@ -36,12 +36,12 @@
     <p v-if="loading || initializing" class="empty">读取扫描记录…</p>
     <section v-else-if="!record" class="panel empty">
       {{ showTrend ? '还没有生成「趋势初现」记录。' : '暂无扫描记录。' }}
-      {{ !error && canWrite ? '交易日北京时间 16:10 后可点「扫描最新」。' : !error ? '等待管理员完成首次扫描。' : '' }}
+      {{ !error && canWrite ? '点「扫描最新」扫描最近已收盘的交易日。' : !error ? '等待管理员完成首次扫描。' : '' }}
     </section>
     <template v-else>
       <section v-if="showTrend && !record.trend" class="panel empty">
         <p>本档案没有「趋势初现」结果，不代表没有符合条件的股票。</p>
-        <p v-if="canWrite">交易日北京时间 16:10 后可点「扫描最新」，也可用「按日期扫描」重扫此日。</p>
+        <p v-if="canWrite">点「扫描最新」扫描最近已收盘的交易日，也可用「按日期扫描」重扫此日。</p>
         <p v-else>等待管理员用新版完成扫描。</p>
       </section>
       <TrendBoard v-else-if="showTrend" :key="record.date" :snapshot="record.trend">

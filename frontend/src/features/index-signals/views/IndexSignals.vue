@@ -342,9 +342,14 @@ async function scanNow() {
   try {
     const result = await api.indexSignals.scan()
     scanErrors.value = asList(result?.errors)
-    if (result?.status === 'busy' || result?.status === 'deferred') {
+    if (result?.status === 'busy') {
       scanWarning.value = true
-      scanNotice.value = result.status === 'busy' ? '已有扫描在运行，请稍后重试。' : '本日行情尚未收定，请在北京时间 16:10 后再试。'
+      scanNotice.value = '已有扫描在运行，请稍后重试。'
+      return
+    }
+    if (result?.status === 'up_to_date') {
+      scanNotice.value = (result.expected_date || '上一交易日') + ' 已完整扫描，无需重复补扫。'
+      await load()
       return
     }
     if (result?.ok === false && result?.status !== 'partial') {
@@ -356,7 +361,8 @@ async function scanNow() {
     const failed = scanErrors.value.length
     const partial = result?.status === 'partial' || failed > 0
     scanWarning.value = partial
-    scanNotice.value = (partial ? '扫描部分完成' + (failed ? '（' + failed + ' 项失败）' : '') + '。' : '扫描完成。')
+    const session = result?.expected_date ? result.expected_date + ' · ' : ''
+    scanNotice.value = session + (partial ? '扫描部分完成' + (failed ? '（' + failed + ' 项失败）' : '') + '。' : '扫描完成。')
       + '新增信号 ' + value(result?.new_signals) + ' 条，结算 ' + value(result?.settled) + ' 条。'
     await load()
   } catch (e) {

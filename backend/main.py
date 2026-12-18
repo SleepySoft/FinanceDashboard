@@ -465,7 +465,7 @@ def _run_index_signals_scan_job() -> dict:
         raise RuntimeError("指数信号扫描未能核对目标日期行情")
     messages = {
         "busy": "已有指数信号扫描在运行，本次跳过",
-        "deferred": "北京时间 16:10 前不扫描当日收盘信号",
+        "up_to_date": f"{result.get('expected_date')} 已完整扫描，无需重复补扫",
         "partial": "指数行情或检测不全，未生成完整扫描",
         "success": "指数信号扫描完成",
     }

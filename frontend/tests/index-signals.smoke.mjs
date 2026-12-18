@@ -51,6 +51,10 @@ try {
         assert.equal(route.request().method(), 'POST')
         attempts++
         if (attempts === 1) return ok({ ok: false, status: 'failed', errors: ['所有指数行情暂不可用'] })
+        if (attempts === 3) {
+          mode = 'ready'
+          return ok({ ok: true, status: 'up_to_date', expected_date: date, errors: [] })
+        }
         mode = 'partial'
         return ok({ ok: false, status: 'partial', new_signals: 0, settled: 0, total: 1, errors: ['上证指数未更新'] })
       }
@@ -103,7 +107,9 @@ try {
     mode = 'empty'
     await page.reload()
     await page.getByText(/没有可展示的新信号|未触发|无新信号|暂无触发|暂无新信号/).first().waitFor()
-    assert.equal(attempts, 2)
+    await page.getByRole('button', { name: /扫描/ }).first().click()
+    await page.getByText(/已完整扫描，无需重复补扫/).waitFor()
+    assert.equal(attempts, 3)
     assert.deepEqual(errors, [])
     await page.close()
   }
