@@ -11,6 +11,7 @@ const routes = [
   { path: '/requests', redirect: '/' }, // 兼容旧书签
   { path: '/holdings', component: () => import('./features/holdings/views/Holdings.vue') },
   { path: '/anomalies', component: () => import('./features/anomaly/views/AnomalyBoard.vue') },
+  { path: '/trends', component: () => import('./features/anomaly/views/AnomalyBoard.vue'), meta: { observation: 'trend' } },
   { path: '/signals', component: () => import('./features/index-signals/views/IndexSignals.vue') },
   { path: '/leverage', component: () => import('./features/leverage/views/Leverage.vue') },
   { path: '/articles', component: () => import('./features/articles/views/ArticleList.vue') },

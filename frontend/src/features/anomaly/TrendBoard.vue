@@ -1,8 +1,8 @@
 <template>
-  <section class="trend-panel" aria-labelledby="trend-heading">
+  <section class="trend-panel" aria-label="趋势初现结果">
     <header>
       <div>
-        <h2 id="trend-heading">趋势初现</h2>
+        <h2>最新观察</h2>
         <p>找的是横盘后刚走出方向，不是当天涨跌最大。{{ snapshot.eligible }} 只股票有足够数据可判断。</p>
       </div>
       <div class="filters">

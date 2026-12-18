@@ -2,7 +2,7 @@
   <div class="board">
     <header>
       <div>
-        <h1>异动观察</h1>
+        <h1>{{ showTrend ? '趋势初现' : '异动观察' }}</h1>
         <p>收盘日线 · 全市场扫描</p>
       </div>
       <div class="tools">
@@ -18,6 +18,10 @@
         <button v-if="canWrite" class="primary" :disabled="busy" @click="scan()">扫描最新</button>
       </div>
     </header>
+    <nav class="tools modes" aria-label="观察方式">
+      <button :aria-pressed="showTrend" @click="router.push('/trends')">趋势初现</button>
+      <button :aria-pressed="!showTrend" @click="router.push('/anomalies')">单日异动</button>
+    </nav>
     <div v-if="canWrite" class="manual">
       <details>
         <summary>按日期扫描</summary>
@@ -30,14 +34,17 @@
     <div v-if="error" class="alert" role="alert">{{ error }} <button @click="refresh()">重新加载</button></div>
     <p v-if="unavailable.length" class="alert">{{ unavailable.join('、') }}数据不可用，个人筛选和数量可能不完整。</p>
     <p v-if="loading || initializing" class="empty">读取扫描记录…</p>
-    <section v-else-if="!record" class="panel empty">暂无扫描记录。{{ canWrite ? '点击「扫描最新」生成第一份观察。' : '等待管理员完成首次扫描。' }}</section>
+    <section v-else-if="!record" class="panel empty">
+      {{ showTrend ? '还没有生成「趋势初现」记录。' : '暂无扫描记录。' }}
+      {{ !error && canWrite ? '交易日北京时间 16:10 后可点「扫描最新」。' : !error ? '等待管理员完成首次扫描。' : '' }}
+    </section>
     <template v-else>
-      <nav v-if="record.trend" class="tools modes" aria-label="观察方式">
-        <button :aria-pressed="showTrend" @click="mode = 'trend'">趋势初现</button>
-        <button :aria-pressed="!showTrend" @click="mode = 'daily'">单日异动</button>
-      </nav>
-      <p v-else-if="!legacy" class="manual">本档案没有「趋势初现」结果。{{ canWrite ? '可重新扫描该交易日生成。' : '' }}</p>
-      <TrendBoard v-if="showTrend" :key="record.date" :snapshot="record.trend">
+      <section v-if="showTrend && !record.trend" class="panel empty">
+        <p>本档案没有「趋势初现」结果，不代表没有符合条件的股票。</p>
+        <p v-if="canWrite">交易日北京时间 16:10 后可点「扫描最新」，也可用「按日期扫描」重扫此日。</p>
+        <p v-else>等待管理员用新版完成扫描。</p>
+      </section>
+      <TrendBoard v-else-if="showTrend" :key="record.date" :snapshot="record.trend">
         <template #default="{ row }">
           <div class="tools">
             <router-link v-if="tracked.has(row.code)" :to="'/stock/' + row.code">查看个股 →</router-link>
@@ -151,6 +158,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import api from '../../../api.js'
 import auth from '../../../composables/useAuth.js'
 import { usePersistentRef, useScrollRestore } from '../../../composables/useSession.js'
@@ -160,7 +168,8 @@ import TrendBoard from '../TrendBoard.vue'
 const canWrite = auth.canWrite
 const persist = (key, initial = '') => usePersistentRef('observation:' + key, initial)
 const chosen = persist('date')
-const mode = persist('mode', 'trend')
+const route = useRoute()
+const router = useRouter()
 const scope = persist('scope', 'all')
 const sort = persist('sort', 'mine')
 const tag = persist('tag')
@@ -186,7 +195,7 @@ const progress = ref('')
 const busy = ref(false)
 const notice = ref('')
 const unavailable = ref([])
-const showTrend = computed(() => !!record.value?.trend && mode.value !== 'daily')
+const showTrend = computed(() => route.meta.observation === 'trend')
 const legacy = computed(() => record.value?.version === 1)
 const stocks = computed(() => record.value?.stocks || [])
 const tags = computed(() => [...new Set(stocks.value.flatMap(s => s.tags || []))])
@@ -254,7 +263,6 @@ async function refresh(latest = false, day = '') {
   } catch (e) { loading.value = false; error.value = e.message }
 }
 async function jump(day, code) {
-  mode.value = 'daily'
   reset()
   chosen.value = 'day:' + day
   query.value = code

@@ -18,6 +18,7 @@ try {
     const page = await browser.newPage({ viewport })
     page.on('pageerror', error => errors.push(error.message))
     let added = 0
+    let emptyArchive = false
     await page.route('**/*', async route => {
       const target = new URL(route.request().url())
       if (target.origin !== url) return route.abort()
@@ -27,10 +28,12 @@ try {
         case '/api/auth/me': return data({ authenticated: true, user: 'test', role: 'admin' })
         case '/api/dashboard': return data({ stocks: [] })
         case '/api/holdings': return data([])
-        case '/api/anomalies/dates': return data({ current: ['2026-12-17','2026-12-16','2026-12-15'], legacy: [] })
+        case '/api/anomalies/dates': return data({ current: emptyArchive ? [] : ['2026-12-17','2026-12-16','2026-12-15'],
+            legacy: emptyArchive ? [] : ['2026-12-14'] })
         case '/api/anomalies/scan/status': return data({ running: false, message: '' })
         case '/api/anomalies/2026-12-17':
           return data({ ...snapshot('2026-12-17'), trend: { version: 1, eligible: 100, rows: [stock] } })
+        case '/api/anomalies/2026-12-14': return data({ ...snapshot('2026-12-14'), version: 1 })
         case '/api/anomalies/2026-12-16': return data(snapshot('2026-12-16'))
         case '/api/anomalies/2026-12-15':
           return data({ ...snapshot('2026-12-15'), trend: { version: 1, eligible: 100, rows: [] } })
@@ -43,7 +46,9 @@ try {
       }
     })
     await page.goto(url + '/#/anomalies')
-    await page.getByRole('heading', { name: '趋势初现' }).waitFor()
+    await page.getByRole('link', { name: '趋势初现', exact: true }).click()
+    await page.waitForURL('**/#/trends')
+    await page.getByRole('heading', { name: '趋势初现', exact: true }).waitFor()
     const row = page.getByLabel('慢启样本 · 向上初现')
     await row.click()
     await page.getByText('之前较平静').waitFor()
@@ -64,6 +69,14 @@ try {
     await page.getByText('本档案没有「趋势初现」结果', { exact: false }).waitFor()
     await page.getByLabel('扫描记录').selectOption('day:2026-12-15')
     await page.getByText('本次没有符合条件的趋势初现').waitFor()
+    await page.getByLabel('扫描记录').selectOption('old:2026-12-14')
+    await page.getByText('本档案没有「趋势初现」结果', { exact: false }).waitFor()
+    assert.equal(await page.getByRole('button', { name: '趋势初现' }).isVisible(), true)
+    emptyArchive = true
+    await page.reload()
+    await page.getByText('还没有生成「趋势初现」记录', { exact: false }).waitFor()
+    assert.equal(await page.getByRole('button', { name: '扫描最新' }).isVisible(), true)
+    assert.equal(await page.getByRole('link', { name: '趋势初现', exact: true }).isVisible(), true)
     await page.close()
   }
   assert.deepEqual(errors, [])
