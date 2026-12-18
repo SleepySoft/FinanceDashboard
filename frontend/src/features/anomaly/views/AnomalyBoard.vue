@@ -250,14 +250,15 @@ async function add(code) {
 }
 let timer
 let disposed = false
-async function status(initial = false) {
-  if (disposed) return
+let scanGeneration = 0
+async function status(initial = false, generation = scanGeneration) {
+  if (disposed || generation !== scanGeneration) return
   const state = await api.anomalies.status()
-  if (disposed) return
+  if (disposed || generation !== scanGeneration) return
   progress.value = state.message
   busy.value = state.running
   if (state.running) {
-    timer = setTimeout(() => status().catch(fail), 2500)
+    timer = setTimeout(() => status(false, generation).catch(e => fail(e, generation)), 2500)
   } else if (state.error) {
     pending.value = false
     error.value = state.error
@@ -268,16 +269,24 @@ async function status(initial = false) {
     await refresh(false, state.result.date)
   }
 }
-function fail(e) { error.value = e.message; busy.value = false }
+function fail(e, generation) {
+  if (disposed || generation !== scanGeneration) return
+  error.value = e.message
+  pending.value = false
+  busy.value = false
+}
 async function scan(day) {
+  const generation = ++scanGeneration
   error.value = notice.value = progress.value = ''
+  pending.value = false
   busy.value = true
   try {
     clearTimeout(timer)
-    pending.value = true
     await api.anomalies.scan(day)
-    await status()
-  } catch (e) { fail(e) }
+    if (disposed || generation !== scanGeneration) return
+    pending.value = true
+    await status(false, generation)
+  } catch (e) { fail(e, generation) }
 }
 onMounted(async () => {
   await Promise.all([refresh(), api.dashboard.get().then(data => {
@@ -288,7 +297,10 @@ onMounted(async () => {
     held.value = new Set(data.filter(h => h.quantity > 0).map(h => h.code))
   }).catch(() => { unavailable.value.push('持仓') })])
   initializing.value = false
-  if (!disposed && !busy.value && canWrite.value) await status(true).catch(fail)
+  if (!disposed && !busy.value && canWrite.value) {
+    const generation = scanGeneration
+    await status(true, generation).catch(e => fail(e, generation))
+  }
   await nextTick()
   restore()
 })

@@ -271,11 +271,7 @@ async function main() {
         // 未等到 dashboard 响应：可能是登录失败，取页面错误提示给出可读信息
       }
       if (!res) {
-        const loginError = await page
-          .waitForSelector('.login-error', { state: 'attached', timeout: 3000 })
-          .catch(() => null)
-        const errText = loginError ? await loginError.textContent() : ''
-        throw new Error(`登录失败（${errText || '超时'}）。请确认后端账号为 ${SMOKE_USERNAME}，密码为 ${SMOKE_PASSWORD}，或先开启未登录只读模式`)
+        throw new Error('登录失败或等待看板超时。请检查测试账号和后端登录配置。')
       }
       const data = await res.json()
       await assertDashboard(page, data)
