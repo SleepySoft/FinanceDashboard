@@ -146,7 +146,7 @@ export default {
   },
   indexSignals: {
     list: () => api('/index-signals'),
-    scan: () => api('/index-signals/scan', { method: 'POST' }),
+    scan: () => api('/index-signals/scan', { method: 'POST', timeoutMs: 120000 }),
   },
   sentiment: {
     list: () => api('/sentiment'),

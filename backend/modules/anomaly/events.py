@@ -2,6 +2,8 @@
 import numpy as np
 import pandas as pd
 
+from . import trend
+
 WINDOW = 120
 MIN_HISTORY = 100
 MIN_PEERS = 5
@@ -157,6 +159,15 @@ def detect(frame, dates, basic, study=None):
     result = dict(version=2, total=len(today), valid=int(valid.sum()),
                 comparable=int((np.isfinite(metrics["excess"]["z"]) & valid).sum()),
                 stocks=rows, sectors=sectors, stock_count=len(rows), sector_count=len(sectors))
+
+    trends = trend.evaluate(returns, amounts, dates, codes)
+    for row in trends["rows"]:
+        code = row["code"]
+        name = info.at[code, "name"] if code in info.index else None
+        sector = today.at[code, "industry"]
+        row.update(name=name if isinstance(name, str) and name else code,
+                   sector=sector if isinstance(sector, str) else "")
+    result["trend"] = trends
 
     if study:
         moves = indexed["pct_chg"].unstack().reindex(columns=dates)

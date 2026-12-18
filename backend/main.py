@@ -459,7 +459,17 @@ async def _anomaly_loop():
 
 def _run_index_signals_scan_job() -> dict:
     from modules.index_signals.core import run_scan
-    return run_scan()
+    result = run_scan()
+    status = result.get("status")
+    if status == "failed":
+        raise RuntimeError("指数信号扫描未能核对目标日期行情")
+    messages = {
+        "busy": "已有指数信号扫描在运行，本次跳过",
+        "deferred": "北京时间 16:10 前不扫描当日收盘信号",
+        "partial": "指数行情或检测不全，未生成完整扫描",
+        "success": "指数信号扫描完成",
+    }
+    return {**result, "message": messages.get(status, "指数信号扫描状态未知")}
 
 
 def _run_sentiment_scan_job() -> dict:

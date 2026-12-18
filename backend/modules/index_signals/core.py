@@ -1,15 +1,8 @@
-"""
-Index Signals — 大盘指数征兆信号系统
-====================================
+"""Six unchanged index triggers, evaluated on newly fetched China-close daily bars.
 
-设计原则（来自 2026-10-13 回测结论，见 docs 与提交记录）：
-- 信号必须带 regime 标签（close vs MA60 / MA60 斜率）——回测证明：
-  顶背离/死叉/空头排列只在下跌趋势中有效，牛市段全部反指；
-  缩量反弹是唯一跨牛熊稳健的信号。
-- 每个信号固化预测（T+5/10/20 方向），到期自动结算，累积命中率。
-- 检测器统一接口 detect(df, code) -> list[dict]，回测与实盘同构。
-
-数据源：东方财富公开 K 线接口（无需 token），指数日线增量缓存。
+Operational scan/results do not read or write the legacy daily cache; the
+default cache-enabled accessor is retained solely for compatibility.
+Historical signal ratings are not operational outcome statistics.
 """
 
 import os
@@ -18,7 +11,8 @@ import json
 import time
 import uuid
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone, timedelta, time as civil_time
+from threading import Lock
 from typing import Optional
 
 import pandas as pd
@@ -39,6 +33,49 @@ INDICES = {
 }
 
 HORIZONS = (5, 10, 20)
+CHINA = timezone(timedelta(hours=8), name="Asia/Shanghai")
+FINAL_AFTER = civil_time(16, 10)
+_SCAN_LOCK = Lock()
+
+
+def _china_now():
+    return datetime.now(CHINA)
+
+
+def _expected_date(now=None):
+    now = (now or _china_now()).astimezone(CHINA)
+    day = now.date()
+    if now.time() < FINAL_AFTER:
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.isoformat()
+
+
+def _parse_timestamp(value):
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.astimezone(CHINA) if parsed.tzinfo is not None else None
+    except (AttributeError, ValueError, TypeError):
+        return None
+
+
+def signal_source(signal):
+    source = signal.get("source")
+    if source in ("confirmed_day", "retrospective"):
+        return source
+    if source == "backtest":
+        return "legacy_backtest"
+    if source == "live":
+        created = _parse_timestamp(signal.get("created_at"))
+        if created:
+            return "legacy_same_day" if created.date().isoformat() == signal.get("date") else "legacy_retrospective"
+    return "legacy_unknown"
+
+
+def signal_key(signal):
+    return "|".join(str(signal.get(key) or "") for key in ("code", "detector", "date", "direction"))
+
 
 # ─── 数据防护（与 main.py 同模式，独立实现避免循环导入） ───
 
@@ -128,8 +165,28 @@ def save_daily_cache(cache: dict):
     _atomic_json_dump(DAILY_CACHE_FILE, cache)
 
 
-def get_index_frame(code: str) -> pd.DataFrame:
+def get_index_frame(code: str, *, require_fresh=False, as_of=None) -> pd.DataFrame:
     """读缓存 → 增量拉取 → 更新缓存 → 返回完整 DataFrame。"""
+    if require_fresh:
+        # Pull the whole historical frame from the same source. A cache written
+        # intraday (or a missing fetch masked by cache) cannot settle a result.
+        limit = _expected_date(as_of)
+        frame = fetch_index_daily(code).copy()
+        dates = pd.to_datetime(frame["time"], errors="raise")
+        data = frame.loc[dates.dt.strftime("%Y-%m-%d") <= limit].copy()
+        data["time"] = dates.loc[data.index].dt.normalize()
+        data = data[data["time"].dt.weekday < 5].sort_values("time")
+        if data.empty or data["time"].duplicated().any():
+            raise ValueError("invalid index session dates")
+        prices = data[["open", "close", "low", "high", "volume"]].apply(pd.to_numeric, errors="raise")
+        if (not np.isfinite(prices.to_numpy()).all() or
+                not (prices[["open", "close", "low", "high"]] > 0).all().all() or
+                not (prices["volume"] >= 0).all() or
+                not (prices["high"] >= prices[["open", "close", "low"]].max(axis=1)).all() or
+                not (prices["low"] <= prices[["open", "close", "high"]].min(axis=1)).all()):
+            raise ValueError("invalid index daily OHLCV")
+        return data.assign(**{col: prices[col] for col in prices}).reset_index(drop=True)
+
     cache = load_daily_cache()
     rows = cache.get(code, [])
     last_date = rows[-1][0].replace("-", "") if rows else "20240101"
@@ -195,8 +252,8 @@ def regime_at(d: pd.DataFrame, i: int) -> dict:
         "close": round(float(close), 2),
         "ma60": round(float(ma60), 2) if not np.isnan(ma60) else None,
         "ma250": round(float(ma250), 2) if ma250 else None,
-        "close_vs_ma60": "above" if (not np.isnan(ma60) and close >= ma60) else "below",
-        "ma60_slope": "up" if ma60 >= ma60_prev else "down",
+        "close_vs_ma60": ("above" if close > ma60 else "below" if close < ma60 else "equal") if np.isfinite(ma60) else "unknown",
+        "ma60_slope": ("up" if ma60 > ma60_prev else "down" if ma60 < ma60_prev else "flat") if np.isfinite(ma60) and np.isfinite(ma60_prev) else "unknown",
         "close_vs_ma250": ("above" if close >= ma250 else "below") if ma250 else "unknown",
     }
 
@@ -328,200 +385,223 @@ def save_signals_data(data: dict):
 
 # ─── 每日任务：拉数据 → 结算 → 检测 → 去重入库 ──────────
 
-def settle_pending(data: dict, frames: dict):
-    """对未结算信号，用最新K线补齐 forward returns 并打分。"""
-    by_date = {c: {str(r["time"].date()): r["close"] for _, r in df.iterrows()} for c, df in frames.items()}
+def settle_pending(data: dict, frames: dict, *, session_dates=None):
+    """Use the observed common-market date axis. Known gaps are not losses."""
+    by_code = {c: {str(r["time"].date()): float(r["close"]) for _, r in df.iterrows()}
+               for c, df in frames.items()}
+    sessions = sorted(set(session_dates) if session_dates is not None else
+                      {day for closes in by_code.values() for day in closes})
+    positions = {day: i for i, day in enumerate(sessions)}
     settled = 0
     for sig in data["signals"]:
         outcome = sig.setdefault("outcome", {})
         if outcome.get("settled"):
             continue
-        closes = by_date.get(sig["code"], {})
+        closes = by_code.get(sig["code"], {})
         trigger = closes.get(sig["date"])
-        if trigger is None:
+        pos = positions.get(sig["date"])
+        if trigger is None or pos is None or not np.isfinite(trigger) or trigger <= 0:
             continue
-        i_dates = [d for d in sorted(closes.keys()) if d > sig["date"]]
-        hits = outcome.setdefault("hits", {})
-        all_done = True
         for h in HORIZONS:
             key = f"fwd{h}"
-            if len(i_dates) >= h:
-                if outcome.get(key) is None:
-                    actual = round((closes[i_dates[h - 1]] / trigger - 1) * 100, 2)
-                    outcome[key] = actual
-                    pred_up = sig["direction"] == "bullish"
-                    hits[str(h)] = (actual > 0) if pred_up else (actual < 0)
-            else:
-                all_done = False
-        if all_done:
+            path = sessions[pos + 1:pos + h + 1]
+            if (outcome.get(key) is None and len(path) == h
+                    and all(d in closes and np.isfinite(closes[d]) and closes[d] > 0 for d in path)):
+                unrounded = (closes[path[-1]] / trigger - 1) * 100
+                outcome[key] = round(unrounded, 2)
+                outcome.setdefault("hits", {})[str(h)] = unrounded > 0 if sig["direction"] == "bullish" else unrounded < 0
+                verified = outcome.setdefault("verified_horizons", [])
+                if h not in verified:
+                    verified.append(h)
+        if all(outcome.get(f"fwd{h}") is not None for h in HORIZONS):
             outcome["settled"] = True
             settled += 1
     return settled
 
 
+def market_snapshot(indices, *, now=None):
+    now = now or _china_now()
+    expected = _expected_date(now)
+    rows = {}
+    for code, spec in INDICES.items():
+        row = dict((indices or {}).get(code) or {})
+        observed = _parse_timestamp(row.get("verified_at"))
+        confirmed = bool(observed and observed <= now.astimezone(CHINA)
+                         and row.get("date") == expected and _expected_date(observed) == expected)
+        freshness = ("confirmed" if confirmed else "stale" if row.get("date") and row["date"] < expected
+                     else "unknown")
+        rows[code] = {"name": spec["name"], **row, "freshness": freshness}
+    aligned = [row for row in rows.values() if row["freshness"] == "confirmed"]
+    regimes = [row.get("regime") or {} for row in aligned]
+    above = sum(r.get("close_vs_ma60") == "above" for r in regimes)
+    below = sum(r.get("close_vs_ma60") == "below" for r in regimes)
+    slope_up = sum(r.get("ma60_slope") == "up" for r in regimes)
+    slope_down = sum(r.get("ma60_slope") == "down" for r in regimes)
+    equal = sum(r.get("close_vs_ma60") == "equal" for r in regimes)
+    flat = sum(r.get("ma60_slope") == "flat" for r in regimes)
+    complete = (len(aligned) == len(INDICES) and above + below + equal == len(INDICES)
+                and slope_up + slope_down + flat == len(INDICES))
+    direction = "unknown"
+    if complete:
+        majority = len(INDICES) // 2 + 1
+        direction = "up" if above >= majority else "down" if below >= majority else "mixed"
+    market = {"status": "ready" if complete else ("partial" if aligned else "unavailable"),
+              "date": expected if aligned else None, "expected": len(INDICES), "available": len(aligned),
+              "direction": direction, "above": above, "below": below, "equal": equal, "slope_up": slope_up,
+              "slope_down": slope_down, "slope_flat": flat, "reason": "aligned" if complete else
+              ("incomplete_breadth" if aligned else "no_verified_rows_for_expected_date")}
+    return market, rows
+
+
 def run_scan() -> dict:
-    """完整执行一次：增量拉K线 → 结算 → 检测近60日新信号 → 入库。返回摘要。"""
+    """Single shared scan slot for the API and in-process scheduler."""
+    if not _SCAN_LOCK.acquire(blocking=False):
+        return {"ok": False, "status": "busy", "message": "指数扫描正在进行", "errors": [], "new_signals": None}
+    try:
+        return _run_scan(_china_now())
+    finally:
+        _SCAN_LOCK.release()
+
+
+def _run_scan(now):
+    expected = _expected_date(now)
+    stamp = now.isoformat()
+    summary = {"attempted_at": stamp, "expected_date": expected, "errors": [],
+               "available": 0, "new_signals": None, "settled": 0, "detectors_complete": False}
+    if now.weekday() < 5 and now.time() < FINAL_AFTER:
+        return {**summary, "ok": False, "status": "deferred", "message": "北京时间 16:10 后才扫描当日日线"}
+
     frames = {}
-    errors = []
+    errors = summary["errors"]
     for code in INDICES:
         try:
-            frames[code] = enrich(get_index_frame(code))
-        except Exception as e:
-            errors.append(f"{code}: {e}")
-    if not frames:
-        return {"ok": False, "message": "所有指数数据拉取失败", "errors": errors}
-
+            # Keep this extra cutoff even if a custom implementation returns unfiltered frames.
+            raw = get_index_frame(code, require_fresh=True, as_of=now)
+            dates = pd.to_datetime(raw["time"])
+            raw = raw.loc[(dates.dt.strftime("%Y-%m-%d") <= expected) & (dates.dt.weekday < 5)]
+            if raw.empty:
+                raise ValueError("no eligible daily bars")
+            frames[code] = enrich(raw)
+        except Exception as exc:
+            errors.append(f"{code}: {type(exc).__name__}")
     data = load_signals_data()
+    prev_summary = data.get("scan_summary") or {}
+    previous_keys = prev_summary.get("latest_signal_keys", []) if prev_summary.get("expected_date") == expected else []
+    if not frames:
+        summary.update(ok=False, status="failed", message="本次指数数据全部刷新失败，保留上次可用快照",
+                       total=len(data["signals"]), latest_signal_keys=previous_keys)
+        data["scan_summary"] = summary
+        save_signals_data(data)
+        return summary
 
-    # 1) 结算
-    settled_n = settle_pending(data, frames)
-
-    # 2) 检测：只跑最近60个交易日（历史信号已入库，避免全量重复）
-    existing_keys = {(s["code"], s["detector"], s["date"]) for s in data["signals"]}
+    # Historical returns use fresh rows; if any feed did not refresh, defer settlement
+    # rather than guessing a common market calendar from a fraction of the instruments.
+    aligned_frames = {code: df for code, df in frames.items() if str(df.iloc[-1]["time"].date()) == expected}
+    summary["settled"] = settle_pending(data, aligned_frames) if len(aligned_frames) == len(INDICES) else 0
+    prior_indices = dict(data.get("indices") or {})
+    existing_keys = {signal_key(s) for s in data["signals"]}
     new_n = 0
+    verified_keys = set(previous_keys)
     for code, d in frames.items():
-        # 检测器内部按 0..N-1 标签访问 Series；切片后必须重建连续索引。
-        tail = d.tail(60 + 65).reset_index(drop=True)  # 留指标余量
+        last = d.iloc[-1]
+        last_day = str(last["time"].date())
+        if last_day != expected:
+            errors.append(f"{code}: 未取得目标日期的收盘日线")
+        else:
+            summary["available"] += 1
+        old = prior_indices.get(code) or {}
+        previous_day = old.get("date") or ""
+        if previous_day < last_day or (previous_day == last_day and (last_day == expected or not old.get("verified_at"))):
+            reg = regime_at(d, len(d)-1) if not np.isnan(last["ma60"]) else {}
+            prior_indices[code] = {
+                "name": INDICES[code]["name"], "close": round(float(last["close"]), 2),
+                "pct": round(float(last["pct"]), 2) if np.isfinite(last["pct"]) else None,
+                "rsi6": round(float(last["rsi6"]), 1) if np.isfinite(last["rsi6"]) else None,
+                "dif": round(float(last["dif"]), 2), "date": last_day, "regime": reg,
+                **({"verified_at": stamp} if last_day == expected else {}),
+            }
+        if last_day != expected:
+            continue
+        # Keep the same detector warmup/tail and rules. Compute classifications
+        # from the full causal frame rather than the truncated 125-row slice.
+        tail = d.tail(60 + 65).reset_index(drop=True)
+        offsets = {str(day.date()): i for i, day in enumerate(d["time"])}
         for det_name, fn in DETECTORS:
             try:
                 found = fn(tail, code)
-            except Exception as e:
-                print(f"[index-signals] {det_name}@{code} 检测失败: {e}")
-                errors.append(f"{det_name}@{code}: {type(e).__name__}: {e}")
+            except Exception as exc:
+                errors.append(f"{det_name}@{code}: {type(exc).__name__}")
                 continue
-            for s in found:
-                if (s["code"], s["detector"], s["date"]) in existing_keys:
+            if last_day == expected:
+                verified_keys = {key for key in verified_keys if not key.startswith(f"{code}|{det_name}|")}
+            for signal in found:
+                event_day = signal["date"]
+                if event_day not in offsets:
                     continue
-                # 定位 regime 快照
-                try:
-                    i = int(np.where(tail["time"].dt.date.astype(str).values == s["date"])[0][0])
-                    s["regime"] = regime_at(tail, i)
-                    s["price_at_signal"] = s["regime"]["close"]
-                except Exception:
-                    s["regime"] = {}
-                    s["price_at_signal"] = None
-                s["id"] = f"sig_{uuid.uuid4().hex[:10]}"
-                s["prediction"] = {"horizons": list(HORIZONS), "direction": s["direction"]}
-                s["outcome"] = {"fwd5": None, "fwd10": None, "fwd20": None, "settled": False, "hits": {}}
-                s["source"] = "live"
-                s["created_at"] = _now()
-                data["signals"].append(s)
-                existing_keys.add((s["code"], s["detector"], s["date"]))
+                if event_day == expected and last_day == expected:
+                    verified_keys.add(signal_key(signal))
+                key = signal_key(signal)
+                if key in existing_keys:
+                    continue
+                signal["regime"] = regime_at(d, offsets[event_day])
+                signal["price_at_signal"] = signal["regime"]["close"]
+                signal["id"] = f"sig_{uuid.uuid4().hex[:10]}"
+                signal["prediction"] = {"horizons": list(HORIZONS), "direction": signal["direction"]}
+                signal["outcome"] = {"fwd5": None, "fwd10": None, "fwd20": None, "settled": False, "hits": {}}
+                signal["source"] = "confirmed_day" if event_day == expected == now.date().isoformat() else "retrospective"
+                signal["created_at"] = stamp
+                data["signals"].append(signal)
+                existing_keys.add(key)
                 new_n += 1
-
-    # 3) 指数状态快照
-    indices = {}
-    for code, d in frames.items():
-        last = d.iloc[-1]
-        i = len(d) - 1
-        reg = regime_at(d, i) if not np.isnan(d["ma60"][i]) else {}
-        indices[code] = {
-            "name": INDICES[code]["name"],
-            "close": round(float(last["close"]), 2),
-            "pct": round(float(last["pct"]), 2) if not np.isnan(last["pct"]) else None,
-            "rsi6": round(float(last["rsi6"]), 1) if not np.isnan(last["rsi6"]) else None,
-            "dif": round(float(last["dif"]), 2),
-            "date": str(last["time"].date()),
-            "regime": reg,
-        }
-
-    data["indices"] = indices
-    data["verdicts"] = compute_verdicts(data, frames)
-    data["events"] = compute_events(data, frames)
-    data["last_scan"] = _now()
+    data["indices"] = prior_indices
+    ready = summary["available"] == len(INDICES) and not errors
+    if ready:
+        data["events"] = compute_events(data, frames)
+        data["last_scan"] = _now()
+    summary.update(ok=ready, new_signals=new_n if ready or new_n else None, status="success" if ready else ("partial" if summary["available"] else "failed"),
+                   message="指数收盘扫描完成" if ready else "指数扫描未完整完成，请查看数据或检测器状态",
+                   total=len(data["signals"]), latest_signal_keys=sorted(verified_keys), detectors_complete=ready)
+    data["scan_summary"] = summary
     data.setdefault("version", 1)
     save_signals_data(data)
-    return {"ok": True, "new_signals": new_n, "settled": settled_n,
-            "total": len(data["signals"]), "errors": errors}
+    return summary
 
 
 def compute_stats(data: dict) -> list:
-    """按 detector × direction × regime(close_vs_ma60) 聚合命中率。"""
+    """Group by exact at-signal regime and origin, without fallback across strata."""
     rows = {}
-    for s in data.get("signals", []):
-        reg = (s.get("regime") or {}).get("close_vs_ma60", "unknown")
-        key = (s["detector"], s["direction"], reg)
-        r = rows.setdefault(key, {"n": 0, "pending": 0, "hits": {str(h): [0, 0] for h in HORIZONS}, "sums": {str(h): 0.0 for h in HORIZONS}})
-        r["n"] += 1
-        oc = s.get("outcome") or {}
-        if not oc.get("settled"):
-            r["pending"] += 1
+    for signal in data.get("signals", []):
+        regime = signal.get("regime") or {}
+        # Legacy snapshots could mark unavailable MA60 as below/down.
+        ma60_ok = "ma60" not in regime or regime["ma60"] is not None
+        key = (signal["detector"], signal["direction"], signal_source(signal),
+               regime.get("close_vs_ma60") or "unknown" if ma60_ok else "unknown",
+               regime.get("ma60_slope") or "unknown" if ma60_ok else "unknown",
+               regime.get("close_vs_ma250") or "unknown")
+        row = rows.setdefault(key, {"n": 0, "pending": 0, "samples": {h: [] for h in HORIZONS}})
+        row["n"] += 1
+        outcome = signal.get("outcome") or {}
+        row["pending"] += not outcome.get("settled")
         for h in HORIZONS:
-            k = str(h)
-            v = oc.get(f"fwd{h}")
-            if v is not None:
-                r["sums"][k] += v
-                if (oc.get("hits") or {}).get(k):
-                    r["hits"][k][0] += 1
-                r["hits"][k][1] += 1
-    out = []
-    for (det, direc, reg), r in sorted(rows.items()):
-        row = {"detector": det, "direction": direc, "regime": reg, "n": r["n"], "pending": r["pending"]}
-        for h in HORIZONS:
-            k = str(h)
-            n_hit, n_tot = r["hits"][k]
-            row[f"hit{h}"] = round(n_hit / n_tot * 100) if n_tot else None
-            row[f"avg{h}"] = round(r["sums"][k] / n_tot, 2) if n_tot else None
-            row[f"ntot{h}"] = n_tot
-        out.append(row)
-    return out
+            value = outcome.get(f"fwd{h}")
+            hit = (outcome.get("hits") or {}).get(str(h))
+            if type(hit) is bool and type(value) in (int, float) and np.isfinite(value):
+                row["samples"][h].append((value, hit, h in (outcome.get("verified_horizons") or [])))
+    result = []
+    for (det, direction, source, regime, slope, long_regime), values in sorted(rows.items()):
+        row = {"detector": det, "direction": direction, "source": source, "regime": regime,
+               "ma60_slope": slope, "close_vs_ma250": long_regime, "n": values["n"], "pending": values["pending"]}
+        for h, items in values["samples"].items():
+            count = len(items)
+            hits = sum(hit for _, hit, _ in items)
+            row.update({f"ntot{h}": count, f"nhit{h}": hits,
+                        f"nverified{h}": sum(verified for _, _, verified in items),
+                        f"hit{h}": round(100*hits/count) if count else None,
+                        f"avg{h}": round(sum(value for value, _, _ in items)/count, 2) if count else None})
+        result.append(row)
+    return result
 
 
-# ─── 检测器评估结论（评级规则固化自 2026-10-13 回测） ────
-
-VERDICTS = {
-    "shrinking_rally":   {"verdict": "trusted", "note": "唯一跨牛熊稳健：缩量反弹=逃命窗口，T+20命中82%"},
-    "top_divergence":    {"verdict": "regime",  "note": "仅下跌趋势有效（熊市段T+20均-10.7%），牛市段反指"},
-    "rally_fail_ma20":   {"verdict": "regime",  "note": "下跌趋势中的反弹不过MA20=下跌中继，熊市段T+20均-3.1%"},
-    "bear_alignment":    {"verdict": "regime",  "note": "空头排列形成后延续性良好，下跌趋势中有效"},
-    "macd_cross":        {"verdict": "regime",  "note": "金叉牛市有效（T+20均+7.6%）转熊后反指；死叉熊市T+20均-6.3%"},
-    "rsi6_extreme":      {"verdict": "regime",  "note": "极端超卖T+5命中88%但只限牛市；熊市接飞刀"},
-    "ma_break_60":       {"verdict": "retired", "note": "跌破MA60本身滞后，已被空头排列覆盖，停用"},
-    "vol_spike_drop":    {"verdict": "retired", "note": "放量下跌多是恐慌底而非续跌起点，停用"},
-    "bot_divergence":    {"verdict": "retired", "note": "底背离在加速下跌段是接飞刀指令（T+10命中12%），停用"},
-    "bearish_engulfing": {"verdict": "retired", "note": "高位吞没是趋势终结信号≠下跌预测（T+20命中0%），停用"},
-}
-
-VERDICT_LABEL = {"trusted": "✅ 稳健", "regime": "⚠️ 分状态", "retired": "❌ 证伪"}
-
-
-def compute_verdicts(data: dict, frames: dict) -> list:
-    """检测器评估表：评级 + 当前市场状态下实测表现。"""
-    stats = compute_stats(data)
-    # 当前市场 regime：多数指数 vs MA60
-    current_regime = "below"
-    if frames:
-        below_n = sum(1 for d in frames.values() if len(d) and d["close"].iloc[-1] < d["ma60"].iloc[-1])
-        current_regime = "below" if below_n >= len(frames) / 2 else "above"
-
-    by_det = {}
-    for r in stats:
-        k = (r["detector"], r["direction"])
-        if k not in by_det or r["regime"] == current_regime:
-            by_det[k] = r  # 优先取当前 regime 的统计
-
-    seen = set()
-    out = []
-    for det, v in VERDICTS.items():
-        directions = [k[1] for k in by_det if k[0] == det]
-        for direc in directions or [None]:
-            seen.add(det)
-            st = by_det.get((det, direc))
-            out.append({
-                "detector": det,
-                "direction": direc,
-                "verdict": v["verdict"],
-                "verdict_label": VERDICT_LABEL[v["verdict"]],
-                "note": v["note"],
-                "current_regime": current_regime,
-                "n": st["n"] if st else 0,
-                "hit20": st["hit20"] if st else None,
-                "avg20": st["avg20"] if st else None,
-            })
-    return out
-
-
-# ─── 大跌事件复盘：事前信号视角 ─────────────────────────
 
 def compute_events(data: dict, frames: dict, lookback_days: int = 30, min_drop: float = 5.0) -> list:
     """识别大跌段落（10日跌幅≤-5%），关联事前信号。
@@ -563,7 +643,7 @@ def compute_events(data: dict, frames: dict, lookback_days: int = 30, min_drop: 
         trough_date = pd.Timestamp(m["trough_date"])
         ev = {
             "trough_date": m["trough_date"],
-            "worst_ret10": m["ret10"],
+            "worst_ret10": m["ret10"], "association_days": lookback_days, "includes_same_day": True,
             "indices": [f"{INDICES.get(x['code'],{}).get('name',x['code'])} {x['ret10']}%" for x in m["indices"]],
             "warnings": [],   # 事前看空/预警信号
             "noise": [],      # 事前看多（接飞刀）信号
@@ -580,21 +660,21 @@ def compute_events(data: dict, frames: dict, lookback_days: int = 30, min_drop: 
                 "date": s["date"], "code": s["code"],
                 "name": INDICES.get(s["code"], {}).get("name", s["code"]),
                 "detector": s["detector"], "direction": s["direction"],
-                "days_before": days_before,
+                "days_before": days_before, "move_to_trough": None,
+                "source": signal_source(s), "created_at": s.get("created_at"),
             }
             # 信号至谷底的实际跌幅（用该指数自身K线）
             f = frames.get(s["code"])
-            if f is not None and px:
+            if f is not None and isinstance(px, (int, float)) and np.isfinite(px) and px > 0:
                 mrow = f[f["time"].dt.strftime("%Y-%m-%d") == m["trough_date"]]
                 if len(mrow):
                     tc = float(mrow.iloc[0]["close"])
                     entry["move_to_trough"] = round((tc / px - 1) * 100, 2)
-            if s["direction"] == "bearish":
-                entry["verdict"] = "hit" if entry.get("move_to_trough", 0) < 0 else "miss"
-                ev["warnings"].append(entry)
-            else:
-                entry["verdict"] = "hit" if entry.get("move_to_trough", 0) > 0 else "miss"
-                ev["noise"].append(entry)
+            move = entry["move_to_trough"]
+            direction = s["direction"]
+            entry["verdict"] = ("unknown" if move is None or days_before == 0 else
+                                ("hit" if (move < 0 if direction == "bearish" else move > 0) else "miss"))
+            ev["warnings" if direction == "bearish" else "noise"].append(entry)
         ev["warnings"].sort(key=lambda x: x["date"])
         ev["noise"].sort(key=lambda x: x["date"])
         events.append(ev)

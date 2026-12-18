@@ -5,7 +5,28 @@
   "required": ["signals"],
   "properties": {
     "version": { "type": "integer" },
-    "indices": { "type": "object" },
+    "indices": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "verified_at": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "scan_summary": {
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["success", "partial", "failed", "busy", "deferred"] },
+        "attempted_at": { "type": ["string", "null"] },
+        "expected_date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "available": { "type": "integer" },
+        "detectors_complete": { "type": "boolean" },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "latest_signal_keys": { "type": "array", "items": { "type": "string" } }
+      }
+    },
     "verdicts": { "type": "array" },
     "events": { "type": "array" },
     "signals": {
@@ -24,8 +45,13 @@
           "regime": { "type": "object" },
           "price_at_signal": { "type": ["number", "null"] },
           "prediction": { "type": "object" },
-          "outcome": { "type": "object" },
-          "source": { "type": "string", "enum": ["backtest", "live"] },
+          "outcome": {
+            "type": "object",
+            "properties": {
+              "verified_horizons": { "type": "array", "items": { "type": "integer", "enum": [5, 10, 20] } }
+            }
+          },
+          "source": { "type": "string", "enum": ["backtest", "live", "confirmed_day", "retrospective"] },
           "created_at": { "type": "string" }
         }
       }

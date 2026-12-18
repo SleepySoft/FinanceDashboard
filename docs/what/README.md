@@ -20,6 +20,7 @@ WHY（为什么）在 [../why/](../why/README.md)，HOW（怎么操作）在 [..
 | [file-usage-inventory.md](file-usage-inventory.md) | 文件运行状态、保留原因、已清理内容和下一轮候选 |
 | [stock-schema.md](stock-schema.md) | `meta.json` / `state.json` 的完整 schema、统一价格水位模型、维度取值与迁移规则；`dimensions` 只能由 `tags` 计算，禁止落盘 |
 | [analysis-spec.md](analysis-spec.md) | 个股分析规范：分析是情报工作而非数字罗列；报告的立场、因果分析要求 |
+| [index-signals.md](index-signals.md) | 指数行情时点、六条信号规则、历史口径与复盘边界 |
 | [backtest-design.md](backtest-design.md) | 回测系统设计：架构、数据源、参数与结果模型 |
 | [powbox-design.md](powbox-design.md) | powbox 可复用 POW（工作量证明）模块：协议、模块边界，供留言/反馈防刷及其他项目复用 |
 

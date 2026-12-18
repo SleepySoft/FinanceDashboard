@@ -10,7 +10,7 @@ from threading import Lock, Thread
 
 import numpy as np
 
-from . import core
+from . import core, trend
 from .events import detect, number
 from .market import Market, ScanError, SHANGHAI
 
@@ -44,6 +44,9 @@ def read(day):
                         and all(isinstance(b, list) and len(b) == 6 for b in s["bars"])
                         for s in record["stocks"])
                 and all(isinstance(s, dict) for s in record["sectors"])):
+            if "trend" in record and not trend.valid_snapshot(record["trend"]):
+                logging.warning("[data-guard] invalid trend extension in %s", day)
+                del record["trend"]
             return record
     except (OSError, ValueError, KeyError, TypeError):
         pass
@@ -128,7 +131,8 @@ def _scan(selected=None, scheduled=False, client=None):
         raise ScanError("没有足够历史数据，未发布扫描结果")
     record.update(date=day, start=iso(days[0]), scanned_at=datetime.now(SHANGHAI).isoformat(timespec="seconds"))
     publish(record)
-    return dict(date=day, stocks_found=record["stock_count"], sectors_found=record["sector_count"])
+    return dict(date=day, stocks_found=record["stock_count"], sectors_found=record["sector_count"],
+                trends_found=len(record["trend"]["rows"]))
 
 
 def _execute(selected, scheduled):

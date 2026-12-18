@@ -69,9 +69,12 @@ class IndexSignalsTests(unittest.TestCase):
             return []
 
         captured = {}
-        with patch.object(core, "INDICES", {"000001.SH": {"name": "上证指数"}}), \
+        bars = make_frame()
+        observed_at = bars["time"].iloc[-1].to_pydatetime().replace(hour=17, tzinfo=core.CHINA)
+        with patch.object(core, "_china_now", return_value=observed_at), \
+                patch.object(core, "INDICES", {"000001.SH": {"name": "上证指数"}}), \
                 patch.object(core, "DETECTORS", [("test_detector", detector)]), \
-                patch.object(core, "get_index_frame", return_value=make_frame()), \
+                patch.object(core, "get_index_frame", return_value=bars), \
                 patch.object(core, "load_signals_data", return_value={"signals": []}), \
                 patch.object(core, "save_signals_data", side_effect=lambda data: captured.update(data)):
             result = core.run_scan()

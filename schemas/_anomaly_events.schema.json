@@ -23,6 +23,141 @@
       }
     }},
     "sectors":{"type":"array","items":{"type":"object","required":["sector","count","aligned","median","percentile"]}},
+    "trend": {
+      "type": "object",
+      "required": [
+        "version",
+        "eligible",
+        "rows"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "enum": [1]
+        },
+        "eligible": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "name",
+              "sector",
+              "start",
+              "quiet_start",
+              "quiet_end",
+              "score",
+              "return3",
+              "quiet_return",
+              "quiet_ratio",
+              "concentration",
+              "efficiency",
+              "return5",
+              "return10",
+              "amount_ratio",
+              "direction",
+              "aligned",
+              "daily"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "sector": {
+                "type": "string"
+              },
+              "start": {
+                "type": "string",
+                "pattern": "^\\d{8}$"
+              },
+              "quiet_start": {
+                "type": "string",
+                "pattern": "^\\d{8}$"
+              },
+              "quiet_end": {
+                "type": "string",
+                "pattern": "^\\d{8}$"
+              },
+              "score": {
+                "type": "number"
+              },
+              "return3": {
+                "type": "number"
+              },
+              "quiet_return": {
+                "type": "number"
+              },
+              "quiet_ratio": {
+                "type": "number"
+              },
+              "concentration": {
+                "type": "number"
+              },
+              "efficiency": {
+                "type": "number"
+              },
+              "return5": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "return10": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "amount_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "up",
+                  "down"
+                ]
+              },
+              "aligned": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 3
+              },
+              "daily": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "date",
+                    "change"
+                  ],
+                  "properties": {
+                    "date": {
+                      "type": "string",
+                      "pattern": "^\\d{8}$"
+                    },
+                    "change": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "study_days":{"type":"integer"},
     "study":{"type":"array","items":{"type":"object","required":["tag","periods"]}}
   }

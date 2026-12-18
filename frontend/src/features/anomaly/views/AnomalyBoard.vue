@@ -3,7 +3,7 @@
     <header>
       <div>
         <h1>异动观察</h1>
-        <p>收盘日线 · 全市场扫描 · 同行业对照</p>
+        <p>收盘日线 · 全市场扫描</p>
       </div>
       <div class="tools">
         <select aria-label="扫描记录" v-model="chosen" @change="loadDay">
@@ -32,6 +32,21 @@
     <p v-if="loading || initializing" class="empty">读取扫描记录…</p>
     <section v-else-if="!record" class="panel empty">暂无扫描记录。{{ canWrite ? '点击「扫描最新」生成第一份观察。' : '等待管理员完成首次扫描。' }}</section>
     <template v-else>
+      <nav v-if="record.trend" class="tools modes" aria-label="观察方式">
+        <button :aria-pressed="showTrend" @click="mode = 'trend'">趋势初现</button>
+        <button :aria-pressed="!showTrend" @click="mode = 'daily'">单日异动</button>
+      </nav>
+      <p v-else-if="!legacy" class="manual">本档案没有「趋势初现」结果。{{ canWrite ? '可重新扫描该交易日生成。' : '' }}</p>
+      <TrendBoard v-if="showTrend" :key="record.date" :snapshot="record.trend">
+        <template #default="{ row }">
+          <div class="tools">
+            <router-link v-if="tracked.has(row.code)" :to="'/stock/' + row.code">查看个股 →</router-link>
+            <button v-else-if="canWrite" :disabled="!!adding" @click="add(row.code)">加入看板</button>
+            <span v-else>尚未加入看板</span>
+          </div>
+        </template>
+      </TrendBoard>
+      <template v-else>
       <div v-if="legacy" class="alert">
         旧版档案 · {{ record.date }} · 仅展示历史入选记录与当时信号。旧评分和板块均值不参与新统计。
       </div>
@@ -129,6 +144,7 @@
         </div>
         <p v-else>暂无已走完观察期的同版本样本。</p>
       </details>
+      </template>
     </template>
   </div>
 </template>
@@ -139,10 +155,12 @@ import api from '../../../api.js'
 import auth from '../../../composables/useAuth.js'
 import { usePersistentRef, useScrollRestore } from '../../../composables/useSession.js'
 import EventEvidence from '../EventEvidence.vue'
+import TrendBoard from '../TrendBoard.vue'
 
 const canWrite = auth.canWrite
 const persist = (key, initial = '') => usePersistentRef('observation:' + key, initial)
 const chosen = persist('date')
+const mode = persist('mode', 'trend')
 const scope = persist('scope', 'all')
 const sort = persist('sort', 'mine')
 const tag = persist('tag')
@@ -168,6 +186,7 @@ const progress = ref('')
 const busy = ref(false)
 const notice = ref('')
 const unavailable = ref([])
+const showTrend = computed(() => !!record.value?.trend && mode.value !== 'daily')
 const legacy = computed(() => record.value?.version === 1)
 const stocks = computed(() => record.value?.stocks || [])
 const tags = computed(() => [...new Set(stocks.value.flatMap(s => s.tags || []))])
@@ -235,6 +254,7 @@ async function refresh(latest = false, day = '') {
   } catch (e) { loading.value = false; error.value = e.message }
 }
 async function jump(day, code) {
+  mode.value = 'daily'
   reset()
   chosen.value = 'day:' + day
   query.value = code
@@ -320,6 +340,7 @@ button:not(.primary),select,input { color:#c5d4e8; background:#101b2d; border:1p
 button:not(.primary):hover,button[aria-pressed=true] { border-color:#4074ad; color:#9dccff; background:#193452; }
 button.primary { background:#2868c4; }
 input[type=search] { width:142px; }
+.modes { margin:14px 0; }
 .manual,.method { margin:10px 0; font-size:12px; }
 summary { color:#99bce3; cursor:pointer; padding:5px 0; }
 .manual small { margin-left:8px; }

@@ -109,6 +109,9 @@ data/
 23. **薄内核 + 共享领域 + 功能模块（2026-10-13）** — 系统采用模块化单体：稳定且无业务语义的数据安全、权限、配置和调度能力进入薄 `core`；股票与行情作为跨页面共享领域；回测、分析、异动、持仓等保持模块自治。`core` 不得导入业务模块，每种数据文件只能有一个写入所有者。看板和股票详情最后迁移。完整规则见 `docs/what/kernel-and-feature-architecture.md`。
 
 24. **异动观察（2026-12-17）** — 新版主流程在 `backend/modules/anomaly/{market,events,observation}.py`，分别负责按日行情缓存、统计检测与原子发布。异动扫描优先读取环境变量，仅在 Tushare 返回 40101 时改用本机 `data/_secrets.json` 中不同的 Token 重试，不更改系统环境。日线缓存 `data/_anomaly_cache/YYYYMMDD.csv` 可重建，日频事件 `data/_anomaly_events/YYYY-MM-DD.json` 按版本 2 保存，旧评分 `data/_anomalies.json` 单独读取。使用完整市场截面计算行业指标，价格、成交额和同行超额分开呈现。事件研究只读取此前已完成的新版记录，允许零事件日。详见 `docs/what/stock-schema.md`。
+25. **趋势初现（2026-12-18）** — 异动观察新增默认页签；平静基准、前三日延续和强度抑制由 `backend/modules/anomaly/trend.py` 独立计算。快照兼容旧格式，不另起任务、不接入 Clio、不改原单日规则。5/10 日仅对照。
+
+26. **指数信号（2026-12-18）** — 「市场 → 指数信号」以服务端同日行情和覆盖状态为准；首屏显示最新观察、历史研究下沉，六种触发规则不变。不得把旧缓存、补录或未到期窗口当成实时命中。见 docs/what/index-signals.md。
 
 ## 登录与权限（2026-08-11 新增）
 

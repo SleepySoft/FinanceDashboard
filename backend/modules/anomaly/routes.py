@@ -71,7 +71,8 @@ def add_anomaly_to_dashboard(code: str, date: str = "latest", legacy: bool = Fal
     if os.path.exists(os.path.join(REPORTS_DIR, code, "meta.json")):
         return {"status": "exists", "code": code}
     snapshot = get_anomalies_by_date(date, legacy)
-    stock = next((s for s in snapshot["stocks"] if s.get("code") == code), None)
+    candidates = snapshot["stocks"] + snapshot.get("trend", {}).get("rows", [])
+    stock = next((s for s in candidates if s.get("code") == code), None)
     if not stock:
         raise HTTPException(404, "扫描记录中没有该股票")
     name, sector = stock.get("name") or code, stock.get("sector") or ""
