@@ -6,7 +6,8 @@
     "valuation": "green",
     "timing": "yellow",
     "risk": "yellow",
-    "verdict": "yellow"
+    "verdict": "yellow",
+    "unread": true
   },
   "price_marks": [
     {

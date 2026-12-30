@@ -1,7 +1,7 @@
 {
   "tags": {
     "watchlist": false,
-    "unread": false,
+    "unread": true,
     "overall": "red",
     "quality": "red",
     "valuation": "red",

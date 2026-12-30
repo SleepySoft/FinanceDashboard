@@ -3,10 +3,11 @@
     "overall": "green",
     "watchlist": false,
     "quality": "green",
-    "valuation": "green",
+    "valuation": "yellow",
     "timing": "green",
     "risk": "yellow",
-    "verdict": "yellow"
+    "verdict": "yellow",
+    "unread": true
   },
   "price_marks": [
     {

@@ -4,9 +4,10 @@
     "watchlist": false,
     "quality": "yellow",
     "valuation": "yellow",
-    "timing": "yellow",
+    "timing": "red",
     "risk": "yellow",
-    "verdict": "none"
+    "verdict": "none",
+    "unread": true
   },
   "price_marks": [
     {

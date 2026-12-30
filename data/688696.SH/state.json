@@ -2,13 +2,14 @@
   "industry": "智能投影/消费电子",
   "added_date": "2026-09-07",
   "tags": {
-    "watchlist": false,
     "overall": "yellow",
+    "watchlist": true,
     "quality": "yellow",
     "valuation": "yellow",
-    "timing": "yellow",
+    "timing": "red",
     "risk": "yellow",
-    "verdict": "none"
+    "verdict": "yellow",
+    "unread": true
   },
   "status": "no_interest",
   "price_marks": [],

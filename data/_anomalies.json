@@ -138895,6 +138895,13 @@
       "stock_count": 0,
       "sector_count": 0,
       "scanned_at": "2026-12-17T07:34:22.847310+00:00"
+    },
+    "2026-12-17": {
+      "stocks": [],
+      "sectors": [],
+      "stock_count": 0,
+      "sector_count": 0,
+      "scanned_at": "2026-12-18T07:36:21.958072+00:00"
     }
   },
   "weekly": {
@@ -139311,6 +139318,10 @@
       "top_stocks": [],
       "daily_breakdown": {
         "2026-12-16": {
+          "stock_count": 0,
+          "sector_count": 0
+        },
+        "2026-12-17": {
           "stock_count": 0,
           "sector_count": 0
         }

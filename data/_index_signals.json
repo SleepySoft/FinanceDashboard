@@ -3,99 +3,105 @@
   "indices": {
     "000001.SH": {
       "name": "上证指数",
-      "close": 3648.37,
-      "pct": -0.43,
-      "rsi6": 83.9,
-      "dif": -13.02,
-      "date": "2026-12-04",
+      "close": 3624.26,
+      "pct": 0.12,
+      "rsi6": 41.4,
+      "dif": -4.39,
+      "date": "2026-12-21",
       "regime": {
-        "close": 3648.37,
-        "ma60": 3730.96,
-        "ma250": 3946.36,
+        "close": 3624.26,
+        "ma60": 3678.69,
+        "ma250": 3934.64,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
-      }
+      },
+      "verified_at": "2026-12-22T12:30:22.985357+08:00"
     },
     "399001.SZ": {
       "name": "深证成指",
-      "close": 10971.23,
-      "pct": -0.58,
-      "rsi6": 82.3,
-      "dif": -167.47,
-      "date": "2026-12-04",
+      "close": 10833.03,
+      "pct": 1.03,
+      "rsi6": 72.5,
+      "dif": -83.61,
+      "date": "2026-12-21",
       "regime": {
-        "close": 10971.23,
-        "ma60": 11901.33,
-        "ma250": 13789.52,
+        "close": 10833.03,
+        "ma60": 11383.9,
+        "ma250": 13687.42,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
-      }
+      },
+      "verified_at": "2026-12-22T12:30:22.985357+08:00"
     },
     "399006.SZ": {
       "name": "创业板指",
-      "close": 2388.01,
-      "pct": 3.63,
-      "rsi6": 35.6,
-      "dif": -56.38,
-      "date": "2026-12-10",
+      "close": 2365.32,
+      "pct": 1.15,
+      "rsi6": 73.1,
+      "dif": -37.68,
+      "date": "2026-12-21",
       "regime": {
-        "close": 2388.01,
-        "ma60": 2700.28,
-        "ma250": 3330.71,
+        "close": 2365.32,
+        "ma60": 2586.5,
+        "ma250": 3309.0,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
-      }
+      },
+      "verified_at": "2026-12-22T12:30:22.985357+08:00"
     },
     "000300.SH": {
       "name": "沪深300",
-      "close": 4043.61,
-      "pct": -0.4,
-      "rsi6": 75.1,
-      "dif": -19.64,
-      "date": "2026-12-04",
+      "close": 3987.46,
+      "pct": -0.08,
+      "rsi6": 45.8,
+      "dif": -19.35,
+      "date": "2026-12-21",
       "regime": {
-        "close": 4043.61,
-        "ma60": 4199.18,
-        "ma250": 4582.66,
+        "close": 3987.46,
+        "ma60": 4103.13,
+        "ma250": 4558.12,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
-      }
+      },
+      "verified_at": "2026-12-22T12:30:22.985357+08:00"
     },
     "000688.SH": {
       "name": "科创50",
-      "close": 1364.92,
-      "pct": 2.75,
-      "rsi6": 34.3,
-      "dif": 13.88,
-      "date": "2026-12-08",
+      "close": 1329.98,
+      "pct": -1.04,
+      "rsi6": 30.8,
+      "dif": 9.19,
+      "date": "2026-12-21",
       "regime": {
-        "close": 1364.92,
-        "ma60": 1380.68,
-        "ma250": 1530.18,
+        "close": 1329.98,
+        "ma60": 1345.73,
+        "ma250": 1530.97,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
-      }
+      },
+      "verified_at": "2026-12-22T12:30:22.985357+08:00"
     },
     "000016.SH": {
       "name": "上证50",
-      "close": 2799.15,
-      "pct": -0.84,
-      "rsi6": 8.3,
-      "dif": 9.25,
-      "date": "2026-12-11",
+      "close": 2766.18,
+      "pct": -0.59,
+      "rsi6": 19.1,
+      "dif": -4.17,
+      "date": "2026-12-21",
       "regime": {
-        "close": 2799.15,
-        "ma60": 2800.25,
-        "ma250": 2924.85,
+        "close": 2766.18,
+        "ma60": 2792.36,
+        "ma250": 2919.8,
         "close_vs_ma60": "below",
         "ma60_slope": "down",
         "close_vs_ma250": "below"
-      }
+      },
+      "verified_at": "2026-12-22T12:30:22.985357+08:00"
     }
   },
   "signals": [
@@ -18387,12 +18393,16 @@
       "outcome": {
         "fwd5": -4.08,
         "fwd10": -6.42,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -4.9,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-09T06:40:33.854711+00:00"
@@ -18470,12 +18480,16 @@
       "outcome": {
         "fwd5": -2.47,
         "fwd10": -3.15,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -0.66,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-10T02:40:53.191594+00:00"
@@ -18511,12 +18525,16 @@
       "outcome": {
         "fwd5": -5.34,
         "fwd10": -7.28,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -4.21,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-10T02:40:53.221645+00:00"
@@ -18552,12 +18570,16 @@
       "outcome": {
         "fwd5": -5.34,
         "fwd10": -7.28,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -4.21,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-10T02:40:53.224689+00:00"
@@ -18677,12 +18699,16 @@
       "outcome": {
         "fwd5": -2.56,
         "fwd10": -2.35,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -1.12,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-10T02:40:53.288863+00:00"
@@ -18886,12 +18912,16 @@
       "outcome": {
         "fwd5": -3.46,
         "fwd10": 5.2,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 5.34,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": false
-        }
+          "10": false,
+          "20": false
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-13T02:42:00.072721+00:00"
@@ -18927,12 +18957,16 @@
       "outcome": {
         "fwd5": -2.13,
         "fwd10": 0.38,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 0.83,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": false
-        }
+          "10": false,
+          "20": false
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-17T02:43:23.963612+00:00"
@@ -18968,12 +19002,16 @@
       "outcome": {
         "fwd5": 0.93,
         "fwd10": 11.6,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 9.84,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
-        }
+          "10": false,
+          "20": false
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-17T02:43:24.089019+00:00"
@@ -19009,12 +19047,16 @@
       "outcome": {
         "fwd5": 2.37,
         "fwd10": 14.45,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 10.04,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
-        }
+          "10": false,
+          "20": false
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-17T02:43:24.089659+00:00"
@@ -19050,12 +19092,16 @@
       "outcome": {
         "fwd5": 0.22,
         "fwd10": 2.48,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 0.35,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
-        }
+          "10": false,
+          "20": false
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-17T02:43:24.119690+00:00"
@@ -19091,12 +19137,16 @@
       "outcome": {
         "fwd5": -4.96,
         "fwd10": 12.1,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 7.68,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": false
-        }
+          "10": false,
+          "20": false
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-18T02:43:47.074168+00:00"
@@ -19132,12 +19182,16 @@
       "outcome": {
         "fwd5": -0.46,
         "fwd10": 2.8,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 0.47,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": false
-        }
+          "10": false,
+          "20": false
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-18T02:43:47.104616+00:00"
@@ -19172,12 +19226,16 @@
       "outcome": {
         "fwd5": -4.72,
         "fwd10": 5.13,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 2.17,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-20T02:44:43.349276+00:00"
@@ -19212,12 +19270,16 @@
       "outcome": {
         "fwd5": 5.44,
         "fwd10": 6.97,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 4.55,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-20T02:44:43.349924+00:00"
@@ -19252,12 +19314,16 @@
       "outcome": {
         "fwd5": -4.51,
         "fwd10": 8.73,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 3.19,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-20T02:44:43.382800+00:00"
@@ -19292,12 +19358,16 @@
       "outcome": {
         "fwd5": 10.48,
         "fwd10": 10.63,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 5.71,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-20T02:44:43.383423+00:00"
@@ -19333,12 +19403,16 @@
       "outcome": {
         "fwd5": 1.75,
         "fwd10": 1.32,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": -0.12,
+        "settled": true,
         "hits": {
           "5": false,
-          "10": false
-        }
+          "10": false,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-20T02:44:43.470449+00:00"
@@ -19373,12 +19447,16 @@
       "outcome": {
         "fwd5": 6.33,
         "fwd10": 0.92,
-        "fwd20": null,
-        "settled": false,
+        "fwd20": 3.73,
+        "settled": true,
         "hits": {
           "5": true,
-          "10": true
-        }
+          "10": true,
+          "20": true
+        },
+        "verified_horizons": [
+          20
+        ]
       },
       "source": "live",
       "created_at": "2026-11-23T06:45:44.470772+00:00"
@@ -19413,12 +19491,16 @@
       },
       "outcome": {
         "fwd5": 1.45,
-        "fwd10": null,
+        "fwd10": -1.2,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": false
-        }
+          "5": false,
+          "10": true
+        },
+        "verified_horizons": [
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-11-27T10:48:04.628569+00:00"
@@ -19452,12 +19534,16 @@
       },
       "outcome": {
         "fwd5": 1.45,
-        "fwd10": null,
+        "fwd10": -1.2,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": true
-        }
+          "5": true,
+          "10": false
+        },
+        "verified_horizons": [
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-11-27T10:48:04.650593+00:00"
@@ -19531,11 +19617,18 @@
         "direction": "bullish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -2.01,
+        "fwd10": -1.14,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": false,
+          "10": false
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-11-30T02:48:56.345524+00:00"
@@ -19569,11 +19662,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -4.97,
+        "fwd10": -3.63,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-11-30T02:48:56.358116+00:00"
@@ -19607,11 +19707,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -4.97,
+        "fwd10": -3.63,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-11-30T02:48:56.361034+00:00"
@@ -19646,12 +19753,16 @@
       },
       "outcome": {
         "fwd5": -9.48,
-        "fwd10": null,
+        "fwd10": -8.64,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": true
-        }
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-11-30T02:48:56.395107+00:00"
@@ -19686,12 +19797,16 @@
       },
       "outcome": {
         "fwd5": -6.58,
-        "fwd10": null,
+        "fwd10": -6.25,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": true
-        }
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-11-30T02:48:56.460616+00:00"
@@ -19725,11 +19840,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -0.37,
+        "fwd10": -0.7,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-01T02:49:31.963164+00:00"
@@ -19763,11 +19885,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -2.12,
+        "fwd10": -2.09,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-01T02:49:31.995386+00:00"
@@ -19802,12 +19931,16 @@
       },
       "outcome": {
         "fwd5": -5.4,
-        "fwd10": null,
+        "fwd10": -5.67,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": true
-        }
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-01T02:49:32.028326+00:00"
@@ -19841,11 +19974,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -1.68,
+        "fwd10": -2.23,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-01T02:49:32.061033+00:00"
@@ -19880,12 +20020,16 @@
       },
       "outcome": {
         "fwd5": -0.49,
-        "fwd10": null,
+        "fwd10": -2.03,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": true
-        }
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-01T02:49:32.091923+00:00"
@@ -19920,12 +20064,16 @@
       },
       "outcome": {
         "fwd5": -0.54,
-        "fwd10": null,
+        "fwd10": -2.16,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": true
-        }
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-02T06:50:02.795702+00:00"
@@ -19959,11 +20107,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -0.31,
+        "fwd10": -1.31,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-03T02:50:21.601857+00:00"
@@ -19996,11 +20151,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -0.31,
+        "fwd10": -1.31,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-03T02:50:21.611807+00:00"
@@ -20034,11 +20196,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -2.18,
+        "fwd10": -2.01,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-03T02:50:21.634328+00:00"
@@ -20073,12 +20242,16 @@
       },
       "outcome": {
         "fwd5": -3.1,
-        "fwd10": null,
+        "fwd10": -3.98,
         "fwd20": null,
         "settled": false,
         "hits": {
-          "5": true
-        }
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-03T02:50:21.667145+00:00"
@@ -20112,11 +20285,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -1.06,
+        "fwd10": -1.66,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-03T02:50:21.699323+00:00"
@@ -20150,11 +20330,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": 0.28,
+        "fwd10": -3.11,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": false,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-03T02:50:21.730092+00:00"
@@ -20188,11 +20375,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": -1.58,
+        "fwd10": -0.67,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": true,
+          "10": true
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-10T02:53:44.091281+00:00"
@@ -20226,11 +20420,18 @@
         "direction": "bearish"
       },
       "outcome": {
-        "fwd5": null,
-        "fwd10": null,
+        "fwd5": 0.94,
+        "fwd10": 2.79,
         "fwd20": null,
         "settled": false,
-        "hits": {}
+        "hits": {
+          "5": false,
+          "10": false
+        },
+        "verified_horizons": [
+          5,
+          10
+        ]
       },
       "source": "live",
       "created_at": "2026-12-10T02:53:44.091904+00:00"
@@ -20264,17 +20465,400 @@
         "direction": "bearish"
       },
       "outcome": {
+        "fwd5": -0.29,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {
+          "5": true
+        },
+        "verified_horizons": [
+          5
+        ]
+      },
+      "source": "live",
+      "created_at": "2026-12-10T02:53:44.092511+00:00"
+    },
+    {
+      "code": "000001.SH",
+      "date": "2026-12-07",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 3602.34,
+        "ma60": 3724.98
+      },
+      "regime": {
+        "close": 3600.62,
+        "ma60": 3724.98,
+        "ma250": 3945.17,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 3600.62,
+      "id": "sig_57a470fa21",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
         "fwd5": null,
         "fwd10": null,
         "fwd20": null,
         "settled": false,
         "hits": {}
       },
-      "source": "live",
-      "created_at": "2026-12-10T02:53:44.092511+00:00"
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "399001.SZ",
+      "date": "2026-12-04",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 10779.41,
+        "ma60": 11896.83
+      },
+      "regime": {
+        "close": 10701.06,
+        "ma60": 11896.83,
+        "ma250": 13788.44,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 10701.06,
+      "id": "sig_7eef4735c2",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "399001.SZ",
+      "date": "2026-12-07",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 10752.09,
+        "ma60": 11848.2
+      },
+      "regime": {
+        "close": 10599.24,
+        "ma60": 11848.2,
+        "ma250": 13779.73,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 10599.24,
+      "id": "sig_73d013f2b2",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "000300.SH",
+      "date": "2026-12-04",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 4012.65,
+        "ma60": 4198.55
+      },
+      "regime": {
+        "close": 4005.79,
+        "ma60": 4198.55,
+        "ma250": 4582.5,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 4005.79,
+      "id": "sig_eec0a3ebbf",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "000300.SH",
+      "date": "2026-12-07",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 4009.55,
+        "ma60": 4189.31
+      },
+      "regime": {
+        "close": 3994.11,
+        "ma60": 4189.31,
+        "ma250": 4580.52,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 3994.11,
+      "id": "sig_7875c89975",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "000300.SH",
+      "date": "2026-12-11",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 4000.62,
+        "ma60": 4152.01
+      },
+      "regime": {
+        "close": 3989.75,
+        "ma60": 4152.01,
+        "ma250": 4572.04,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 3989.75,
+      "id": "sig_f9e1f0572a",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "000300.SH",
+      "date": "2026-12-15",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 4002.28,
+        "ma60": 4135.33
+      },
+      "regime": {
+        "close": 3991.33,
+        "ma60": 4135.33,
+        "ma250": 4567.66,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 3991.33,
+      "id": "sig_176b54a7f9",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-12-21",
+      "detector": "bear_alignment",
+      "direction": "bearish",
+      "strength": 0.7,
+      "detail": {
+        "ma20": 1336.68,
+        "ma60": 1345.73
+      },
+      "regime": {
+        "close": 1329.98,
+        "ma60": 1345.73,
+        "ma250": 1530.97,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1329.98,
+      "id": "sig_2d3ded638d",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "000688.SH",
+      "date": "2026-12-18",
+      "detector": "macd_cross",
+      "direction": "bearish",
+      "strength": 0.5,
+      "detail": {
+        "dif": 11.11
+      },
+      "regime": {
+        "close": 1343.9,
+        "ma60": 1351.11,
+        "ma250": 1531.04,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 1343.9,
+      "id": "sig_ba63ac773e",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
+    },
+    {
+      "code": "000016.SH",
+      "date": "2026-12-14",
+      "detector": "macd_cross",
+      "direction": "bearish",
+      "strength": 0.5,
+      "detail": {
+        "dif": 7.16
+      },
+      "regime": {
+        "close": 2795.67,
+        "ma60": 2799.05,
+        "ma250": 2924.12,
+        "close_vs_ma60": "below",
+        "ma60_slope": "down",
+        "close_vs_ma250": "below"
+      },
+      "price_at_signal": 2795.67,
+      "id": "sig_7b6b3b9df2",
+      "prediction": {
+        "horizons": [
+          5,
+          10,
+          20
+        ],
+        "direction": "bearish"
+      },
+      "outcome": {
+        "fwd5": null,
+        "fwd10": null,
+        "fwd20": null,
+        "settled": false,
+        "hits": {}
+      },
+      "source": "retrospective",
+      "created_at": "2026-12-22T12:30:22.985357+08:00"
     }
   ],
-  "last_scan": "2026-12-17T04:45:49.837949+00:00",
+  "last_scan": "2026-12-22T04:30:25.159811+00:00",
   "verdicts": [
     {
       "detector": "shrinking_rally",
@@ -20411,8 +20995,204 @@
   ],
   "events": [
     {
+      "trough_date": "2026-12-14",
+      "worst_ret10": -6.25,
+      "association_days": 30,
+      "includes_same_day": true,
+      "indices": [
+        "创业板指 -5.2%",
+        "科创50 -6.25%"
+      ],
+      "warnings": [
+        {
+          "date": "2026-11-16",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 28,
+          "move_to_trough": 9.84,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-17T02:43:24.089019+00:00",
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-11-17",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 27,
+          "move_to_trough": 10.88,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-17T02:43:24.089659+00:00",
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-11-18",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 26,
+          "move_to_trough": 8.56,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-18T02:43:47.074168+00:00",
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-11-30",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -4.2,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-30T02:48:56.395107+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-11-30",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 14,
+          "move_to_trough": -1.58,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-30T02:48:56.460616+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-12-01",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -7.67,
+          "source": "legacy_same_day",
+          "created_at": "2026-12-01T02:49:32.028326+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-12-01",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 13,
+          "move_to_trough": -4.62,
+          "source": "legacy_same_day",
+          "created_at": "2026-12-01T02:49:32.091923+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-12-03",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 11,
+          "move_to_trough": -6.85,
+          "source": "legacy_same_day",
+          "created_at": "2026-12-03T02:50:21.667145+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-12-03",
+          "code": "000688.SH",
+          "name": "科创50",
+          "detector": "shrinking_rally",
+          "direction": "bearish",
+          "days_before": 11,
+          "move_to_trough": -4.71,
+          "source": "legacy_same_day",
+          "created_at": "2026-12-03T02:50:21.730092+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-12-04",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 10,
+          "move_to_trough": -1.34,
+          "source": "legacy_retrospective",
+          "created_at": "2026-12-10T02:53:44.091281+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-12-07",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 7,
+          "move_to_trough": 0.94,
+          "source": "legacy_retrospective",
+          "created_at": "2026-12-10T02:53:44.091904+00:00",
+          "verdict": "miss"
+        },
+        {
+          "date": "2026-12-08",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "bear_alignment",
+          "direction": "bearish",
+          "days_before": 6,
+          "move_to_trough": -0.57,
+          "source": "legacy_retrospective",
+          "created_at": "2026-12-10T02:53:44.092511+00:00",
+          "verdict": "hit"
+        }
+      ],
+      "noise": [
+        {
+          "date": "2026-11-19",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 25,
+          "move_to_trough": 1.28,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-20T02:44:43.382800+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-11-20",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "rsi6_extreme",
+          "direction": "bullish",
+          "days_before": 24,
+          "move_to_trough": 3.88,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-20T02:44:43.383423+00:00",
+          "verdict": "hit"
+        },
+        {
+          "date": "2026-11-23",
+          "code": "399006.SZ",
+          "name": "创业板指",
+          "detector": "macd_cross",
+          "direction": "bullish",
+          "days_before": 21,
+          "move_to_trough": 2.17,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-23T06:45:44.470772+00:00",
+          "verdict": "hit"
+        }
+      ]
+    },
+    {
       "trough_date": "2026-11-25",
       "worst_ret10": -15.1,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "上证指数 -5.55%",
         "创业板指 -15.1%",
@@ -20428,6 +21208,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -5.91,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-05T02:38:42.633322+00:00",
           "verdict": "hit"
         },
         {
@@ -20438,6 +21220,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -12.07,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.798578+00:00",
           "verdict": "hit"
         },
         {
@@ -20448,6 +21232,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -14.93,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.832064+00:00",
           "verdict": "hit"
         },
         {
@@ -20458,6 +21244,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -7.81,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.899709+00:00",
           "verdict": "hit"
         },
         {
@@ -20468,6 +21256,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -4.73,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.769403+00:00",
           "verdict": "hit"
         },
         {
@@ -20478,6 +21268,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -9.75,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.799216+00:00",
           "verdict": "hit"
         },
         {
@@ -20488,6 +21280,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -11.42,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.832656+00:00",
           "verdict": "hit"
         },
         {
@@ -20498,6 +21292,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -5.35,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.900321+00:00",
           "verdict": "hit"
         },
         {
@@ -20508,6 +21304,8 @@
           "direction": "bearish",
           "days_before": 16,
           "move_to_trough": -9.66,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-09T06:40:33.854711+00:00",
           "verdict": "hit"
         },
         {
@@ -20518,6 +21316,8 @@
           "direction": "bearish",
           "days_before": 16,
           "move_to_trough": -5.82,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-09T06:40:33.947889+00:00",
           "verdict": "hit"
         },
         {
@@ -20528,6 +21328,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -5.29,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.191594+00:00",
           "verdict": "hit"
         },
         {
@@ -20538,6 +21340,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -10.33,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.221645+00:00",
           "verdict": "hit"
         },
         {
@@ -20548,6 +21352,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -10.33,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.224689+00:00",
           "verdict": "hit"
         },
         {
@@ -20558,6 +21364,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -12.73,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.255087+00:00",
           "verdict": "hit"
         },
         {
@@ -20568,6 +21376,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -12.73,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.258142+00:00",
           "verdict": "hit"
         },
         {
@@ -20578,6 +21388,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -7.02,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.318678+00:00",
           "verdict": "hit"
         },
         {
@@ -20588,6 +21400,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -7.02,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.322356+00:00",
           "verdict": "hit"
         },
         {
@@ -20598,6 +21412,8 @@
           "direction": "bearish",
           "days_before": 14,
           "move_to_trough": -15.18,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-11T06:41:19.097799+00:00",
           "verdict": "hit"
         },
         {
@@ -20608,6 +21424,8 @@
           "direction": "bearish",
           "days_before": 12,
           "move_to_trough": -9.92,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-13T02:42:00.072721+00:00",
           "verdict": "hit"
         },
         {
@@ -20618,6 +21436,8 @@
           "direction": "bearish",
           "days_before": 9,
           "move_to_trough": -3.5,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-17T02:43:23.963612+00:00",
           "verdict": "hit"
         },
         {
@@ -20628,6 +21448,8 @@
           "direction": "bearish",
           "days_before": 9,
           "move_to_trough": -2.27,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-17T02:43:24.089019+00:00",
           "verdict": "hit"
         },
         {
@@ -20638,6 +21460,8 @@
           "direction": "bearish",
           "days_before": 8,
           "move_to_trough": -1.35,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-17T02:43:24.089659+00:00",
           "verdict": "hit"
         },
         {
@@ -20648,6 +21472,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -3.41,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-18T02:43:47.074168+00:00",
           "verdict": "hit"
         }
       ],
@@ -20660,6 +21486,8 @@
           "direction": "bullish",
           "days_before": 21,
           "move_to_trough": -5.69,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-05T02:38:42.653669+00:00",
           "verdict": "miss"
         },
         {
@@ -20670,6 +21498,8 @@
           "direction": "bullish",
           "days_before": 21,
           "move_to_trough": -11.02,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.821505+00:00",
           "verdict": "miss"
         },
         {
@@ -20680,6 +21510,8 @@
           "direction": "bullish",
           "days_before": 20,
           "move_to_trough": -9.96,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-05T02:38:42.776533+00:00",
           "verdict": "miss"
         },
         {
@@ -20690,6 +21522,8 @@
           "direction": "bullish",
           "days_before": 20,
           "move_to_trough": -14.93,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.857342+00:00",
           "verdict": "miss"
         },
         {
@@ -20700,6 +21534,8 @@
           "direction": "bullish",
           "days_before": 6,
           "move_to_trough": -4.69,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-20T02:44:43.349276+00:00",
           "verdict": "miss"
         },
         {
@@ -20710,6 +21546,8 @@
           "direction": "bullish",
           "days_before": 6,
           "move_to_trough": -4.79,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-20T02:44:43.382800+00:00",
           "verdict": "miss"
         },
         {
@@ -20720,6 +21558,8 @@
           "direction": "bullish",
           "days_before": 5,
           "move_to_trough": -2.37,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-20T02:44:43.349924+00:00",
           "verdict": "miss"
         },
         {
@@ -20730,6 +21570,8 @@
           "direction": "bullish",
           "days_before": 5,
           "move_to_trough": -2.34,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-20T02:44:43.383423+00:00",
           "verdict": "miss"
         },
         {
@@ -20740,6 +21582,8 @@
           "direction": "bullish",
           "days_before": 2,
           "move_to_trough": -3.95,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-23T06:45:44.470772+00:00",
           "verdict": "miss"
         }
       ]
@@ -20747,6 +21591,8 @@
     {
       "trough_date": "2026-11-16",
       "worst_ret10": -5.64,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "创业板指 -5.64%"
       ],
@@ -20759,6 +21605,8 @@
           "direction": "bearish",
           "days_before": 11,
           "move_to_trough": -9.61,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.832064+00:00",
           "verdict": "hit"
         },
         {
@@ -20769,6 +21617,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -5.89,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.832656+00:00",
           "verdict": "hit"
         },
         {
@@ -20779,6 +21629,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -7.28,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.255087+00:00",
           "verdict": "hit"
         },
         {
@@ -20789,6 +21641,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -7.28,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-10T02:40:53.258142+00:00",
           "verdict": "hit"
         },
         {
@@ -20799,6 +21653,8 @@
           "direction": "bearish",
           "days_before": 5,
           "move_to_trough": -9.88,
+          "source": "legacy_same_day",
+          "created_at": "2026-11-11T06:41:19.097799+00:00",
           "verdict": "hit"
         }
       ],
@@ -20811,6 +21667,8 @@
           "direction": "bullish",
           "days_before": 28,
           "move_to_trough": -15.52,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:31.941094+00:00",
           "verdict": "miss"
         },
         {
@@ -20821,6 +21679,8 @@
           "direction": "bullish",
           "days_before": 27,
           "move_to_trough": -15.3,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:31.941698+00:00",
           "verdict": "miss"
         },
         {
@@ -20831,6 +21691,8 @@
           "direction": "bullish",
           "days_before": 26,
           "move_to_trough": -14.39,
+          "source": "legacy_same_day",
+          "created_at": "2026-10-21T04:19:31.942296+00:00",
           "verdict": "miss"
         },
         {
@@ -20841,6 +21703,8 @@
           "direction": "bullish",
           "days_before": 25,
           "move_to_trough": -9.97,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-26T04:10:57.012566+00:00",
           "verdict": "miss"
         },
         {
@@ -20851,6 +21715,8 @@
           "direction": "bullish",
           "days_before": 11,
           "move_to_trough": -9.61,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.857342+00:00",
           "verdict": "miss"
         }
       ]
@@ -20858,6 +21724,8 @@
     {
       "trough_date": "2026-11-09",
       "worst_ret10": -6.81,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "创业板指 -6.81%"
       ],
@@ -20870,6 +21738,8 @@
           "direction": "bearish",
           "days_before": 4,
           "move_to_trough": -4.22,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.832064+00:00",
           "verdict": "hit"
         },
         {
@@ -20880,6 +21750,8 @@
           "direction": "bearish",
           "days_before": 3,
           "move_to_trough": -0.27,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.832656+00:00",
           "verdict": "hit"
         }
       ],
@@ -20892,6 +21764,8 @@
           "direction": "bullish",
           "days_before": 28,
           "move_to_trough": -17.05,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.116011+00:00",
           "verdict": "miss"
         },
         {
@@ -20902,6 +21776,8 @@
           "direction": "bullish",
           "days_before": 27,
           "move_to_trough": -14.74,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.116597+00:00",
           "verdict": "miss"
         },
         {
@@ -20912,6 +21788,8 @@
           "direction": "bullish",
           "days_before": 26,
           "move_to_trough": -14.24,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-16T04:18:00.081543+00:00",
           "verdict": "miss"
         },
         {
@@ -20922,6 +21800,8 @@
           "direction": "bullish",
           "days_before": 25,
           "move_to_trough": -11.66,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-16T04:18:00.082201+00:00",
           "verdict": "miss"
         },
         {
@@ -20932,6 +21812,8 @@
           "direction": "bullish",
           "days_before": 24,
           "move_to_trough": -11.32,
+          "source": "legacy_same_day",
+          "created_at": "2026-10-16T08:18:05.960555+00:00",
           "verdict": "miss"
         },
         {
@@ -20942,6 +21824,8 @@
           "direction": "bullish",
           "days_before": 21,
           "move_to_trough": -10.48,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:31.941094+00:00",
           "verdict": "miss"
         },
         {
@@ -20952,6 +21836,8 @@
           "direction": "bullish",
           "days_before": 20,
           "move_to_trough": -10.25,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:31.941698+00:00",
           "verdict": "miss"
         },
         {
@@ -20962,6 +21848,8 @@
           "direction": "bullish",
           "days_before": 19,
           "move_to_trough": -9.28,
+          "source": "legacy_same_day",
+          "created_at": "2026-10-21T04:19:31.942296+00:00",
           "verdict": "miss"
         },
         {
@@ -20972,6 +21860,8 @@
           "direction": "bullish",
           "days_before": 18,
           "move_to_trough": -4.59,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-26T04:10:57.012566+00:00",
           "verdict": "miss"
         },
         {
@@ -20982,6 +21872,8 @@
           "direction": "bullish",
           "days_before": 4,
           "move_to_trough": -4.22,
+          "source": "legacy_retrospective",
+          "created_at": "2026-11-08T02:40:10.857342+00:00",
           "verdict": "miss"
         }
       ]
@@ -20989,6 +21881,8 @@
     {
       "trough_date": "2026-11-03",
       "worst_ret10": -14.24,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "深证成指 -8.21%",
         "创业板指 -12.69%",
@@ -21005,6 +21899,8 @@
           "direction": "bullish",
           "days_before": 26,
           "move_to_trough": -13.82,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.080506+00:00",
           "verdict": "miss"
         },
         {
@@ -21015,6 +21911,8 @@
           "direction": "bullish",
           "days_before": 26,
           "move_to_trough": -21.24,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.114811+00:00",
           "verdict": "miss"
         },
         {
@@ -21025,6 +21923,8 @@
           "direction": "bullish",
           "days_before": 26,
           "move_to_trough": -20.95,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.181340+00:00",
           "verdict": "miss"
         },
         {
@@ -21035,6 +21935,8 @@
           "direction": "bullish",
           "days_before": 25,
           "move_to_trough": -13.96,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.081160+00:00",
           "verdict": "miss"
         },
         {
@@ -21045,6 +21947,8 @@
           "direction": "bullish",
           "days_before": 25,
           "move_to_trough": -21.41,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.115410+00:00",
           "verdict": "miss"
         },
         {
@@ -21055,6 +21959,8 @@
           "direction": "bullish",
           "days_before": 25,
           "move_to_trough": -21.0,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.181918+00:00",
           "verdict": "miss"
         },
         {
@@ -21065,6 +21971,8 @@
           "direction": "bullish",
           "days_before": 22,
           "move_to_trough": -19.31,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.116011+00:00",
           "verdict": "miss"
         },
         {
@@ -21075,6 +21983,8 @@
           "direction": "bullish",
           "days_before": 22,
           "move_to_trough": -19.31,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.182515+00:00",
           "verdict": "miss"
         },
         {
@@ -21085,6 +21995,8 @@
           "direction": "bullish",
           "days_before": 21,
           "move_to_trough": -10.28,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.081742+00:00",
           "verdict": "miss"
         },
         {
@@ -21095,6 +22007,8 @@
           "direction": "bullish",
           "days_before": 21,
           "move_to_trough": -17.06,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.116597+00:00",
           "verdict": "miss"
         },
         {
@@ -21105,6 +22019,8 @@
           "direction": "bullish",
           "days_before": 21,
           "move_to_trough": -17.24,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.183109+00:00",
           "verdict": "miss"
         },
         {
@@ -21115,6 +22031,8 @@
           "direction": "bullish",
           "days_before": 20,
           "move_to_trough": -10.19,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-16T04:18:00.048855+00:00",
           "verdict": "miss"
         },
         {
@@ -21125,6 +22043,8 @@
           "direction": "bullish",
           "days_before": 20,
           "move_to_trough": -16.57,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-16T04:18:00.081543+00:00",
           "verdict": "miss"
         },
         {
@@ -21135,6 +22055,8 @@
           "direction": "bullish",
           "days_before": 20,
           "move_to_trough": -16.59,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-16T04:18:00.145106+00:00",
           "verdict": "miss"
         },
         {
@@ -21145,6 +22067,8 @@
           "direction": "bullish",
           "days_before": 19,
           "move_to_trough": -7.95,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-16T04:18:00.049506+00:00",
           "verdict": "miss"
         },
         {
@@ -21155,6 +22079,8 @@
           "direction": "bullish",
           "days_before": 19,
           "move_to_trough": -14.07,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-16T04:18:00.082201+00:00",
           "verdict": "miss"
         },
         {
@@ -21165,6 +22091,8 @@
           "direction": "bullish",
           "days_before": 19,
           "move_to_trough": -15.32,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-16T04:18:00.145752+00:00",
           "verdict": "miss"
         },
         {
@@ -21175,6 +22103,8 @@
           "direction": "bullish",
           "days_before": 18,
           "move_to_trough": -7.84,
+          "source": "legacy_same_day",
+          "created_at": "2026-10-16T08:18:05.928402+00:00",
           "verdict": "miss"
         },
         {
@@ -21185,6 +22115,8 @@
           "direction": "bullish",
           "days_before": 18,
           "move_to_trough": -13.73,
+          "source": "legacy_same_day",
+          "created_at": "2026-10-16T08:18:05.960555+00:00",
           "verdict": "miss"
         },
         {
@@ -21195,6 +22127,8 @@
           "direction": "bullish",
           "days_before": 18,
           "move_to_trough": -15.26,
+          "source": "legacy_same_day",
+          "created_at": "2026-10-16T08:18:06.023225+00:00",
           "verdict": "miss"
         },
         {
@@ -21205,6 +22139,8 @@
           "direction": "bullish",
           "days_before": 15,
           "move_to_trough": -7.96,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:31.907437+00:00",
           "verdict": "miss"
         },
         {
@@ -21215,6 +22151,8 @@
           "direction": "bullish",
           "days_before": 15,
           "move_to_trough": -12.91,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:31.941094+00:00",
           "verdict": "miss"
         },
         {
@@ -21225,6 +22163,8 @@
           "direction": "bullish",
           "days_before": 15,
           "move_to_trough": -13.38,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:32.010859+00:00",
           "verdict": "miss"
         },
         {
@@ -21235,6 +22175,8 @@
           "direction": "bullish",
           "days_before": 14,
           "move_to_trough": -7.83,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:31.908097+00:00",
           "verdict": "miss"
         },
         {
@@ -21245,6 +22187,8 @@
           "direction": "bullish",
           "days_before": 14,
           "move_to_trough": -12.69,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-21T04:19:31.941698+00:00",
           "verdict": "miss"
         },
         {
@@ -21255,6 +22199,8 @@
           "direction": "bullish",
           "days_before": 13,
           "move_to_trough": -11.75,
+          "source": "legacy_same_day",
+          "created_at": "2026-10-21T04:19:31.942296+00:00",
           "verdict": "miss"
         },
         {
@@ -21265,6 +22211,8 @@
           "direction": "bullish",
           "days_before": 12,
           "move_to_trough": -7.19,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-26T04:10:57.012566+00:00",
           "verdict": "miss"
         }
       ]
@@ -21272,6 +22220,8 @@
     {
       "trough_date": "2026-10-22",
       "worst_ret10": -6.36,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "沪深300 -6.36%",
         "沪深300 -5.29%"
@@ -21285,6 +22235,8 @@
           "direction": "bearish",
           "days_before": 30,
           "move_to_trough": -11.18,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -21297,6 +22249,8 @@
           "direction": "bullish",
           "days_before": 22,
           "move_to_trough": -7.37,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.147116+00:00",
           "verdict": "miss"
         },
         {
@@ -21307,6 +22261,8 @@
           "direction": "bullish",
           "days_before": 14,
           "move_to_trough": -6.36,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.147719+00:00",
           "verdict": "miss"
         }
       ]
@@ -21314,6 +22270,8 @@
     {
       "trough_date": "2026-10-15",
       "worst_ret10": -7.78,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "上证指数 -5.82%",
         "沪深300 -7.78%"
@@ -21327,6 +22285,8 @@
           "direction": "bearish",
           "days_before": 24,
           "move_to_trough": -8.23,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21337,6 +22297,8 @@
           "direction": "bearish",
           "days_before": 23,
           "move_to_trough": -8.33,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21347,6 +22309,8 @@
           "direction": "bearish",
           "days_before": 21,
           "move_to_trough": -4.65,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21357,6 +22321,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -2.74,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.045663+00:00",
           "verdict": "hit"
         },
         {
@@ -21367,6 +22333,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -2.79,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.046369+00:00",
           "verdict": "hit"
         },
         {
@@ -21377,6 +22345,8 @@
           "direction": "bearish",
           "days_before": 3,
           "move_to_trough": -2.36,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.047000+00:00",
           "verdict": "hit"
         }
       ],
@@ -21389,6 +22359,8 @@
           "direction": "bullish",
           "days_before": 24,
           "move_to_trough": -8.23,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21399,6 +22371,8 @@
           "direction": "bullish",
           "days_before": 23,
           "move_to_trough": -6.19,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21409,6 +22383,8 @@
           "direction": "bullish",
           "days_before": 15,
           "move_to_trough": -4.4,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.147116+00:00",
           "verdict": "miss"
         },
         {
@@ -21419,6 +22395,8 @@
           "direction": "bullish",
           "days_before": 7,
           "move_to_trough": -3.35,
+          "source": "legacy_retrospective",
+          "created_at": "2026-10-14T12:17:32.147719+00:00",
           "verdict": "miss"
         }
       ]
@@ -21426,6 +22404,8 @@
     {
       "trough_date": "2026-09-28",
       "worst_ret10": -5.49,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "创业板指 -5.49%"
       ],
@@ -21438,6 +22418,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -6.41,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21448,6 +22430,8 @@
           "direction": "bearish",
           "days_before": 17,
           "move_to_trough": -5.49,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21458,6 +22442,8 @@
           "direction": "bearish",
           "days_before": 4,
           "move_to_trough": -4.53,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21468,7 +22454,9 @@
           "direction": "bearish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ],
       "noise": [
@@ -21480,6 +22468,8 @@
           "direction": "bullish",
           "days_before": 24,
           "move_to_trough": -4.46,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21490,6 +22480,8 @@
           "direction": "bullish",
           "days_before": 17,
           "move_to_trough": -5.49,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21500,6 +22492,8 @@
           "direction": "bullish",
           "days_before": 12,
           "move_to_trough": -5.18,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21510,6 +22504,8 @@
           "direction": "bullish",
           "days_before": 11,
           "move_to_trough": -4.81,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21520,13 +22516,17 @@
           "direction": "bullish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ]
     },
     {
       "trough_date": "2026-09-14",
       "worst_ret10": -9.27,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "科创50 -9.27%"
       ],
@@ -21539,6 +22539,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -7.54,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21549,6 +22551,8 @@
           "direction": "bearish",
           "days_before": 24,
           "move_to_trough": -7.58,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21559,6 +22563,8 @@
           "direction": "bearish",
           "days_before": 13,
           "move_to_trough": -7.24,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -21571,6 +22577,8 @@
           "direction": "bullish",
           "days_before": 20,
           "move_to_trough": -4.76,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21581,6 +22589,8 @@
           "direction": "bullish",
           "days_before": 18,
           "move_to_trough": -9.76,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21591,6 +22601,8 @@
           "direction": "bullish",
           "days_before": 4,
           "move_to_trough": -2.61,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         }
       ]
@@ -21598,6 +22610,8 @@
     {
       "trough_date": "2026-09-01",
       "worst_ret10": -8.42,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "深证成指 -5.13%",
         "创业板指 -8.42%",
@@ -21613,6 +22627,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -0.1,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21623,6 +22639,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -2.74,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21633,6 +22651,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": 1.93,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21643,6 +22663,8 @@
           "direction": "bearish",
           "days_before": 27,
           "move_to_trough": -4.01,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21653,6 +22675,8 @@
           "direction": "bearish",
           "days_before": 27,
           "move_to_trough": -2.72,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21663,6 +22687,8 @@
           "direction": "bearish",
           "days_before": 26,
           "move_to_trough": -3.47,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21673,6 +22699,8 @@
           "direction": "bearish",
           "days_before": 26,
           "move_to_trough": -3.16,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21683,6 +22711,8 @@
           "direction": "bearish",
           "days_before": 26,
           "move_to_trough": -3.16,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21693,6 +22723,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -5.53,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21703,6 +22735,8 @@
           "direction": "bearish",
           "days_before": 22,
           "move_to_trough": -5.19,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21713,6 +22747,8 @@
           "direction": "bearish",
           "days_before": 22,
           "move_to_trough": -5.19,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21723,6 +22759,8 @@
           "direction": "bearish",
           "days_before": 13,
           "move_to_trough": -0.13,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21733,6 +22771,8 @@
           "direction": "bearish",
           "days_before": 13,
           "move_to_trough": -2.3,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21743,6 +22783,8 @@
           "direction": "bearish",
           "days_before": 12,
           "move_to_trough": -0.72,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21753,6 +22795,8 @@
           "direction": "bearish",
           "days_before": 12,
           "move_to_trough": -2.92,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21763,6 +22807,8 @@
           "direction": "bearish",
           "days_before": 12,
           "move_to_trough": -0.33,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21773,6 +22819,8 @@
           "direction": "bearish",
           "days_before": 11,
           "move_to_trough": -0.36,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21783,6 +22831,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": 0.22,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21793,6 +22843,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -0.63,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21803,7 +22855,9 @@
           "direction": "bearish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ],
       "noise": [
@@ -21815,6 +22869,8 @@
           "direction": "bullish",
           "days_before": 27,
           "move_to_trough": -1.92,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21825,6 +22881,8 @@
           "direction": "bullish",
           "days_before": 27,
           "move_to_trough": -4.01,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21835,6 +22893,8 @@
           "direction": "bullish",
           "days_before": 22,
           "move_to_trough": -5.19,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21845,6 +22905,8 @@
           "direction": "bullish",
           "days_before": 7,
           "move_to_trough": 2.68,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21855,6 +22917,8 @@
           "direction": "bullish",
           "days_before": 5,
           "move_to_trough": -2.71,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -21865,6 +22929,8 @@
           "direction": "bullish",
           "days_before": 4,
           "move_to_trough": -0.58,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         }
       ]
@@ -21872,6 +22938,8 @@
     {
       "trough_date": "2026-08-24",
       "worst_ret10": -7.79,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "科创50 -7.79%",
         "创业板指 -5.2%"
@@ -21885,6 +22953,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -4.43,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21895,6 +22965,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -4.43,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21905,6 +22977,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -11.37,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21915,6 +22989,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -1.64,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21925,6 +23001,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -0.87,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21935,6 +23013,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -2.92,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21945,6 +23025,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -5.39,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21955,6 +23037,8 @@
           "direction": "bearish",
           "days_before": 18,
           "move_to_trough": -2.38,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21965,6 +23049,8 @@
           "direction": "bearish",
           "days_before": 18,
           "move_to_trough": -5.82,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21975,6 +23061,8 @@
           "direction": "bearish",
           "days_before": 18,
           "move_to_trough": -5.82,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21985,6 +23073,8 @@
           "direction": "bearish",
           "days_before": 17,
           "move_to_trough": -8.12,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -21995,6 +23085,8 @@
           "direction": "bearish",
           "days_before": 14,
           "move_to_trough": -7.79,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22005,6 +23097,8 @@
           "direction": "bearish",
           "days_before": 14,
           "move_to_trough": -7.79,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22015,6 +23109,8 @@
           "direction": "bearish",
           "days_before": 5,
           "move_to_trough": -1.2,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22025,6 +23121,8 @@
           "direction": "bearish",
           "days_before": 4,
           "move_to_trough": -1.82,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22035,6 +23133,8 @@
           "direction": "bearish",
           "days_before": 4,
           "move_to_trough": -3.06,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22045,6 +23145,8 @@
           "direction": "bearish",
           "days_before": 3,
           "move_to_trough": -3.1,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -22057,6 +23159,8 @@
           "direction": "bullish",
           "days_before": 26,
           "move_to_trough": -4.55,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22067,6 +23171,8 @@
           "direction": "bullish",
           "days_before": 25,
           "move_to_trough": 0.88,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22077,6 +23183,8 @@
           "direction": "bullish",
           "days_before": 19,
           "move_to_trough": -2.92,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22087,6 +23195,8 @@
           "direction": "bullish",
           "days_before": 14,
           "move_to_trough": -7.79,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         }
       ]
@@ -22094,6 +23204,8 @@
     {
       "trough_date": "2026-07-30",
       "worst_ret10": -13.99,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "深证成指 -8.3%",
         "创业板指 -12.13%",
@@ -22110,6 +23222,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -14.28,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22120,6 +23234,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -19.23,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22130,6 +23246,8 @@
           "direction": "bearish",
           "days_before": 23,
           "move_to_trough": -12.74,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22140,6 +23258,8 @@
           "direction": "bearish",
           "days_before": 23,
           "move_to_trough": -17.06,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22150,6 +23270,8 @@
           "direction": "bearish",
           "days_before": 23,
           "move_to_trough": -20.64,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22160,6 +23282,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -15.56,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22170,6 +23294,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -23.08,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22180,6 +23306,8 @@
           "direction": "bearish",
           "days_before": 13,
           "move_to_trough": -3.07,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22190,6 +23318,8 @@
           "direction": "bearish",
           "days_before": 13,
           "move_to_trough": -7.4,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22200,6 +23330,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -2.38,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22210,6 +23342,8 @@
           "direction": "bearish",
           "days_before": 9,
           "move_to_trough": -6.86,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22220,6 +23354,8 @@
           "direction": "bearish",
           "days_before": 8,
           "move_to_trough": -9.03,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22230,6 +23366,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -9.25,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22240,6 +23378,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -11.25,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22250,6 +23390,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -6.79,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22260,6 +23402,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -6.79,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22270,6 +23414,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -11.12,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22280,6 +23426,8 @@
           "direction": "bearish",
           "days_before": 3,
           "move_to_trough": -6.1,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22290,6 +23438,8 @@
           "direction": "bearish",
           "days_before": 3,
           "move_to_trough": -6.1,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22300,6 +23450,8 @@
           "direction": "bearish",
           "days_before": 3,
           "move_to_trough": -9.64,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22310,6 +23462,8 @@
           "direction": "bearish",
           "days_before": 3,
           "move_to_trough": -9.64,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22320,6 +23474,8 @@
           "direction": "bearish",
           "days_before": 3,
           "move_to_trough": -12.14,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -22332,6 +23488,8 @@
           "direction": "bullish",
           "days_before": 22,
           "move_to_trough": -11.07,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22342,6 +23500,8 @@
           "direction": "bullish",
           "days_before": 22,
           "move_to_trough": -15.62,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22352,6 +23512,8 @@
           "direction": "bullish",
           "days_before": 13,
           "move_to_trough": -7.4,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22362,6 +23524,8 @@
           "direction": "bullish",
           "days_before": 10,
           "move_to_trough": -7.58,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22372,6 +23536,8 @@
           "direction": "bullish",
           "days_before": 1,
           "move_to_trough": -5.38,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22382,13 +23548,17 @@
           "direction": "bullish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ]
     },
     {
       "trough_date": "2026-07-17",
       "worst_ret10": -14.71,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "上证指数 -6.91%",
         "创业板指 -14.71%",
@@ -22405,6 +23575,8 @@
           "direction": "bearish",
           "days_before": 30,
           "move_to_trough": -6.81,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22415,6 +23587,8 @@
           "direction": "bearish",
           "days_before": 29,
           "move_to_trough": -14.5,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22425,6 +23599,8 @@
           "direction": "bearish",
           "days_before": 29,
           "move_to_trough": -19.37,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22435,6 +23611,8 @@
           "direction": "bearish",
           "days_before": 29,
           "move_to_trough": -19.37,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22445,6 +23623,8 @@
           "direction": "bearish",
           "days_before": 29,
           "move_to_trough": -10.26,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22455,6 +23635,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -16.28,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22465,6 +23647,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -21.35,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22475,6 +23659,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -10.49,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22485,6 +23671,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -10.49,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22495,6 +23683,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -11.98,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22505,6 +23695,8 @@
           "direction": "bearish",
           "days_before": 24,
           "move_to_trough": -7.93,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22515,6 +23707,8 @@
           "direction": "bearish",
           "days_before": 22,
           "move_to_trough": -16.98,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22525,6 +23719,8 @@
           "direction": "bearish",
           "days_before": 21,
           "move_to_trough": -6.53,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22535,6 +23731,8 @@
           "direction": "bearish",
           "days_before": 21,
           "move_to_trough": -6.53,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22545,6 +23743,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -6.57,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22555,6 +23755,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -6.57,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22565,6 +23767,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -11.56,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22575,6 +23779,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -14.65,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22585,6 +23791,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -5.88,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22595,6 +23803,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -5.88,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22605,6 +23815,8 @@
           "direction": "bearish",
           "days_before": 14,
           "move_to_trough": -6.91,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22615,6 +23827,8 @@
           "direction": "bearish",
           "days_before": 11,
           "move_to_trough": -6.86,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22625,6 +23839,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -9.97,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22635,6 +23851,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -12.35,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22645,6 +23863,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -5.49,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22655,6 +23875,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -14.3,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22665,6 +23887,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -10.78,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22675,6 +23899,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -5.26,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22685,6 +23911,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -16.93,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22695,7 +23923,9 @@
           "direction": "bearish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         },
         {
           "date": "2026-07-17",
@@ -22705,7 +23935,9 @@
           "direction": "bearish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         },
         {
           "date": "2026-07-17",
@@ -22715,7 +23947,9 @@
           "direction": "bearish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ],
       "noise": [
@@ -22727,6 +23961,8 @@
           "direction": "bullish",
           "days_before": 9,
           "move_to_trough": -8.25,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22737,6 +23973,8 @@
           "direction": "bullish",
           "days_before": 9,
           "move_to_trough": -10.84,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22747,6 +23985,8 @@
           "direction": "bullish",
           "days_before": 8,
           "move_to_trough": -6.75,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         },
         {
@@ -22757,13 +23997,17 @@
           "direction": "bullish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ]
     },
     {
       "trough_date": "2026-07-08",
       "worst_ret10": -6.93,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "深证成指 -5.84%",
         "深证成指 -6.93%"
@@ -22777,6 +24021,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -6.81,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22787,6 +24033,8 @@
           "direction": "bearish",
           "days_before": 16,
           "move_to_trough": -8.75,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22797,6 +24045,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -3.61,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22807,6 +24057,8 @@
           "direction": "bearish",
           "days_before": 1,
           "move_to_trough": -1.87,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -22819,13 +24071,17 @@
           "direction": "bullish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ]
     },
     {
       "trough_date": "2026-06-08",
       "worst_ret10": -15.79,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "科创50 -5.78%",
         "深证成指 -6.53%",
@@ -22843,6 +24099,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -6.78,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22853,6 +24111,8 @@
           "direction": "bearish",
           "days_before": 26,
           "move_to_trough": -5.61,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22863,6 +24123,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -5.23,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22873,6 +24135,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -5.87,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22883,6 +24147,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -4.09,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22893,6 +24159,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -5.73,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22903,6 +24171,8 @@
           "direction": "bearish",
           "days_before": 21,
           "move_to_trough": -4.17,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22913,6 +24183,8 @@
           "direction": "bearish",
           "days_before": 21,
           "move_to_trough": -4.57,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22923,6 +24195,8 @@
           "direction": "bearish",
           "days_before": 21,
           "move_to_trough": -2.48,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22933,6 +24207,8 @@
           "direction": "bearish",
           "days_before": 21,
           "move_to_trough": -3.75,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22943,6 +24219,8 @@
           "direction": "bearish",
           "days_before": 21,
           "move_to_trough": -3.75,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22953,6 +24231,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -2.8,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22963,6 +24243,8 @@
           "direction": "bearish",
           "days_before": 18,
           "move_to_trough": -9.5,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22973,6 +24255,8 @@
           "direction": "bearish",
           "days_before": 18,
           "move_to_trough": -3.28,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22983,6 +24267,8 @@
           "direction": "bearish",
           "days_before": 12,
           "move_to_trough": -5.78,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -22993,6 +24279,8 @@
           "direction": "bearish",
           "days_before": 12,
           "move_to_trough": -12.06,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23003,6 +24291,8 @@
           "direction": "bearish",
           "days_before": 12,
           "move_to_trough": -3.74,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23013,6 +24303,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -5.6,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23023,6 +24315,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -8.84,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23033,6 +24327,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -2.42,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23043,6 +24339,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -3.52,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23053,6 +24351,8 @@
           "direction": "bearish",
           "days_before": 4,
           "move_to_trough": -2.43,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23063,7 +24363,9 @@
           "direction": "bearish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ],
       "noise": [
@@ -23075,6 +24377,8 @@
           "direction": "bullish",
           "days_before": 17,
           "move_to_trough": -3.37,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         }
       ]
@@ -23082,6 +24386,8 @@
     {
       "trough_date": "2026-03-31",
       "worst_ret10": -7.22,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "科创50 -7.22%",
         "创业板指 -6.04%"
@@ -23095,6 +24401,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -0.76,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23105,6 +24413,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -9.51,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23115,6 +24425,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -4.0,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23125,6 +24437,8 @@
           "direction": "bearish",
           "days_before": 14,
           "move_to_trough": -7.22,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23135,6 +24449,8 @@
           "direction": "bearish",
           "days_before": 13,
           "move_to_trough": -8.47,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23145,6 +24461,8 @@
           "direction": "bearish",
           "days_before": 12,
           "move_to_trough": -6.18,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23155,6 +24473,8 @@
           "direction": "bearish",
           "days_before": 8,
           "move_to_trough": -1.55,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23165,6 +24485,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -2.05,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23175,6 +24497,8 @@
           "direction": "bearish",
           "days_before": 7,
           "move_to_trough": -2.05,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23185,6 +24509,8 @@
           "direction": "bearish",
           "days_before": 5,
           "move_to_trough": -2.68,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23195,6 +24521,8 @@
           "direction": "bearish",
           "days_before": 5,
           "move_to_trough": -2.68,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23205,6 +24533,8 @@
           "direction": "bearish",
           "days_before": 1,
           "move_to_trough": -2.7,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23215,6 +24545,8 @@
           "direction": "bearish",
           "days_before": 1,
           "move_to_trough": -2.59,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -23227,6 +24559,8 @@
           "direction": "bullish",
           "days_before": 20,
           "move_to_trough": -4.91,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "miss"
         }
       ]
@@ -23234,6 +24568,8 @@
     {
       "trough_date": "2026-03-23",
       "worst_ret10": -6.92,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "上证指数 -6.92%",
         "深证成指 -5.13%",
@@ -23250,6 +24586,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -8.0,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23260,6 +24598,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -7.5,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23270,6 +24610,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -4.83,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23280,6 +24622,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -7.36,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23290,6 +24634,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -6.59,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23300,6 +24646,8 @@
           "direction": "bearish",
           "days_before": 17,
           "move_to_trough": -6.7,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23310,6 +24658,8 @@
           "direction": "bearish",
           "days_before": 14,
           "move_to_trough": -5.76,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23320,6 +24670,8 @@
           "direction": "bearish",
           "days_before": 13,
           "move_to_trough": -6.36,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23330,6 +24682,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -6.55,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23340,6 +24694,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -5.84,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23350,6 +24706,8 @@
           "direction": "bearish",
           "days_before": 4,
           "move_to_trough": -4.0,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -23362,7 +24720,9 @@
           "direction": "bullish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         },
         {
           "date": "2026-03-23",
@@ -23372,13 +24732,17 @@
           "direction": "bullish",
           "days_before": 0,
           "move_to_trough": 0.0,
-          "verdict": "miss"
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
+          "verdict": "unknown"
         }
       ]
     },
     {
       "trough_date": "2026-03-13",
       "worst_ret10": -7.69,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "科创50 -7.69%"
       ],
@@ -23391,6 +24755,8 @@
           "direction": "bearish",
           "days_before": 29,
           "move_to_trough": -7.25,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23401,6 +24767,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -6.58,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23411,6 +24779,8 @@
           "direction": "bearish",
           "days_before": 28,
           "move_to_trough": -6.58,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23421,6 +24791,8 @@
           "direction": "bearish",
           "days_before": 15,
           "move_to_trough": -7.55,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23431,6 +24803,8 @@
           "direction": "bearish",
           "days_before": 10,
           "move_to_trough": -1.06,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -23439,6 +24813,8 @@
     {
       "trough_date": "2026-03-04",
       "worst_ret10": -6.11,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "科创50 -6.11%",
         "科创50 -5.43%"
@@ -23452,6 +24828,8 @@
           "direction": "bearish",
           "days_before": 20,
           "move_to_trough": -6.71,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23462,6 +24840,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -6.04,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23472,6 +24852,8 @@
           "direction": "bearish",
           "days_before": 19,
           "move_to_trough": -6.04,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23482,6 +24864,8 @@
           "direction": "bearish",
           "days_before": 6,
           "move_to_trough": -7.02,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23492,6 +24876,8 @@
           "direction": "bearish",
           "days_before": 1,
           "move_to_trough": -0.49,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
@@ -23500,6 +24886,8 @@
     {
       "trough_date": "2026-02-06",
       "worst_ret10": -8.45,
+      "association_days": 30,
+      "includes_same_day": true,
       "indices": [
         "科创50 -8.45%",
         "科创50 -6.41%"
@@ -23513,6 +24901,8 @@
           "direction": "bearish",
           "days_before": 25,
           "move_to_trough": -5.92,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         },
         {
@@ -23523,152 +24913,33 @@
           "direction": "bearish",
           "days_before": 8,
           "move_to_trough": -5.65,
+          "source": "legacy_backtest",
+          "created_at": "2026-10-13T02:00:00+00:00",
           "verdict": "hit"
         }
       ],
       "noise": []
-    },
-    {
-      "trough_date": "2025-11-27",
-      "worst_ret10": -6.33,
-      "indices": [
-        "创业板指 -5.32%",
-        "科创50 -6.33%"
-      ],
-      "warnings": [
-        {
-          "date": "2025-10-28",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "rsi6_extreme",
-          "direction": "bearish",
-          "days_before": 30,
-          "move_to_trough": -6.14,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-10-28",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "shrinking_rally",
-          "direction": "bearish",
-          "days_before": 30,
-          "move_to_trough": -10.94,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-10-29",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "top_divergence",
-          "direction": "bearish",
-          "days_before": 29,
-          "move_to_trough": -8.81,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-10-29",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "rsi6_extreme",
-          "direction": "bearish",
-          "days_before": 29,
-          "move_to_trough": -8.81,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-11-04",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "macd_cross",
-          "direction": "bearish",
-          "days_before": 23,
-          "move_to_trough": -3.28,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-11-14",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "ma_break_60",
-          "direction": "bearish",
-          "days_before": 13,
-          "move_to_trough": -3.71,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-11-20",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "ma_break_60",
-          "direction": "bearish",
-          "days_before": 7,
-          "move_to_trough": -0.36,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-11-25",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "bear_alignment",
-          "direction": "bearish",
-          "days_before": 2,
-          "move_to_trough": 0.66,
-          "verdict": "miss"
-        },
-        {
-          "date": "2025-11-26",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "bear_alignment",
-          "direction": "bearish",
-          "days_before": 1,
-          "move_to_trough": -0.33,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-11-27",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "bear_alignment",
-          "direction": "bearish",
-          "days_before": 0,
-          "move_to_trough": 0.0,
-          "verdict": "miss"
-        }
-      ],
-      "noise": [
-        {
-          "date": "2025-11-21",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 6,
-          "move_to_trough": 3.81,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-11-21",
-          "code": "000688.SH",
-          "name": "科创50",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 6,
-          "move_to_trough": 1.93,
-          "verdict": "hit"
-        },
-        {
-          "date": "2025-11-24",
-          "code": "399006.SZ",
-          "name": "创业板指",
-          "detector": "rsi6_extreme",
-          "direction": "bullish",
-          "days_before": 3,
-          "move_to_trough": 3.49,
-          "verdict": "hit"
-        }
-      ]
     }
-  ]
+  ],
+  "scan_summary": {
+    "attempted_at": "2026-12-30T12:35:52.443454+08:00",
+    "expected_date": "2026-12-29",
+    "errors": [
+      "000001.SH: RemoteDisconnected",
+      "399001.SZ: RemoteDisconnected",
+      "399006.SZ: RemoteDisconnected",
+      "000300.SH: RemoteDisconnected",
+      "000688.SH: RemoteDisconnected",
+      "000016.SH: RemoteDisconnected"
+    ],
+    "available": 0,
+    "new_signals": null,
+    "settled": 0,
+    "detectors_complete": false,
+    "ok": false,
+    "status": "failed",
+    "message": "本次指数数据全部刷新失败，保留上次可用快照",
+    "total": 523,
+    "latest_signal_keys": []
+  }
 }

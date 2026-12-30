@@ -3,10 +3,10 @@
     "overall": "green",
     "quality": "green",
     "valuation": "green",
-    "timing": "yellow",
+    "timing": "green",
     "risk": "yellow",
     "verdict": "green",
-    "unread": false,
+    "unread": true,
     "watchlist": false
   },
   "status": "neutral",

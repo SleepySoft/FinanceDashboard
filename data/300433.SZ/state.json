@@ -3,11 +3,11 @@
     "overall": "yellow",
     "watchlist": true,
     "quality": "yellow",
-    "valuation": "red",
-    "timing": "yellow",
+    "valuation": "yellow",
+    "timing": "red",
     "risk": "red",
     "verdict": "none",
-    "unread": false
+    "unread": true
   },
   "notes": [
     {

@@ -1,0 +1,13 @@
+{
+  "tags": {
+    "overall": "green",
+    "watchlist": true,
+    "quality": "green",
+    "valuation": "green",
+    "timing": "yellow",
+    "risk": "yellow",
+    "verdict": "green",
+    "unread": true
+  },
+  "status": "unassessed"
+}

@@ -3,9 +3,9 @@
     "overall": "yellow",
     "watchlist": false,
     "quality": "green",
-    "valuation": "yellow",
+    "valuation": "red",
     "timing": "yellow",
-    "risk": "green",
+    "risk": "yellow",
     "verdict": "yellow",
     "unread": true
   },

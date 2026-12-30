@@ -8,7 +8,8 @@
     "valuation": "yellow",
     "timing": "yellow",
     "risk": "yellow",
-    "verdict": "none"
+    "verdict": "yellow",
+    "unread": true
   },
   "status": "neutral",
   "price_marks": [

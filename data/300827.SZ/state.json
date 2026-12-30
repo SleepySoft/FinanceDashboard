@@ -33,5 +33,6 @@
     "reports": {}
   },
   "status": "waiting",
-  "report_generated_at": "2026-09-13T22:40:00+08:00"
+  "report_generated_at": "2026-09-13T22:40:00+08:00",
+  "unread": true
 }

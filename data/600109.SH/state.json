@@ -1,10 +1,10 @@
 {
   "tags": {
     "overall": "yellow",
-    "watchlist": false,
+    "watchlist": true,
     "quality": "yellow",
     "valuation": "green",
-    "timing": "red",
+    "timing": "yellow",
     "risk": "yellow",
     "verdict": "yellow",
     "unread": true

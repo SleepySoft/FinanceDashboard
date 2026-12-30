@@ -2,9 +2,9 @@
   "tags": {
     "overall": "yellow",
     "watchlist": true,
-    "quality": "green",
+    "quality": "yellow",
     "valuation": "green",
-    "timing": "red",
+    "timing": "yellow",
     "risk": "yellow",
     "verdict": "yellow",
     "unread": true
