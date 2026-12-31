@@ -160,6 +160,10 @@ export default {
     list: () => api('/articles'),
     content: (path) => api(`/articles/content?path=${encodeURIComponent(path)}`),
   },
+  insights: {
+    list: (q) => api(`/insights${q ? `?q=${encodeURIComponent(q)}` : ''}`),
+    content: (path) => api(`/insights/content?path=${encodeURIComponent(path)}`),
+  },
   holdings: {
     list: () => api('/holdings'),
     get: (code) => api(`/holdings/${code}`),

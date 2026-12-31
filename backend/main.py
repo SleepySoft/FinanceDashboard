@@ -27,6 +27,7 @@ from modules.index_signals.routes import router as index_signals_router
 from modules.leverage.routes import router as leverage_router
 from modules.sentiment.routes import router as sentiment_router
 from modules.articles.routes import router as articles_router
+from modules.insights.routes import router as insights_router
 from modules.holdings import module as holdings_module
 from modules.messages import router as messages_router
 from feedback import router as feedback_router
@@ -85,6 +86,7 @@ app.include_router(index_signals_router)
 app.include_router(leverage_router)
 app.include_router(sentiment_router)
 app.include_router(articles_router)
+app.include_router(insights_router)
 app.include_router(holdings_module.router)
 app.include_router(providers_router)
 app.include_router(messages_router)

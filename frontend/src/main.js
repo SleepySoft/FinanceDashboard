@@ -16,6 +16,8 @@ const routes = [
   { path: '/leverage', component: () => import('./features/leverage/views/Leverage.vue') },
   { path: '/articles', component: () => import('./features/articles/views/ArticleList.vue') },
   { path: '/article', component: () => import('./features/articles/views/ArticleView.vue'), meta: { section: '/articles' } },
+  { path: '/insights', component: () => import('./features/insights/views/InsightList.vue') },
+  { path: '/insight', component: () => import('./features/insights/views/InsightView.vue'), meta: { section: '/insights' } },
   { path: '/strategies', component: () => import('./features/backtest/views/StrategyLibrary.vue') },
   { path: '/backtest', component: () => import('./features/backtest/views/Backtest.vue') },
   { path: '/login', component: Login },
